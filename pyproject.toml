@@ -1,23 +1,29 @@
 [project]
 name = "gotovo"
-version = "0.1.0"
-description = "Does a planner assistant's reply match what is really in its database? An offline benchmark in Russian."
+version = "1.0.0"
+description = "17 code checks replayed over 8,450 published agent runs: which of them notice a false \"done\", and how many good runs they disturb."
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "paulhowever", email = "paulhowever@users.noreply.github.com" }]
-dependencies = []
-
-[project.scripts]
-gotovo = "gotovo.cli:main"
-
-[project.optional-dependencies]
-public = [
-    "matplotlib==3.10.7",
+keywords = ["llm-agents", "agent-evaluation", "tau2-bench", "false-success", "guardrails"]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# Pinned: the text detector's scores depend on the library versions.
+dependencies = [
     "numpy==2.3.5",
     "scikit-learn==1.7.2",
 ]
+
+[project.scripts]
+gotovo = "gotovo.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/paulhowever/gotovo"
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.8"]
@@ -38,5 +44,5 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
-# Russian text is the data here: its letters look like Latin ones on purpose.
+# README.ru.md and the Russian chart need Russian words in the code.
 ignore = ["RUF001", "RUF002", "RUF003"]

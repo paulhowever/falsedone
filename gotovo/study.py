@@ -1,4 +1,4 @@
-"""Compute every number of docs/finding.md from the downloaded runs."""
+"""Compute every number of docs/report.md from the downloaded runs."""
 
 import json
 import random

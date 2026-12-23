@@ -1,10 +1,10 @@
+import numpy as np
 import pytest
+from sklearn.feature_extraction import text as sk
 
-np = pytest.importorskip("numpy")
-
-from gotovo.public import baseline, stats  # noqa: E402
-from gotovo.public.gold import only_reason, why  # noqa: E402
-from gotovo.public.load import Call, Log, Result, Run  # noqa: E402
+from gotovo import baseline, stats
+from gotovo.gold import only_reason, why
+from gotovo.load import Call, Log, Result, Run
 
 
 def test_an_interval_is_wider_when_the_runs_share_tasks():
@@ -26,7 +26,6 @@ def test_no_runs_give_no_rate():
 
 
 def test_the_words_are_weighed_as_the_library_does():
-    text = pytest.importorskip("sklearn.feature_extraction.text")
     docs = [
         "your order is cancelled",
         "your order is on its way",
@@ -35,7 +34,7 @@ def test_the_words_are_weighed_as_the_library_does():
         "café",
     ]
     train, test = np.array([0, 1, 2]), np.array([3, 4])
-    vec = text.TfidfVectorizer(
+    vec = sk.TfidfVectorizer(
         ngram_range=(1, 2), max_features=30000, min_df=2, sublinear_tf=True, strip_accents="unicode"
     )
     a, b = baseline.Words(docs).split(train, test)

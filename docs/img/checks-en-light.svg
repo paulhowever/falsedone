@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 616" width="560" height="616" role="img" aria-label="The agent’s own log rarely exposes a false “done”" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="560" height="616" fill="#ffffff"/>
+<text x="16" y="38" font-size="27" fill="#191919" font-weight="600">The agent’s own log rarely</text>
+<text x="16" y="70" font-size="27" fill="#191919" font-weight="600">exposes a false “done”</text>
+<circle cx="25" cy="102" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="42" y="109" font-size="20" fill="#191919">false “done” caught</text>
+<path d="M315 93.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="332" y="109" font-size="20" fill="#191919">good run flagged</text>
+<text x="16" y="150" font-size="20" fill="#191919" font-weight="600">Airline: 205 false “done”, 512 good runs</text>
+<text x="16" y="191" font-size="20" fill="#191919">Reply against</text>
+<text x="16" y="215" font-size="20" fill="#191919">the log</text>
+<text x="16" y="255" font-size="20" fill="#191919">Order, consent,</text>
+<text x="16" y="279" font-size="20" fill="#191919">forgotten requests</text>
+<text x="16" y="319" font-size="20" fill="#191919">Airline policy</text>
+<text x="16" y="343" font-size="20" fill="#191919">written as code</text>
+<text x="16" y="398" font-size="20" fill="#191919" font-weight="600">Retail: 437 false “done”, 2,495 good runs</text>
+<text x="16" y="439" font-size="20" fill="#191919">Reply against</text>
+<text x="16" y="463" font-size="20" fill="#191919">the log</text>
+<text x="16" y="503" font-size="20" fill="#191919">Order, consent,</text>
+<text x="16" y="527" font-size="20" fill="#191919">forgotten requests</text>
+<path d="M204.0 164V358" stroke="#e7e7e7"/>
+<path d="M204.0 412V542" stroke="#e7e7e7"/>
+<text x="204.0" y="572" font-size="19" fill="#666666" text-anchor="middle">0%</text>
+<path d="M260.0 164V358" stroke="#e7e7e7"/>
+<path d="M260.0 412V542" stroke="#e7e7e7"/>
+<text x="260.0" y="572" font-size="19" fill="#666666" text-anchor="middle">10%</text>
+<path d="M316.0 164V358" stroke="#e7e7e7"/>
+<path d="M316.0 412V542" stroke="#e7e7e7"/>
+<text x="316.0" y="572" font-size="19" fill="#666666" text-anchor="middle">20%</text>
+<path d="M372.0 164V358" stroke="#e7e7e7"/>
+<path d="M372.0 412V542" stroke="#e7e7e7"/>
+<text x="372.0" y="572" font-size="19" fill="#666666" text-anchor="middle">30%</text>
+<path d="M428.0 164V358" stroke="#e7e7e7"/>
+<path d="M428.0 412V542" stroke="#e7e7e7"/>
+<text x="428.0" y="572" font-size="19" fill="#666666" text-anchor="middle">40%</text>
+<path d="M484.0 164V358" stroke="#e7e7e7"/>
+<path d="M484.0 412V542" stroke="#e7e7e7"/>
+<text x="484.0" y="572" font-size="19" fill="#666666" text-anchor="middle">50%</text>
+<text x="344.0" y="600" font-size="19" fill="#666666" text-anchor="middle">share of runs flagged, with 95% intervals</text>
+<path d="M212.0 184H243.3" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="225.9" cy="184" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="252.3" y="191" font-size="19" fill="#191919">3.9%</text>
+<path d="M220.4 209H274.2" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M241.2 200.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="283.2" y="216" font-size="19" fill="#191919">6.6%</text>
+<path d="M284.4 248H458.1" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="367.9" cy="248" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="467.1" y="255" font-size="19" fill="#191919">29.3%</text>
+<path d="M221.3 273H344.3" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M276.2 264.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="353.3" y="280" font-size="19" fill="#191919">12.9%</text>
+<path d="M275.8 312H384.5" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="324.2" cy="312" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="393.5" y="319" font-size="19" fill="#191919">21.5%</text>
+<path d="M204.0 337H246.8" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M218.2 328.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="255.8" y="344" font-size="19" fill="#191919">2.5%</text>
+<path d="M212.9 432H241.7" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="225.8" cy="432" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="250.7" y="439" font-size="19" fill="#191919">3.9%</text>
+<path d="M215.5 457H228.0" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M220.8 448.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="237.8" y="464" font-size="19" fill="#191919">3.0%</text>
+<path d="M283.5 496H350.9" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="315.5" cy="496" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="359.9" y="503" font-size="19" fill="#191919">19.9%</text>
+<path d="M276.9 521H332.9" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M304.1 512.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="341.9" y="528" font-size="19" fill="#191919">17.9%</text>
+</svg>

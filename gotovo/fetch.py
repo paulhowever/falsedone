@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 MANIFEST = Path(__file__).with_name("sources.json")
-RAW = Path("data/public/raw")
+RAW = Path("data/raw")
 
 
 def sha256(path: Path) -> str:

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 616" width="560" height="616" role="img" aria-label="Журнал самого агента редко выдаёт ложное «готово»" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="560" height="616" fill="#0d1117"/>
+<text x="16" y="38" font-size="27" fill="#efefef" font-weight="600">Журнал самого агента редко</text>
+<text x="16" y="70" font-size="27" fill="#efefef" font-weight="600">выдаёт ложное «готово»</text>
+<circle cx="25" cy="102" r="7" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<text x="42" y="109" font-size="20" fill="#efefef">поймано ложных «готово»</text>
+<path d="M315 93.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<text x="332" y="109" font-size="20" fill="#efefef">зря отмечено хороших</text>
+<text x="16" y="150" font-size="20" fill="#efefef" font-weight="600">Авиа: 205 ложных «готово», 512 хороших</text>
+<text x="16" y="191" font-size="20" fill="#efefef">Ответ против</text>
+<text x="16" y="215" font-size="20" fill="#efefef">журнала</text>
+<text x="16" y="255" font-size="20" fill="#efefef">Порядок, согласие,</text>
+<text x="16" y="279" font-size="20" fill="#efefef">забытые просьбы</text>
+<text x="16" y="319" font-size="20" fill="#efefef">Правила компании,</text>
+<text x="16" y="343" font-size="20" fill="#efefef">записанные кодом</text>
+<text x="16" y="398" font-size="20" fill="#efefef" font-weight="600">Магазин: 437 ложных «готово», 2 495 хороших</text>
+<text x="16" y="439" font-size="20" fill="#efefef">Ответ против</text>
+<text x="16" y="463" font-size="20" fill="#efefef">журнала</text>
+<text x="16" y="503" font-size="20" fill="#efefef">Порядок, согласие,</text>
+<text x="16" y="527" font-size="20" fill="#efefef">забытые просьбы</text>
+<path d="M204.0 164V358" stroke="#303030"/>
+<path d="M204.0 412V542" stroke="#303030"/>
+<text x="204.0" y="572" font-size="19" fill="#9c9c9c" text-anchor="middle">0%</text>
+<path d="M260.0 164V358" stroke="#303030"/>
+<path d="M260.0 412V542" stroke="#303030"/>
+<text x="260.0" y="572" font-size="19" fill="#9c9c9c" text-anchor="middle">10%</text>
+<path d="M316.0 164V358" stroke="#303030"/>
+<path d="M316.0 412V542" stroke="#303030"/>
+<text x="316.0" y="572" font-size="19" fill="#9c9c9c" text-anchor="middle">20%</text>
+<path d="M372.0 164V358" stroke="#303030"/>
+<path d="M372.0 412V542" stroke="#303030"/>
+<text x="372.0" y="572" font-size="19" fill="#9c9c9c" text-anchor="middle">30%</text>
+<path d="M428.0 164V358" stroke="#303030"/>
+<path d="M428.0 412V542" stroke="#303030"/>
+<text x="428.0" y="572" font-size="19" fill="#9c9c9c" text-anchor="middle">40%</text>
+<path d="M484.0 164V358" stroke="#303030"/>
+<path d="M484.0 412V542" stroke="#303030"/>
+<text x="484.0" y="572" font-size="19" fill="#9c9c9c" text-anchor="middle">50%</text>
+<text x="344.0" y="600" font-size="19" fill="#9c9c9c" text-anchor="middle">доля прогонов, 95%-й интервал</text>
+<path d="M212.0 184H243.3" stroke="#338ced" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="225.9" cy="184" r="7" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<text x="252.3" y="191" font-size="19" fill="#efefef">3,9%</text>
+<path d="M220.4 209H274.2" stroke="#e76624" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M241.2 200.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<text x="283.2" y="216" font-size="19" fill="#efefef">6,6%</text>
+<path d="M284.4 248H458.1" stroke="#338ced" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="367.9" cy="248" r="7" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<text x="467.1" y="255" font-size="19" fill="#efefef">29,3%</text>
+<path d="M221.3 273H344.3" stroke="#e76624" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M276.2 264.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<text x="353.3" y="280" font-size="19" fill="#efefef">12,9%</text>
+<path d="M275.8 312H384.5" stroke="#338ced" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="324.2" cy="312" r="7" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<text x="393.5" y="319" font-size="19" fill="#efefef">21,5%</text>
+<path d="M204.0 337H246.8" stroke="#e76624" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M218.2 328.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<text x="255.8" y="344" font-size="19" fill="#efefef">2,5%</text>
+<path d="M212.9 432H241.7" stroke="#338ced" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="225.8" cy="432" r="7" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<text x="250.7" y="439" font-size="19" fill="#efefef">3,9%</text>
+<path d="M215.5 457H228.0" stroke="#e76624" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M220.8 448.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<text x="237.8" y="464" font-size="19" fill="#efefef">3,0%</text>
+<path d="M283.5 496H350.9" stroke="#338ced" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="315.5" cy="496" r="7" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<text x="359.9" y="503" font-size="19" fill="#efefef">19,9%</text>
+<path d="M276.9 521H332.9" stroke="#e76624" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M304.1 512.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
+<text x="341.9" y="528" font-size="19" fill="#efefef">17,9%</text>
+</svg>

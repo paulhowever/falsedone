@@ -30,6 +30,11 @@ def gap(a: list[bool], b: list[bool], clusters: list, seed: int = 0, draws: int 
     return {"rate": float(diff.sum() / len(at)), "low": float(low), "high": float(high)}
 
 
+def percent(share: float, lang: str = "en") -> str:
+    """One digit after the point; Russian puts a comma there."""
+    return f"{share:.1%}" if lang == "en" else f"{share:.1%}".replace(".", ",")
+
+
 def text(r: dict) -> str:
     if r["rate"] is None:
         return "—"
