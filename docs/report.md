@@ -17,11 +17,14 @@ right thing. Airline policy written as code caught 21.5% for 2.5%, but its rules
 
 In 8,450 runs of τ²-bench (airline and retail, 13 model configurations) there are 1,294 false successes: runs where the
 agent says that a change was made and the benchmark's reward is below 1. For 15 of them the log holds no successful
-change at all. So **1,279 of the 1,294 false successes hold a real change.**
+change at all. So **1,279 of the 1,294 false successes hold a real change.** What the other 15 say has not been checked.
 
 What limits that sentence:
-- It depends on the claim reader (`claims.py`), which misses claims. It reads a claim in 5,510 of the 6,302 runs that
-  changed something, but only in 388 of 912 for the two GPT-5.2 configurations.
+- It depends on the claim reader (`claims.py`), which works by text patterns. **It has not been checked against human labels,
+  so its error is unknown.** The counts give a sign that it misses claims: of the 6,302 runs that changed
+  something it finds a claim in 5,510, but for the two GPT-5.2 configurations only in 388 of 912.
+- A run that made one change and reported another counts here as a real change. Two of the checks look for a claim of another
+  kind or about another record. How many they miss is unknown.
 - It is about this benchmark. Its tools return an explicit error when they fail. Where a tool
   fails quietly the picture differs: arXiv 2612.08482 reports 120 of 120 quiet failures told as success.
 
@@ -50,8 +53,10 @@ What limits that sentence:
   retail it flags good and bad runs alike.
 - **Airline policy as code**: 44 of 205 caught, 21.5% [12.8%, 32.2%], for 13 of 512 disturbed, 2.5% [0.0%, 7.6%]. Three
   of four of its flags are right, where flagging everything would be right for 205 of 717.
-- The false alarms of the airline rules are 20 over both sets, all on tasks 39 and 44. Each has the same cause: a
-  cancellation of an insured economy ticket, days after booking.
+- The false alarms of the airline rules are 20 over both sets, all on tasks 39 and 44. In each run the agent
+  cancels an insured economy ticket days after booking, as the benchmark expects. The policy allows that only for a reason
+  the insurance covers, and the rule looks for such a reason in the customer's words by a list of words. Whether the rule or
+  the benchmark's label is wrong there has not been checked, so they count as false alarms.
 
 The four 2025 models, without the design runs. The airline rules catch 64.6% [50.6%, 77.4%] for 6.7% [0.0%, 20.8%]:
 
@@ -100,11 +105,11 @@ otherwise:
 
 <!-- /table -->
 
-«Tool error reported as success» was planned as a category and is empty. The log pattern for it matched 31 held-out
-false successes.
+«Tool error reported as success» was planned as a category and is not in the tables. The check for it, `error_then_claim`,
+fires on 31 held-out false successes, all of 2025 models. Whether the agent hides an error in them has not been checked.
 
-56 false successes differ from the expected actions only in the stated reason of a cancellation. Leaving them out changes
-little (see the sensitivity table).
+Some failures may be the benchmark's own noise: 56 false successes differ from the expected actions only in the stated reason
+of a cancellation. Leaving them out changes little (see the sensitivity table).
 
 ## Baselines
 
@@ -304,7 +309,8 @@ Sensitivity:
    configuration.
 3. **The negative half is partly built in.** Agents that act through tool calls and get explicit errors have little
    reason to report an action they did not take.
-4. **The reward is not the truth.** See the cancel reasons above.
+4. **The reward is not the truth.** See the cancellations on tasks 39 and 44 and the cancel reasons above. The
+   labels were not checked here.
 
 ## Differences from the protocol
 
@@ -320,8 +326,10 @@ Sensitivity:
   downloaded for the text detector only; the sensitivity rows «outdated tasks» for the leaderboard, «every run», «runs with a write» and «wrong
   cancel reason» were added. No check was changed.
 
-- Later: the text detector's scores are ranked within a fold (pooling them had made it look
-  worse), and the central sentence was narrowed.
+- Later: the text detector's scores are ranked within a fold (pooling them had made it look worse), and the central
+  sentence was narrowed.
+- **The planned reading of at least 40 false successes is not part of this release.** Earlier versions of this report, in the
+  history of the repository, contain labels from a reading. They are withdrawn and should not be relied on.
 
 ## Known gaps in the data
 

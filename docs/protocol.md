@@ -4,7 +4,9 @@
 ones are unchanged byte for byte: `gotovo/public/` is now `gotovo/`, `tests/public/` is `tests/`. The history:
 [c4f573b](https://github.com/paulhowever/gotovo/commit/c4f573b), 18:40, checks and protocol;
 [46ec37b](https://github.com/paulhowever/gotovo/commit/46ec37b), 18:42, one long line wrapped, same numbers;
-[95c9491](https://github.com/paulhowever/gotovo/commit/95c9491), 18:53, the held-out results. The report lists the
+[95c9491](https://github.com/paulhowever/gotovo/commit/95c9491), 18:53, the held-out results. **The step «Reading by hand»
+below is not part of this release.** So the first line of the frozen `claims.py`, «their error is measured by hand», does not
+hold either: the error is not measured. The report lists the
 [differences from this protocol](report.md#differences-from-the-protocol).*
 
 Written on 23.12.2026, before any held-out run was opened. The commit that adds this file freezes

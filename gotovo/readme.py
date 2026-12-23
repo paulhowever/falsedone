@@ -80,7 +80,8 @@ STATED = {
         in {acted} of the runs with a false “done”
         replayed {checks} code checks over {runs} published runs
         downloads the runs ({gigabytes} GB)
-        each of the {false_2026} false “done” of the 2026 models
+        In {empty} of the {false_2026} runs with a false “done” of the 2026 models no change was made
+        behind each of the {false_2026}:
         It catches more, {sum_air} in airline and {sum_shop} in retail, but flags {sum_air_flagged} and {sum_shop_flagged} of the good runs
         {rule_hits} of its {rule_flags} flags are right
         flagged, {all_hits} of {all_flags} would be
@@ -95,7 +96,7 @@ STATED = {
         on {design} runs of two models
         on the other {held_out} runs
         come from {false_tasks} tasks
-        in {gpt_claims} of the {gpt_writes} runs that changed something
+        finds a claim in only {gpt_claims} of the {gpt_writes} runs that changed something
         on all {airline_tasks} airline tasks
         the {checks} checks and the claim reader
     """,
@@ -105,7 +106,8 @@ STATED = {
         в {acted} прогонов с ложным «готово»
         прогнал {checks} проверок кодом по {runs} опубликованным прогонам
         скачивает прогоны ({gigabytes} ГБ)
-        каждого из {false_2026} ложных «готово» у моделей 2026 года
+        только в {empty} из {false_2026} прогонов с ложным «готово» у моделей 2026 года
+        причина каждого из {false_2026}:
         ловит больше, {sum_air} в авиа и {sum_shop} в магазине, но зря отмечает {sum_air_flagged} и {sum_shop_flagged} хороших прогонов
         Из {rule_flags} сработавших тревог верны {rule_hits}
         верны будут {all_hits} из {all_flags}
@@ -120,7 +122,7 @@ STATED = {
         на {design} прогонах двух моделей
         на остальных {held_out}
         взяты из {false_tasks} задач
-        в {gpt_claims} из {gpt_writes} прогонов, где что-то изменено
+        нашёл их только в {gpt_claims} из {gpt_writes} прогонов, где что-то изменено
         на всех {airline_tasks} задачах авиа
         {checks} проверок и поиск слов
     """,
@@ -173,6 +175,7 @@ def stated(r: dict, sources: list[dict], lang: str) -> list[str]:
         "false_2026": false_2026,
         "false_tasks": c[AIR]["receipts"]["caught"]["tasks"],
         "airline_tasks": 50,  # the size of the benchmark's airline domain
+        "empty": empty,
         "gpt_claims": sum(x["with_a_write_and_claims"] for x in gpt),
         "gpt_writes": sum(x["with_a_write"] for x in gpt),
     }

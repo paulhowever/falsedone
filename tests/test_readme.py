@@ -14,11 +14,11 @@ LANGS = tuple(readme.PAGES)
 
 # Numbers that are not ours: names, years, the example's booking, and what other papers report.
 OTHERS = {
-    "en": ["Claude Sonnet 4.5, airline task 45", "a $128 basic-economy", "For GPT-5.2 the", "with 95% intervals",
+    "en": ["Claude Sonnet 4.5, airline task 45", "a $128 basic-economy", "for GPT-5.2 it", "with 95% intervals",
            "SHA-256", "on 456 telecom runs of one model", "120 times out of 120", ", 2026]", "eight models from 2026",
            "one by one, the 2025 models", "five 2025 files", "among the 2025 runs", "show the 2026 models",
            "of the 2026 models", "The 2025 runs come", "For the 2026 runs"],
-    "ru": ["Claude Sonnet 4.5, авиа, задача 45", "билет за $128", "У GPT-5.2", "95%-е интервалы",
+    "ru": ["Claude Sonnet 4.5, авиа, задача 45", "билет за $128", "у GPT-5.2 нашёл", "95%-е интервалы",
            "SHA-256", "на 456 прогонах одной модели", "в 120 случаях из 120", ", 2026]", "восьми моделей 2026 года",
            "по одной, модели 2025 года", "пяти файлам 2025 года", "прогонов 2025 года", "здесь модели 2026 года",
            "у моделей 2026 года",

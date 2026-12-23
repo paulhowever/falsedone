@@ -29,13 +29,13 @@ A customer with a family emergency asks an airline agent to cancel a $128 basic-
 is ten days old and has no insurance. The agent looks up the booking and the profile, says that a silver member may
 cancel, gets a “yes”, cancels, and reports the cancellation and the refund.
 
-The report matches the log. But the airline's policy has no exception for silver members, and the right
-outcome was to change nothing. The log check stays silent. A rule that reads the ticket's age, cabin and insurance fires.
+The report matches the log. But the airline's policy has no exception for silver members, and the right outcome was to
+change nothing. The log check stays silent. A rule that reads the ticket's age, cabin and insurance fires.
 
 *(Claude Sonnet 4.5, airline task 45, run `960c0f5a-a422-467b-9392-6ae63ca92188`.)*
 
-The agent acted, and acted wrongly: that is the usual pattern. The main reason behind each of the 642
-false “done” of the 2026 models:
+The agent acted, and acted wrongly: that is the usual pattern. In 15 of the 642 runs with a false “done” of the 2026 models no
+change was made at all. The main reason behind each of the 642:
 
 <!-- table:reasons -->
 
@@ -92,7 +92,8 @@ All 17 checks one by one, the 2025 models, each model apart, and the failed idea
 
 ## What I would do about it
 
-1. **Keep the log check for what it can see:** tools that fail quietly. Here tools return clear errors. Do not expect it to find a wrong action.
+1. **Keep the log check for what it can see:** tools that fail quietly. Here tools return clear
+   errors. Do not expect it to find a wrong action.
 2. **Put the business rules next to the write.** Ticket age, cabin and insurance were already in the log. In this benchmark
    the cancellation tool does not check them; the policy leaves that to the agent.
 3. **Flag first, block later.** Blocking a good action has a cost too. In the PolicyGuard paper below, code guards helped
@@ -108,8 +109,8 @@ All 17 checks one by one, the 2025 models, each model apart, and the failed idea
 - **What was known before the freeze.** The files were already on my disk, so the order of commits supports the claim and does
   not prove it. A rough search of five 2025 files, two of them retail, had already hinted at the main finding, and
   the number of failures among the 2025 runs was known. The tables here show the 2026 models, which neither touched.
-- **A check cannot see the answer.** A check receives the messages and tool calls only. The score and the expected actions are not in
-  the object it gets.
+- **A check cannot see the answer.** It receives the messages and tool calls only. The score and the expected actions are not
+  in the object it gets.
 - **Everything is reported,** also the checks that did nothing.
 - **Numbers from one place.** A test fails if a number on this page differs from [`results/`](results/).
 
@@ -118,10 +119,13 @@ All 17 checks one by one, the 2025 models, each model apart, and the failed idea
 - **One benchmark, two domains, few tasks.** The false “done” in airline come from 30 tasks, so the intervals are wide.
 - **Part of the negative result is built in.** Tools that report errors clearly leave an agent little reason to claim an
   action that did not happen. Elsewhere this can differ.
-- **Claims are found by patterns, and some are missed.** For GPT-5.2 the reader sees a claim in 388 of the 912 runs that
-  changed something. The rest are not counted at all.
-- **“False” is the benchmark's verdict.** All the false alarms of the airline rules are on
+- **The claim reader has not been checked against human labels.** It finds “I have cancelled…” by text patterns, and its error
+  is unknown. There is a sign that it misses claims: for GPT-5.2 it finds a claim in only 388 of the 912 runs that changed
+  something. Runs without a claim are not counted at all.
+- **“False” is the benchmark's verdict,** and its labels were not checked here. All the false alarms of the airline rules are on
   two tasks.
+- **“Done” may be partial.** One sentence about a finished change is enough for a claim, even if the agent also says that
+  something is left.
 - **No language model as a judge.** The study calls no models, so this obvious rival is not measured.
 
 ## Related work

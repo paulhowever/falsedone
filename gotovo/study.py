@@ -1,7 +1,6 @@
 """Compute every number of docs/report.md from the downloaded runs."""
 
 import json
-import random
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
@@ -224,15 +223,4 @@ def study(rows: list[Row], text: bool = True) -> dict:
     }
     if text:
         out["text_detector"] = text_detector(everything)
-    return out
-
-
-def sample(rows: list[Row], per_part: int = 12, seed: int = 20261223) -> list[str]:
-    """Ids of held-out false successes for reading by hand: the same number from each part."""
-    rng = random.Random(seed)
-    out = []
-    for name, rs in slices(rows).items():
-        if name != "design":
-            ids = sorted(r.id for r in rs if not r.good and r.claims)
-            out += rng.sample(ids, min(per_part, len(ids)))
     return out
