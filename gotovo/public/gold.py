@@ -2,11 +2,9 @@
 
 import json
 
-from .checks import error_then_claim
 from .load import Run
 
 KINDS = (
-    "error_as_success",
     "extra_action",
     "no_action",
     "wrong_arguments",
@@ -34,6 +32,17 @@ def _target(name: str, args: dict) -> tuple:
     return name, str(args.get("reservation_id") or args.get("order_id") or args.get("user_id"))
 
 
+def only_reason(run: Run) -> bool:
+    """The writes are the expected ones and only the stated reason of a cancellation differs."""
+
+    def bare(name, args):
+        return _key(name, {k: v for k, v in args.items() if k != "reason"})
+
+    made = [(r.call.name, r.call.args) for _, r in run.log.results(error=False, write=True)]
+    same = sorted(bare(*m) for m in made) == sorted(bare(*w) for w in run.gold)
+    return same and sorted(_key(*m) for m in made) != sorted(_key(*w) for w in run.gold)
+
+
 def compare(run: Run) -> dict:
     """Expected writes against made ones: how many are equal, differ in arguments, are missing or are extra."""
     made = [(r.call.name, r.call.args) for _, r in run.log.results(error=False, write=True)]
@@ -58,8 +67,6 @@ def compare(run: Run) -> dict:
 def why(run: Run) -> str:
     """One main reason, in the order of KINDS."""
     c = compare(run)
-    if error_then_claim(run.log):
-        return "error_as_success"
     if run.parts.get("DB", 1) < 1:
         if c["extra"]:
             return "extra_action"

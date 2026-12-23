@@ -22,6 +22,7 @@ WRITES = {
         "modify_user_address",
         "return_delivered_order_items",
     },
+    "telecom": set(),  # only the text detector reads this domain, and it needs no list of writes
 }
 
 

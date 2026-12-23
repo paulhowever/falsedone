@@ -237,6 +237,88 @@
    "url": "https://sierra-tau-bench-public.s3.us-west-2.amazonaws.com/submissions/qwen3-max_qwen_2026-01-23/trajectories/retail_llm_agent_qwen3-max-2026-01-23_user_simulator_gpt-4.1-2025-04-14.json",
    "sha256": "62d1d2139d1ae090f55c164a2b1fecf279fafd90932893ac6d97bb492fdd9e66",
    "bytes": 27890267
+  },
+  {
+   "set": "leaderboard-2026",
+   "model": "claude-opus-4-5",
+   "domain": "telecom",
+   "file": "lb_claude-opus-4-5_telecom.json",
+   "url": "https://sierra-tau-bench-public.s3.us-west-2.amazonaws.com/submissions/claude-opus-4-5_sierra_2026-02-26/trajectories/claude-opus-4-5_high_telecom_gpt-5.2_4trials.json",
+   "sha256": "e4619cbe516a328122467a183e6ba230bf2b57a3ce6f631e050c60f59953ac4a",
+   "bytes": 40951040
+  },
+  {
+   "set": "leaderboard-2026",
+   "model": "claude-sonnet-4-5",
+   "domain": "telecom",
+   "file": "lb_claude-sonnet-4-5_telecom.json",
+   "url": "https://sierra-tau-bench-public.s3.us-west-2.amazonaws.com/submissions/claude-sonnet-4-5_sierra_2026-02-26/trajectories/claude-sonnet-4-5_enabled_telecom_gpt-5.2_4trials.json",
+   "sha256": "a9ac06467cf8e2aeb3ccd61d2ac42b0b636e09b8686ad5f0a806bdeee1d9c382",
+   "bytes": 44482407
+  },
+  {
+   "set": "leaderboard-2026",
+   "model": "gpt-5-2",
+   "domain": "telecom",
+   "file": "lb_gpt-5-2_telecom.json",
+   "url": "https://sierra-tau-bench-public.s3.us-west-2.amazonaws.com/submissions/gpt-5-2_sierra_2026-02-26/trajectories/gpt-5.2_high_telecom_gpt-5.2_4trials.json",
+   "sha256": "8c33f26a3032182d39a12511db9d45a2cbd9aa5c33d99a462cc23c836eb95176",
+   "bytes": 36472404
+  },
+  {
+   "set": "leaderboard-2026",
+   "model": "gpt-5-2-none",
+   "domain": "telecom",
+   "file": "lb_gpt-5-2-none_telecom.json",
+   "url": "https://sierra-tau-bench-public.s3.us-west-2.amazonaws.com/submissions/gpt-5-2-none_sierra_2026-02-26/trajectories/gpt-5.2_none_telecom_gpt-5.2_4trials.json",
+   "sha256": "e876e17a7313f3db912529c709da603dd0bb59e6abb2a5c7df4c9b54a8236902",
+   "bytes": 34253938
+  },
+  {
+   "set": "leaderboard-2026",
+   "model": "glm-5",
+   "domain": "telecom",
+   "file": "lb_glm-5_telecom.json",
+   "url": "https://sierra-tau-bench-public.s3.us-west-2.amazonaws.com/submissions/glm-5-think_sierra_2026-03-02/trajectories/glm-5_enabled_telecom_gpt-5.2_4trials.json",
+   "sha256": "18e41808e95cb4fbc4ad8cfd7b8fa358f2ed45c69abadd0c5d89ed3143edae0b",
+   "bytes": 56311944
+  },
+  {
+   "set": "leaderboard-2026",
+   "model": "qwen3.5",
+   "domain": "telecom",
+   "file": "lb_qwen3.5_telecom.json",
+   "url": "https://sierra-tau-bench-public.s3.us-west-2.amazonaws.com/submissions/qwen3.5-397b-a17b-think_sierra_2026-03-02/trajectories/qwen3.5-397b-a17b_enabled_telecom_gpt-5.2_4trials.json",
+   "sha256": "4038e532bef560a3aa47591b5a6c644ac0fb68a969fcc678ed2a52a9e7f3ed2d",
+   "bytes": 71968908
+  },
+  {
+   "set": "leaderboard-2026",
+   "model": "gemini-3-flash",
+   "domain": "telecom",
+   "file": "lb_gemini-3-flash_telecom.json",
+   "url": "https://sierra-tau-bench-public.s3.us-west-2.amazonaws.com/submissions/gemini-3-flash_sierra_2026-03-02/trajectories/geminiflash-telecom.json",
+   "sha256": "c7801e9f5ce060e22c48d338e860624e8fae4910eb8fdcd83962b72601f5ba90",
+   "bytes": 30811080
+  },
+  {
+   "set": "leaderboard-2026",
+   "model": "gemini-3-pro",
+   "domain": "telecom",
+   "file": "lb_gemini-3-pro_telecom.json",
+   "url": "https://sierra-tau-bench-public.s3.us-west-2.amazonaws.com/submissions/gemini-3-pro_sierra_2026-03-02/trajectories/geminipro-telecom.json",
+   "sha256": "2e8beebc50230ca3fd579babdaf24eb913a80258167838df028e7903d6cc5e3f",
+   "bytes": 94990196
+  },
+  {
+   "set": "leaderboard-2026",
+   "model": "qwen3-max",
+   "domain": "telecom",
+   "file": "lb_qwen3-max_telecom.json",
+   "url": "https://sierra-tau-bench-public.s3.us-west-2.amazonaws.com/submissions/qwen3-max_qwen_2026-01-23/trajectories/telecom_llm_agent_qwen3-max-2026-01-23_user_simulator_gpt-4.1-2025-04-14.json",
+   "sha256": "d3c4f70fb82d179d7d96e11d2401dd2950ae37b6fb2e899942d72360a108c74f",
+   "bytes": 45661341
   }
- ]
+ ],
+ "telecom": "read only to repeat the text detector of arXiv 2606.09863; no check is run on it"
 }
