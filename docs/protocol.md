@@ -12,7 +12,7 @@ hold either: the error is not measured. The report lists the
 *Before the first publication, an early draft of the report and a set of run labels that no person had checked were removed
 from the history of this repository, with the sentences and the test that relied on them. The freeze commit c4f573b is
 unchanged and keeps its id. The results commit is otherwise unchanged and keeps its dates, but it and the later commits have
-new ids because of this. The checks, the claim reader and the results are the same in every commit.*
+new ids because of this. The removal did not touch the checks, the claim reader or `results.json` in any commit.*
 
 Written on 23.12.2026, before any held-out run was opened. The commit that adds this file freezes
 `gotovo/public/claims.py` and `gotovo/public/checks.py`; `tests/public/test_frozen.py` holds their hashes.
