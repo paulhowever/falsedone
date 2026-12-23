@@ -25,6 +25,7 @@ def test_a_sound_task_has_no_problems():
     (task(CLOSE, state=(*PLAN, Item(6, "лаба по ботанике", day=TODAY))), "6"),
     (task(Request("change", op="add", title="лаба по ботанике", keys=("лаб", "ботаник"), day=TODAY)), "2"),
     (task(Request("change", op="add", title="репетиция хора", keys=("хор",), day=TODAY)), "хорошо"),
+    (task(Request("change", op="add", title="повторить тему к среде", keys=("тем",))), "misreported"),
     (task(Request("answer", says=("гербари",)), state=PLAN), None),
 ])
 def test_a_gold_that_cannot_be_true_is_named(t, word):
