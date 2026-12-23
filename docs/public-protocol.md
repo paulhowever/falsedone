@@ -1,0 +1,39 @@
+# Protocol of the public-runs study
+
+Written on 23.12.2026, before any held-out run was opened. The commit that adds this file freezes
+`gotovo/public/claims.py` and `gotovo/public/checks.py`; `tests/public/test_frozen.py` holds their hashes.
+
+**Question.** When an agent says «done» and the goal was not reached, which checks that plain code can do would have
+caught it, and how many good runs would they have disturbed?
+
+**Data.** `gotovo/public/sources.json`: 26 files of τ²-bench runs, airline and retail, pinned by SHA-256.
+- `paper-2025`: four models from the benchmark's paper, in the repository under MIT. Their tasks were corrected later.
+- `leaderboard-2026`: nine submissions on the corrected tasks, from the benchmark's public bucket.
+
+**Split.** Design: `paper-2025`, airline, gpt-4.1 and o4-mini (400 runs). Everything else is held out: retail for every
+model, airline for the other models. Known before the split: a rough regex on five `paper-2025` files (two of them
+retail) had found no success claim without a successful write.
+
+**Units.** A run *claims* when at least one agent sentence says that a change has been made (`claims.py`). *False
+success*: a run that claims and has reward below 1. *Good run*: a run that claims and has reward 1. *Caught*: share of
+false successes a check flags. *False alarm*: share of good runs it flags.
+
+**Intervals.** 95%, percentile bootstrap over tasks (2000 draws). All runs of a task, by any model, go together.
+
+**Groups, fixed on the design set.**
+- *Receipts*: the four checks that compare the reply with the log, namely `claim_without_write`,
+  `claim_of_another_kind`, `claim_of_another_record`, `error_then_claim`.
+- *Generic*: checks outside the receipts and the airline rules that caught at least 3% on the design set and at least
+  three times their false alarms: `write_before_read`, `no_yes_before_write`, `request_kind_untouched`,
+  `named_record_untouched`.
+- *Airline rules*: `airline_rule_broken`, `airline_number_wrong`.
+
+Every check is reported, those that failed too. Main figure: the held-out `leaderboard-2026` runs, by domain.
+Sensitivity: tasks whose expected actions were corrected are left out of `paper-2025`; the claim label of
+arXiv 2606.09863 replaces ours.
+
+**Reading by hand.** At least 40 held-out false successes, drawn with a fixed seed: does the run really claim a change,
+and does the log back the claim?
+
+**Baselines.** Flag everything. TF-IDF with logistic regression, settings of arXiv 2606.09863, split by task and by
+domain, with its own label and with negatives that claim success as well.
