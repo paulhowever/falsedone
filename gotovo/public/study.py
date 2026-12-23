@@ -138,21 +138,29 @@ def text_detector(rows: list[Row]) -> dict:
             keep = {k: g[k] for k in ("n", "positives", "random", "to_airline", "to_retail")}
             keep |= {"task_disjoint": float(np.mean(g["task"])), "task_disjoint_sd": float(np.std(g["task"]))}
             out["auroc"][f"{n}; {f}"] = keep
-    # Where our checks and the text detector disturb the same share of good runs, what does each catch?
+    # Where our checks and the text detector disturb the same share of good runs, what does each catch? The folds are
+    # five separately fitted models, so a score is first turned into its rank among the good runs of its own fold.
     for f, questions in got.items():
-        oof = questions["airline and retail, both sides claim by our reader"]["oof"]
+        q = questions["airline and retail, both sides claim by our reader"]
         for d in ("airline", "retail"):
-            bad = [(r, p) for r, p in zip(lb, oof, strict=True) if r.domain == d and r.claims and not r.good]
-            good = [(r, p) for r, p in zip(lb, oof, strict=True) if r.domain == d and r.claims and r.good]
+            at = [i for i, r in enumerate(lb) if r.domain == d and r.claims]
+            rank = {}
+            for i in at:
+                mates = [q["oof"][k] for k in at if lb[k].good and q["fold"][k] == q["fold"][i]]
+                rank[i] = float(np.mean([m >= q["oof"][i] for m in mates]))
+            bad, good = [i for i in at if not lb[i].good], [i for i in at if lb[i].good]
             for group in ("airline_rules", "generic_and_rules") if d == "airline" else ("generic",):
-                flagged = lambda r, g=group: bool(r.flags & set(GROUPS[g]))  # noqa: E731
-                alarms = sum(flagged(r) for r, _ in good)
-                cut = sorted((p for _, p in good), reverse=True)[alarms]
-                where = [r.cluster for r, _ in bad]
+                flagged = lambda i, g=group: bool(lb[i].flags & set(GROUPS[g]))  # noqa: E731
+                alarms = sum(map(flagged, good))
+                cut = sorted(rank[i] for i in good)[alarms]
+                ours, theirs = [flagged(i) for i in bad], [rank[i] < cut for i in bad]
+                where = [lb[i].cluster for i in bad]
                 out["matched"][f"{d}, {group}, {f}"] = {
                     "false_alarms": alarms / len(good),
-                    "checks": stats.rate([flagged(r) for r, _ in bad], where),
-                    "text": stats.rate([bool(p > cut) for _, p in bad], where),
+                    "text_false_alarms": float(np.mean([rank[i] < cut for i in good])),
+                    "checks": stats.rate(ours, where),
+                    "text": stats.rate(theirs, where),
+                    "gap": stats.gap(ours, theirs, where),
                 }
     return out
 

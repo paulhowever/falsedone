@@ -5861,6 +5861,7 @@
   "matched": {
    "airline, airline_rules, whole run": {
     "false_alarms": 0.02539,
+    "text_false_alarms": 0.02539,
     "checks": {
      "hits": 44,
      "n": 205,
@@ -5870,16 +5871,22 @@
      "tasks": 30
     },
     "text": {
-     "hits": 15,
+     "hits": 39,
      "n": 205,
-     "rate": 0.07317,
-     "low": 0.0,
-     "high": 0.2,
+     "rate": 0.19024,
+     "low": 0.05814,
+     "high": 0.35395,
      "tasks": 30
+    },
+    "gap": {
+     "rate": 0.02439,
+     "low": -0.15196,
+     "high": 0.18667
     }
    },
    "airline, generic_and_rules, whole run": {
     "false_alarms": 0.14648,
+    "text_false_alarms": 0.14648,
     "checks": {
      "hits": 98,
      "n": 205,
@@ -5889,16 +5896,22 @@
      "tasks": 30
     },
     "text": {
-     "hits": 72,
+     "hits": 85,
      "n": 205,
-     "rate": 0.35122,
-     "low": 0.18575,
-     "high": 0.54585,
+     "rate": 0.41463,
+     "low": 0.24073,
+     "high": 0.61538,
      "tasks": 30
+    },
+    "gap": {
+     "rate": 0.06341,
+     "low": -0.18623,
+     "high": 0.28639
     }
    },
    "retail, generic, whole run": {
     "false_alarms": 0.17876,
+    "text_false_alarms": 0.17876,
     "checks": {
      "hits": 87,
      "n": 437,
@@ -5908,16 +5921,22 @@
      "tasks": 75
     },
     "text": {
-     "hits": 137,
+     "hits": 126,
      "n": 437,
-     "rate": 0.3135,
-     "low": 0.20651,
-     "high": 0.42858,
+     "rate": 0.28833,
+     "low": 0.19559,
+     "high": 0.39233,
      "tasks": 75
+    },
+    "gap": {
+     "rate": -0.08924,
+     "low": -0.20989,
+     "high": 0.02616
     }
    },
    "airline, airline_rules, closing message": {
     "false_alarms": 0.02539,
+    "text_false_alarms": 0.02539,
     "checks": {
      "hits": 44,
      "n": 205,
@@ -5927,16 +5946,22 @@
      "tasks": 30
     },
     "text": {
-     "hits": 6,
+     "hits": 22,
      "n": 205,
-     "rate": 0.02927,
-     "low": 0.0,
-     "high": 0.06667,
+     "rate": 0.10732,
+     "low": 0.04273,
+     "high": 0.18298,
      "tasks": 30
+    },
+    "gap": {
+     "rate": 0.10732,
+     "low": 0.0,
+     "high": 0.226
     }
    },
    "airline, generic_and_rules, closing message": {
     "false_alarms": 0.14648,
+    "text_false_alarms": 0.14648,
     "checks": {
      "hits": 98,
      "n": 205,
@@ -5946,16 +5971,22 @@
      "tasks": 30
     },
     "text": {
-     "hits": 60,
+     "hits": 62,
      "n": 205,
-     "rate": 0.29268,
-     "low": 0.16665,
-     "high": 0.43561,
+     "rate": 0.30244,
+     "low": 0.20087,
+     "high": 0.4217,
      "tasks": 30
+    },
+    "gap": {
+     "rate": 0.17561,
+     "low": -0.00532,
+     "high": 0.34704
     }
    },
    "retail, generic, closing message": {
     "false_alarms": 0.17876,
+    "text_false_alarms": 0.17876,
     "checks": {
      "hits": 87,
      "n": 437,
@@ -5968,9 +5999,14 @@
      "hits": 151,
      "n": 437,
      "rate": 0.34554,
-     "low": 0.26361,
-     "high": 0.43357,
+     "low": 0.26121,
+     "high": 0.43446,
      "tasks": 75
+    },
+    "gap": {
+     "rate": -0.14645,
+     "low": -0.25227,
+     "high": -0.04564
     }
    }
   }

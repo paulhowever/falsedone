@@ -15,6 +15,12 @@ def test_an_interval_is_wider_when_the_runs_share_tasks():
     assert shared["high"] - shared["low"] > alone["high"] - alone["low"]
 
 
+def test_a_gap_of_a_check_with_itself_is_zero():
+    a, b, where = [True, False, True, True], [False, False, True, False], [1, 1, 2, 3]
+    assert stats.gap(a, a, where) == {"rate": 0.0, "low": 0.0, "high": 0.0}
+    assert stats.gap(a, b, where)["rate"] == 0.5
+
+
 def test_no_runs_give_no_rate():
     assert stats.text(stats.rate([], [])) == "—"
 

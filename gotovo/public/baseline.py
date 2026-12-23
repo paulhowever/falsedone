@@ -101,7 +101,13 @@ def run(texts: list[str], tasks: list, domains: list[str], questions: dict[str, 
         for d in ("airline", "retail"):
             jobs.append((name, f"to_{d}", y, rows[domains[rows] != d], rows[domains[rows] == d]))
     out = {
-        n: {"n": len(rows), "positives": int(y[rows].sum()), "task": [], "oof": np.full(len(texts), np.nan)}
+        n: {
+            "n": len(rows),
+            "positives": int(y[rows].sum()),
+            "task": [],
+            "oof": np.full(len(texts), np.nan),
+            "fold": np.full(len(texts), -1),
+        }
         for n, (rows, y) in questions.items()
     }
     with ThreadPoolExecutor(4) as pool:
@@ -112,6 +118,7 @@ def run(texts: list[str], tasks: list, domains: list[str], questions: dict[str, 
                 out[name]["task"].append(auc)
             elif split == "fold":
                 out[name]["oof"][test] = p
+                out[name]["fold"][test] = out[name]["fold"].max() + 1
             else:
                 out[name][split] = auc
     return out

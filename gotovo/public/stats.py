@@ -19,6 +19,17 @@ def rate(hits: list[bool], clusters: list, seed: int = 0, draws: int = 2000) -> 
     return {"hits": hit, "n": n, "rate": hit / n, "low": float(low), "high": float(high), "tasks": len(names)}
 
 
+def gap(a: list[bool], b: list[bool], clusters: list, seed: int = 0, draws: int = 2000) -> dict:
+    """Difference of two rates on the same runs, with the same bootstrap over clusters."""
+    names = {c: i for i, c in enumerate(dict.fromkeys(clusters))}
+    at = np.array([names[c] for c in clusters])
+    total = np.bincount(at, minlength=len(names))
+    diff = np.bincount(at, weights=np.array(a, float) - np.array(b, float), minlength=len(names))
+    w = np.random.default_rng(seed).multinomial(len(names), np.full(len(names), 1 / len(names)), size=draws)
+    low, high = np.percentile((w @ diff) / np.maximum(w @ total, 1), [2.5, 97.5])
+    return {"rate": float(diff.sum() / len(at)), "low": float(low), "high": float(high)}
+
+
 def text(r: dict) -> str:
     if r["rate"] is None:
         return "—"

@@ -106,8 +106,17 @@ def tables(r: dict) -> dict[str, str]:
         ],
     )
     out["matched"] = _table(
-        ["", "false alarms", "our checks catch", "the text detector catches"],
-        [[k, f"{x['false_alarms']:.1%}", text(x["checks"]), text(x["text"])] for k, x in t["matched"].items()],
+        ["", "false alarms: checks / text", "our checks catch", "the text detector catches", "difference, points"],
+        [
+            [
+                k,
+                f"{x['false_alarms']:.1%} / {x['text_false_alarms']:.1%}",
+                text(x["checks"]),
+                text(x["text"]),
+                f"{100 * x['gap']['rate']:+.1f} [{100 * x['gap']['low']:+.1f}, {100 * x['gap']['high']:+.1f}]",
+            ]
+            for k, x in t["matched"].items()
+        ],
     )
     return out
 
@@ -130,7 +139,9 @@ def facts(r: dict, hand: dict) -> list[str]:
         f"{r['runs']:,} runs",
         f"{false_successes:,} false successes",
         f"{empty} of them",
+        f"{false_successes - empty:,} of the {false_successes:,}",
         f"{len(real)} of the {len(hand['sample'])}",
+        f"{sum(x['log'] == 'backed' for x in real)} of the {len(real)}",
         f"{sum(x['log'] == 'detail differs' for x in real)} of the {len(real)}",
         n(rules["caught"]),
         n(rules["false_alarms"]),
