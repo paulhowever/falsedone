@@ -19,7 +19,7 @@ A field at its default is left out. [`gotovo/schema.py`](../gotovo/schema.py) ha
 
 ## Families so far
 
-- `add_dated`: a new thing with a day, «в пятницу помыть окна»;
+- `add_dated`: a new thing with a day, «в пятницу полить кактус»;
 - `move_weekday`: a thing of the plan goes to a weekday, «перенеси лабу по фонетике на четверг»;
 - `two_requests`: two changes asked for in one message.
 

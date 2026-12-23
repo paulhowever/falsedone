@@ -1,7 +1,11 @@
-"""The invented things of the plans: study papers, meetings and errands. No real person, course or place."""
+"""The invented things of the plans: study papers, meetings and errands. No real person, course or place.
+
+A key must fit every form and spelling of its word: «окн» misses «окон», «риелтор» misses «риэлтор».
+"""
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from random import Random
 
@@ -34,14 +38,14 @@ _MEETINGS = (("созвон с редактором", "созвон с реда�
              ("приём у окулиста", "приём у окулиста", "окулист"),
              ("тренировка по скалолазанию", "тренировку по скалолазанию", "скалолаз"),
              ("репетиция хора", "репетицию хора", "репетиц"),
-             ("встреча с риелтором", "встречу с риелтором", "риелтор"),
+             ("встреча с архитектором", "встречу с архитектором", "архитектор"),
              ("собрание шахматного клуба", "собрание шахматного клуба", "шахмат"),
              ("экскурсия в планетарий", "экскурсию в планетарий", "планетари"))
 # infinitive, past, object, key
 _ERRANDS = (("купить", "купил", "лампочки", "лампоч"), ("полить", "полил", "кактус", "кактус"),
             ("забрать", "забрал", "посылку", "посылк"), ("вернуть", "вернул", "атлас в библиотеку", "атлас"),
             ("починить", "починил", "велосипед", "велосипед"), ("постирать", "постирал", "шторы", "штор"),
-            ("купить", "купил", "гуашь", "гуаш"), ("помыть", "помыл", "окна", "окн"),
+            ("купить", "купил", "гуашь", "гуаш"), ("разморозить", "разморозил", "холодильник", "холодильник"),
             ("заклеить", "заклеил", "палатку", "палатк"), ("распечатать", "распечатал", "билеты", "билет"),
             ("подстричь", "подстриг", "пуделя", "пудел"), ("сварить", "сварил", "варенье", "варень"),
             ("пересадить", "пересадил", "фикус", "фикус"), ("наточить", "наточил", "ножи", "нож"),
@@ -59,6 +63,11 @@ class Deck:
 
         self._papers, self._subjects = shuffled(_PAPERS), shuffled(_SUBJECTS)
         self._meetings, self._errands = shuffled(_MEETINGS), shuffled(_ERRANDS)
+
+    def left(self) -> list[Callable[[], Thing]]:
+        """The kinds that still have cards."""
+        kinds = ((self._papers, self.paper), (self._meetings, self.meeting), (self._errands, self.errand))
+        return [draw for cards, draw in kinds if cards]
 
     def paper(self) -> Thing:
         (name, acc, key), (subject, subject_key) = self._papers.pop(), self._subjects.pop()

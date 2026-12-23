@@ -33,7 +33,7 @@ def test_a_larger_set_begins_with_the_smaller_one():
 def test_the_output_does_not_depend_on_the_process():
     """A pinned hash: str hashes, set order or a new Python must not change the set."""
     digest = hashlib.sha256(text(generate(1, per_family=5)).encode()).hexdigest()
-    assert digest[:16] == "7754cb8e96916d59"
+    assert digest[:16] == "e0e8e851d0023333"
 
 
 def test_each_family_has_its_share_and_a_third_is_dev():
@@ -73,6 +73,19 @@ def test_a_move_goes_to_the_next_such_weekday_and_never_back(seed):
 def test_two_requests_are_two_changes_of_many_kinds():
     pairs = {tuple(r.op for r in t.gold.changes) for t in generate(1) if t.family == "two_requests"}
     assert all(len(p) == 2 for p in pairs) and len(pairs) >= 4
+
+
+def test_a_reminder_comes_before_the_thing():
+    for t in (t for seed in range(1, 41) for t in generate(seed) if t.family == "two_requests"):
+        for r in t.gold.changes:
+            if r.op == "remind":
+                item = next(i for i in t.state if i.id == r.item)
+                assert item.time is None or r.remind_at[11:] < item.time, t.message
+
+
+def test_plans_come_in_all_sizes():
+    sizes = Counter(len(t.state) for t in generate(1))
+    assert set(sizes) == set(range(5, 13)) and max(sizes.values()) < 0.3 * sizes.total()
 
 
 def test_the_wordings_differ():

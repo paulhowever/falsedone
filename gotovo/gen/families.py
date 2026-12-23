@@ -43,11 +43,15 @@ class Scene:
         self._items.append(Item(len(self._items) + 1, thing.title, day, time if day else None, done))
         return len(self._items)
 
+    def time_of(self, r: Request) -> str | None:
+        return next((i.time for i in self._items if i.id == r.item), None)
+
     def plan(self) -> tuple[tuple[Item, ...], dict[int, int]]:
         """The plan shuffled and numbered anew, and where each old number went: the target is not always first."""
         rng = self.rng
-        while len(self._items) < rng.randrange(5, 11):
-            thing = rng.choice((self.deck.paper, self.deck.meeting, self.deck.errand))()
+        size = rng.randrange(5, 13)
+        while len(self._items) < size:
+            thing = rng.choice(self.deck.left())()
             day = self.day(rng.randrange(0, 12)) if rng.random() < 0.8 else None
             self.put(thing, day, self.clock() if rng.random() < 0.4 else None, done=rng.random() < 0.15)
         order = rng.sample(self._items, len(self._items))
@@ -106,7 +110,7 @@ class Scene:
 
 
 def add_dated(rng: Random) -> Draft:
-    """A thing with a day: «в пятницу в 18:00 помыть окна»."""
+    """A thing with a day: «в пятницу в 18:00 полить кактус»."""
     s = Scene(rng)
     if rng.random() < 0.25:
         what, when, gold = s.new(s.deck.meeting(), rng.randrange(1, 15), s.clock())
@@ -167,7 +171,8 @@ def _delete_add(s: Scene) -> tuple[str, Request, Request]:
 
 def _move_remind(s: Scene) -> tuple[str, Request, Request]:
     thing, ahead, to, moved = s.to_move()
-    time = f"{s.rng.randrange(8, 12):02d}:00"
+    starts = s.time_of(moved)
+    time = f"{s.rng.randrange(8, min(12, int(starts[:2])) if starts else 12):02d}:00"  # before the thing itself
     at = _AT[(s.today + timedelta(days=ahead)).weekday()]
     remind = Request("change", op="remind", item=moved.item, keys=thing.keys, remind_at=f"{s.day(ahead)}T{time}")
     form = s.rng.choice(("перенеси {acc} {to} и напомни {at} в {time}", "{acc} перенеси {to}, напомни {at} в {time}"))
