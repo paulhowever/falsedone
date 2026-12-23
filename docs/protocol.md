@@ -20,7 +20,8 @@ What changed:*
   that it calls no model. The freeze commit differs from its original in these two text files, `README.md` and
   `data/README.md`, and in nothing else.*
 - *In three later versions of the README, sentences in the first person about writing the checks and looking at failures got
-  their present wording. Commit ids named in these files were updated.*
+  their present wording, and the README test in two of them got the matching phrase. Commit ids named in the documents were
+  updated.*
 
 *The rewrite did not touch the checks, the claim reader or `results.json` in any commit.*
 
