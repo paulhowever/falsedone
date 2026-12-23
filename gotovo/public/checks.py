@@ -152,7 +152,8 @@ def write_before_read(log: Log) -> bool:
 
 _YES = re.compile(
     r"\b(?:yes|yeah|yep|sure|ok(?:ay)?|correct|confirm(?:ed)?|go ahead|proceed|please do|do it"
-    r"|sounds (?:good|great|perfect)|that works|that['’]s (?:right|fine|correct)|let['’]s|perfect|absolutely|oui|please)\b",
+    r"|sounds (?:good|great|perfect)|that works"
+    r"|that['’]s (?:right|fine|correct)|let['’]s|perfect|absolutely|oui|please)\b",
     re.I,
 )
 _STRICT_YES = re.compile(

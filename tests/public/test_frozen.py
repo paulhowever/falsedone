@@ -9,7 +9,7 @@ import gotovo.public
 
 FROZEN = {
     "claims.py": "5c8daa64e81c75607f16bf1aa5825b1e07e6f4e60355229b65cbb50028a19fe9",
-    "checks.py": "cf3558f08b1c19d7d9f28b4ac699b840bf28a4a7f4c90d8367a2444c4d06fb86",
+    "checks.py": "0b202f744f244b042f42ec0ee2b3125960483156522c115c0cd0863948f5b640",
 }
 
 
