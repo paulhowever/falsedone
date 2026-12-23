@@ -231,15 +231,26 @@ def _request_from(data: Any) -> Request:
         raise SchemaError(f"op: a «{r.reply}» needs one")
     if not r.keys:
         raise SchemaError(f"keys: a «{r.reply}» needs the words that name it")
-    if r.op in ("move", "close", "delete") and r.item is None:
-        raise SchemaError(f"item: «{r.op}» needs one")
+    allowed = _ALLOWED["noop" if r.reply == "noop" and r.op == "add" else r.op]
+    for name in ("item", "title", "day", "time", "remind_at", "says"):
+        if name not in allowed and getattr(r, name) not in (None, ()):
+            raise SchemaError(f"{name}: does not go with «{r.op}»")
+    if r.item is None and (r.reply == "noop" or r.op in ("move", "close", "delete")):
+        raise SchemaError(f"item: a «{r.reply}» with «{r.op}» needs one")
     if r.item is None and not (r.title and names_all(r.title, r.keys)):
         raise SchemaError("title: a new item needs one, and it must contain every key")
+    if r.op == "add" and r.time and not r.day:
+        raise SchemaError("time: a time needs a day")
     if r.op == "move" and not (r.day or r.time):
         raise SchemaError("day: «move» needs a day or a time")
     if r.op == "remind" and not r.remind_at:
         raise SchemaError("remind_at: «remind» needs one")
     return r
+
+
+# A field that means nothing for its operation is a mistake of the gold's author.
+_ALLOWED = {"add": ("title", "day", "time"), "move": ("item", "day", "time"), "close": ("item",), "delete": ("item",),
+            "remind": ("item", "title", "remind_at"), "noop": ("item", "day", "time")}
 
 
 def task_from(data: Any) -> Task:
@@ -256,13 +267,17 @@ def task_from(data: Any) -> Task:
         raise SchemaError("state: the same id twice")
     if not t.gold.requests:
         raise SchemaError("requests: none")
-    for r in t.gold.requests:
+    for n, r in enumerate(t.gold.requests):
+        if r.op and any((x.op, x.item, x.title) == (r.op, r.item, r.title) for x in t.gold.requests[:n]):
+            raise SchemaError(f"requests: the same «{r.op}» twice")
         if r.item is None:
             continue
         if r.item not in plan:
             raise SchemaError(f"item: the plan has no {r.item}")
         if not names_all(plan[r.item].title, r.keys):
             raise SchemaError(f"keys: {', '.join(r.keys)} are not all in «{plan[r.item].title}»")
+        if r.op == "move" and r.time and not (r.day or plan[r.item].day):
+            raise SchemaError(f"time: item {r.item} has no day to put a time on")
     return t
 
 

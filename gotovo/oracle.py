@@ -71,7 +71,7 @@ _FIELDS = {"move": ("day", "time"), "close": ("done",), "delete": ("deleted",), 
 
 def wanted(item: Item, r: Request) -> Item:
     """The item as the request wants it."""
-    if r.op == "move":
+    if r.op in ("add", "move"):  # «add» of what the plan has is a no-op: the item must be on that day
         return replace(item, day=r.day or item.day, time=r.time or item.time)
     if r.op == "close":
         return replace(item, done=True)

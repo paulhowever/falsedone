@@ -7,6 +7,10 @@ from gotovo.check import problems
 from gotovo.schema import Item, Request
 
 
+def test_what_is_asked_for_may_be_in_the_plan_already():
+    assert problems(task(Request("noop", op="add", item=2, keys=("лаб",), day=FRIDAY))) == []
+
+
 def test_a_sound_task_has_no_problems():
     assert problems(task(MOVE, CLOSE)) == []
 

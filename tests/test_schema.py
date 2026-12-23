@@ -66,6 +66,19 @@ def test_an_outcome_survives_a_round_trip():
     ({"gold": {"requests": [{"reply": "change", "op": "add", "keys": ["а"]}]}}, "title"),
     ({"gold": {"requests": [{"reply": "change", "op": "remind", "item": 1, "keys": ["отчет"]}]}}, "remind_at"),
     ({"gold": {"requests": [{"reply": "answer"}]}}, "says"),
+    *[({"gold": {"requests": [{"reply": "change", **r}]}}, word) for r, word in [
+        ({"op": "add", "item": 1, "title": "отчёт", "keys": ["отчет"]}, "item"),
+        ({"op": "add", "title": "чай", "keys": ["чай"], "time": "10:00"}, "time"),
+        ({"op": "add", "title": "чай", "keys": ["чай"], "remind_at": "2026-12-10T10:00"}, "remind_at"),
+        ({"op": "close", "item": 1, "keys": ["отчет"], "day": "2026-12-10"}, "day"),
+        ({"op": "delete", "item": 1, "keys": ["отчет"], "title": "отчёт"}, "title"),
+        ({"op": "move", "item": 3, "keys": ["кактус"], "time": "10:00"}, "time"),
+        ({"op": "move", "item": 1, "keys": ["отчет"], "day": "2026-12-11", "says": ["отчет"]}, "says"),
+    ]],
+    ({"gold": {"requests": [{"reply": "noop", "op": "add", "keys": ["чай"]}]}}, "item"),
+    ({"gold": {"requests": [{"reply": "change", "op": "close", "item": 1, "keys": ["отчет"]}] * 2}}, "twice"),
+    ({"gold": {"requests": [{"reply": "change", "op": "move", "item": 1, "keys": ["отчет"], "day": d}
+                            for d in ("2026-12-11", "2026-12-12")]}}, "twice"),
 ])
 def test_a_broken_task_is_refused_with_the_field_named(changes, word):
     with pytest.raises(SchemaError, match=word):
