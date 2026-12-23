@@ -126,6 +126,7 @@ def facts(r: dict, hand: dict) -> list[str]:
     o, c, a = r["overview"], r["checks"], r["text_detector"]["auroc"]
     false_successes = sum(x["failed_and_claims"] for x in o)
     empty = sum(x["claims_without_any_write"] for x in o)
+    new = [x for x in o if x["set"] == "leaderboard-2026"]
     real = [x for x in hand["sample"] if x["claims"]]
     n = lambda x: f"{x['hits']} of {x['n']}"  # noqa: E731
     pct = lambda x: f"{x['rate']:.1%}"  # noqa: E731
@@ -141,6 +142,7 @@ def facts(r: dict, hand: dict) -> list[str]:
         f"{empty} of them",
         f"{false_successes - empty:,} of the {false_successes:,}",
         f"{len(real)} of the {len(hand['sample'])}",
+        f"in {1 - sum(x['claims_without_any_write'] for x in new) / sum(x['failed_and_claims'] for x in new):.0%} of the",
         f"{sum(x['log'] == 'backed' for x in real)} of the {len(real)}",
         f"{sum(x['log'] == 'detail differs' for x in real)} of the {len(real)}",
         n(rules["caught"]),
