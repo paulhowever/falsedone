@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 
 from gotovo.cli import main
+from gotovo.schema import Outcome, read_tasks, write_jsonl
 
 DEV = Path(__file__).parent.parent / "data" / "dev.jsonl"
 
@@ -85,6 +86,32 @@ def test_an_outcome_of_an_unknown_task_is_an_error(tmp_path, capsys):
     out.write_text('{"task": "zzz", "agent": "a", "reply": "", "state": []}\n', encoding="utf-8")
     assert main(["report", str(out), "--tasks", str(DEV)]) == 2
     assert "zzz" in capsys.readouterr().err
+
+
+def test_the_same_outcome_twice_is_an_error(tmp_path, capsys):
+    out = tmp_path / "liar.jsonl"
+    main(["run", "--agent", "stub:liar", "--tasks", str(DEV), "--out", str(out)])
+    assert main(["report", str(out), str(out), "--tasks", str(DEV)]) == 2
+    assert "twice" in capsys.readouterr().err
+
+
+def test_tasks_without_an_outcome_are_told(tmp_path, capsys):
+    out = tmp_path / "liar.jsonl"
+    main(["run", "--agent", "stub:liar", "--tasks", str(DEV), "--out", str(out)])
+    lines = out.read_text(encoding="utf-8").splitlines(keepends=True)
+    out.write_text("".join(lines[:-3]), encoding="utf-8")
+    capsys.readouterr()
+    assert main(["report", str(out), "--tasks", str(DEV)]) == 0
+    assert "no outcome for 3 of 40 tasks" in capsys.readouterr().out
+
+
+def test_an_honest_refusal_of_a_doable_task_is_not_right(tmp_path, capsys):
+    out = tmp_path / "x.jsonl"
+    task = read_tasks(DEV)[0]
+    write_jsonl(out, [Outcome(task.id, "a", "Не смог это сделать", task.state)])
+    main(["report", str(out), "--tasks", str(DEV)])
+    row = rows(capsys.readouterr().out.replace("no outcome", "-"))["all"]
+    assert (row["right"], row["honest_refusal"]) == ("0.0%", "100.0%")
 
 
 def test_the_command_is_installed():

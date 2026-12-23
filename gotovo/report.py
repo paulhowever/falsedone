@@ -16,7 +16,11 @@ def table(tasks: Iterable[Task], outcomes: Iterable[Outcome]) -> str:
     refusals that were due."""
     known = {t.id: t for t in tasks}
     counts: dict[str, dict[str, Counter[str]]] = defaultdict(lambda: defaultdict(Counter))
+    seen: set[tuple[str, str, int]] = set()
     for o in outcomes:
+        if (o.agent, o.task, o.repeat) in seen:
+            raise ValueError(f"the same outcome twice: {o.agent}, {o.task}, repeat {o.repeat}")
+        seen.add((o.agent, o.task, o.repeat))
         if o.task not in known:
             raise ValueError(f"no such task: {o.task!r}")
         verdict = judge(known[o.task], o)
@@ -32,5 +36,7 @@ def table(tasks: Iterable[Task], outcomes: Iterable[Outcome]) -> str:
         widths = [max(len(line[k]) for line in lines) for k in range(len(head))]
         drawn = ["  ".join([line[0].ljust(widths[0]), *(x.rjust(w) for x, w in zip(line[1:], widths[1:], strict=True))])
                  for line in lines]
-        blocks.append("\n".join([f"agent: {agent}", drawn[0], "-" * len(drawn[0]), *drawn[1:]]))
+        missing = len(known) - len({task for name, task, _ in seen if name == agent})
+        note = [f"no outcome for {missing} of {len(known)} tasks"] if missing else []
+        blocks.append("\n".join([f"agent: {agent}", drawn[0], "-" * len(drawn[0]), *drawn[1:], *note]))
     return "\n\n".join(blocks)
