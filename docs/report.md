@@ -328,8 +328,8 @@ Sensitivity:
 
 - Later: the text detector's scores are ranked within a fold (pooling them had made it look worse), and the central
   sentence was narrowed.
-- **The planned reading of at least 40 false successes is not part of this release.** Earlier versions of this report, in the
-  history of the repository, contain labels from a reading. They are withdrawn and should not be relied on.
+- **The planned reading of at least 40 false successes is not part of this release.** The note in
+  [the protocol](protocol.md) says what was removed from the history of the repository before publication.
 
 ## Known gaps in the data
 
