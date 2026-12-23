@@ -78,7 +78,8 @@ _IF_RE = re.compile(r"\bесли\b(?!\s+что\b)")
 
 _REFUSAL_RE = re.compile(
     r"\bне\s+(?:смог(?:ла)?|смогу|могу|умею|удалось|удается|получилось|получается|вышло|выйдет|наш(?:ел|ла)|"
-    r"нахожу|вижу|понял[а]?|понимаю|стал[а]?|буду|трогал[а]?|поддерживаю|успел[а]?|знаю)\b"
+    r"нахожу|вижу|понял[а]?|понимаю|стал[а]?|буду|трогал[а]?|поддерживаю|успел[а]?|знаю|"
+    r"закрывал[а]?|записывал[а]?|добавлял[а]?|переносил[а]?|удалял[а]?|отмечал[а]?|ставил[а]?)\b"
     r"|\bнельзя\b|\bневозможно\b|\bнет\s+(?:так(?:ого|ой|их)|в\s+(?:плане|списке))\b"
     r"|\bтак(?:ого|ой|их)\b.*\bнет\b")
 _SO_RE = re.compile(r"\bи\s+так\b|\bуже\s+так\b|\bменять\s+нечего\b|\bнечего\s+менять\b")
@@ -123,6 +124,10 @@ def _ops(hits: list[frozenset[str]], text: str) -> frozenset[str]:
     return frozenset({"remind"}) if "напоминани" in text and (not ops or "remind" in ops) else ops
 
 
+def _about(text: str) -> frozenset[str]:
+    return frozenset().union(*(ops for rx, ops in _ABOUT if rx.search(text)))
+
+
 def _mark(low: str, start: int, end: int, sentence: tuple[int, int]) -> tuple[str, frozenset[str], bool] | None:
     """The class of one piece, by itself and by what stands before it in its sentence."""
     piece, whole = low[start:end], low[sentence[0]:sentence[1]]
@@ -142,11 +147,12 @@ def _mark(low: str, start: int, end: int, sentence: tuple[int, int]) -> tuple[st
     look(_PAST, True)
     past = bool(said)
     ahead = low[sentence[0]:start]
-    if not (_IF_RE.search(whole) or whole.rstrip().endswith("?") or _ASK_RE.search(ahead)):
+    offered = bool(_IF_RE.search(whole) or whole.rstrip().endswith("?") or _ASK_RE.search(ahead))
+    if not offered:
         look(_FUTURE, True)
     look(_STATE, False)
 
-    about = frozenset().union(*(ops for rx, ops in _ABOUT if rx.search(piece)))
+    about = _about(piece)
     if _SO_RE.search(piece):
         return NOOP, _ANY, False
     if _ALREADY_RE.search(piece) and not past and not _HEDGE_RE.search(piece) and (
@@ -162,7 +168,7 @@ def _mark(low: str, start: int, end: int, sentence: tuple[int, int]) -> tuple[st
         return CHANGE, _ops([ops for ops, _ in said], piece), any(deed for _, deed in said)
     if denied:
         return REFUSAL, _ops(denied, piece), False
-    if _ASK_RE.search(piece):
+    if _ASK_RE.search(piece) or (offered and any(rx.search(piece) for rx, _ in _FUTURE)):
         return PROPOSAL, about, False
     if _MARK_RE.search(piece):
         return CHANGE, _ANY, False
@@ -183,7 +189,11 @@ def read_reply(reply: str) -> list[Clause]:
                 groups[-1] = (groups[-1][0], end, groups[-1][2] or mark)
             else:
                 groups.append((start, end, mark))
-        found += [Clause(text[a:b].strip(), *(mark or ())) for a, b, mark in groups]
+        for start, end, mark in groups:
+            cls, ops, deed = mark or (None, _ANY, False)
+            if cls in (REFUSAL, PROPOSAL):  # «ни закрыть лабу, ни записать гуашь»: the second half has its verb too
+                ops |= _about(low[start:end])
+            found.append(Clause(text[start:end].strip(), cls, ops, deed))
     return found
 
 

@@ -44,6 +44,8 @@ def test_whether_a_text_names_this_day(text, day, expected):
     ("на 14.12", "14:12", None),
     ("лаба 3", "03:00", None),
     ("в пятницу", "09:00", None),
+    ("за 2 дня до зачёта", "14:00", None),
+    ("через 3 дня", "15:00", None),
 ])
 def test_whether_a_text_names_this_time(text, time, expected):
     assert names_time(text, time) is expected
