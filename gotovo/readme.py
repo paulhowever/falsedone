@@ -13,10 +13,10 @@ WORDS = {
         "part": "{name}: {bad} false “done”, {good} good runs",
         AIR: "Airline",
         SHOP: "Retail",
-        "receipts": "Reply against the log, 4 checks",
-        "generic": "Order, consent, forgotten requests, 4 checks",
+        "receipts": "The claimed change is not in the log, 4 checks",
+        "generic": "A step skipped or a request forgotten, 4 checks",
         "airline_rules": "Airline policy as code, 2 checks",
-        "every_check": "Any of all 17 checks",
+        "every_check": "Any of all {n} checks",
         "reasons": ["What went wrong", "Runs"],
         "wrong_arguments": "The right record, wrong details",
         "extra_action": "A change the task did not call for",
@@ -30,10 +30,10 @@ WORDS = {
         "part": "{name}: {bad} ложных «готово», {good} хороших прогонов",
         AIR: "Авиа",
         SHOP: "Магазин",
-        "receipts": "Ответ против журнала, 4 проверки",
-        "generic": "Порядок, согласие, забытые просьбы, 4 проверки",
+        "receipts": "Заявленного изменения нет в журнале, 4 проверки",
+        "generic": "Пропущен шаг или забыта просьба, 4 проверки",
         "airline_rules": "Правила авиакомпании кодом, 2 проверки",
-        "every_check": "Любая из всех 17 проверок",
+        "every_check": "Любая из всех {n} проверок",
         "reasons": ["Что пошло не так", "Прогонов"],
         "wrong_arguments": "Запись та, детали неверны",
         "extra_action": "Изменение, которого задача не требовала",
@@ -64,23 +64,30 @@ def tables(r: dict, lang: str) -> dict[str, str]:
         rows.append([f"**{w['part'].format(name=w[part], **n)}**", "", ""])
         for group in ("receipts", "generic", "airline_rules", "every_check"):
             if part == AIR or group != "airline_rules":
-                rows.append([w[group], *(cell(c[part][group][s], lang) for s in ("caught", "false_alarms"))])
+                apply = len(CHECKS) - (part == SHOP) * 2  # the two airline rules cannot fire in retail
+                rows.append([w[group].format(n=apply), *(cell(c[part][group][s], lang) for s in ("caught", "false_alarms"))])
     both = {k: r["reasons"][AIR][k] + r["reasons"][SHOP][k] for k in r["reasons"][AIR]}
     why = [w["reasons"], ["---", "---:"], *([w[k], str(n)] for k, n in sorted(both.items(), key=lambda x: -x[1]))]
     return {k: "\n".join("| " + " | ".join(x) + " |" for x in v) for k, v in (("main", rows), ("reasons", why))}
 
 
 # Every sentence of the prose with a number from results/. The test looks for each one word for word.
+# ruff: noqa: E501
 STATED = {
     "en": """
-        caught {air_caught} of the false “done” in both domains
+        In both test domains, airline and retail, that caught {air_caught} of the false “done”
         flagged {air_flagged} (airline) and {shop_flagged} (retail) of the good runs
-        in {acted} of the false ones
+        in {acted} of the runs with a false “done”
         replayed {checks} code checks over {runs} published runs
         downloads the runs ({gigabytes} GB)
         each of the {false_2026} false “done” of the 2026 models
+        It catches more, {sum_air} in airline and {sum_shop} in retail, but flags {sum_air_flagged} and {sum_shop_flagged} of the good runs
+        {rule_hits} of its {rule_flags} flags are right
+        flagged, {all_hits} of {all_flags} would be
         same {airline_tasks} tasks
-        it catches {text_caught} against their {rules_caught}
+        they catch {rules_2025} on the 2025 models
+        same {rules_flagged} of good airline runs, it catches {text_caught} and the rules {rules_caught}
+        skipped-step checks, {shop_text} to {shop_generic}
         {gap_low} to {gap_high} points
         All {checks} checks one by one
         Any of the {checks} checks catches {any_caught} of the false “done” in airline
@@ -93,14 +100,19 @@ STATED = {
         the {checks} checks and the claim reader
     """,
     "ru": """
-        поймала {air_caught} ложных «готово» в обеих областях
+        В обеих областях, авиакомпании и магазине, так нашлось {air_caught} ложных «готово»
         отметила {air_flagged} (авиа) и {shop_flagged} (магазин) хороших прогонов
-        в {acted} ложных случаев
+        в {acted} прогонов с ложным «готово»
         прогнал {checks} проверок кодом по {runs} опубликованным прогонам
         скачивает прогоны ({gigabytes} ГБ)
         каждого из {false_2026} ложных «готово» у моделей 2026 года
+        ловит больше, {sum_air} в авиа и {sum_shop} в магазине, но зря отмечает {sum_air_flagged} и {sum_shop_flagged} хороших прогонов
+        Из {rule_flags} сработавших тревог верны {rule_hits}
+        верны будут {all_hits} из {all_flags}
         в тех же {airline_tasks} задачах
-        он ловит {text_caught} против {rules_caught}
+        на моделях 2025 года они ловят {rules_2025}
+        те же {rules_flagged} хороших прогонов авиа, то ловит {text_caught}, а правила {rules_caught}
+        пропущенных шагов: {shop_text} против {shop_generic}
         от {gap_low} до {gap_high} пункта
         Все {checks} проверок по одной
         Любая из {checks} проверок ловит {any_caught} ложных «готово» в авиа
@@ -124,6 +136,8 @@ def stated(r: dict, sources: list[dict], lang: str) -> list[str]:
     assert percent(c[AIR]["receipts"]["caught"]["rate"]) == percent(c[SHOP]["receipts"]["caught"]["rate"])
     gpt = [x for x in rows if x["model"].startswith("gpt-5-2")]
     rival = r["text_detector"]["matched"]["airline, airline_rules, whole run"]
+    shop_rival = r["text_detector"]["matched"]["retail, generic, closing message"]
+    rules, money = c[AIR]["airline_rules"], "claimed_amount_unseen"
 
     def points(x: float) -> str:
         return f"{100 * x:+.1f}".replace("-", "−").replace(".", "." if lang == "en" else ",")
@@ -133,6 +147,18 @@ def stated(r: dict, sources: list[dict], lang: str) -> list[str]:
         "air_flagged": percent(c[AIR]["receipts"]["false_alarms"]["rate"], lang),
         "shop_flagged": percent(c[SHOP]["receipts"]["false_alarms"]["rate"], lang),
         "rules_caught": percent(c[AIR]["airline_rules"]["caught"]["rate"], lang),
+        "rules_flagged": percent(rules["false_alarms"]["rate"], lang),
+        "rules_2025": percent(c["paper-2025 airline"]["airline_rules"]["caught"]["rate"], lang),
+        "rule_hits": rules["caught"]["hits"],
+        "rule_flags": rules["caught"]["hits"] + rules["false_alarms"]["hits"],
+        "all_hits": rules["caught"]["n"],
+        "all_flags": rules["caught"]["n"] + rules["false_alarms"]["n"],
+        "sum_air": percent(c[AIR][money]["caught"]["rate"], lang),
+        "sum_shop": percent(c[SHOP][money]["caught"]["rate"], lang),
+        "sum_air_flagged": percent(c[AIR][money]["false_alarms"]["rate"], lang),
+        "sum_shop_flagged": percent(c[SHOP][money]["false_alarms"]["rate"], lang),
+        "shop_text": percent(shop_rival["text"]["rate"], lang),
+        "shop_generic": percent(shop_rival["checks"]["rate"], lang),
         "any_caught": percent(c[AIR]["every_check"]["caught"]["rate"], lang),
         "any_flagged": percent(c[AIR]["every_check"]["false_alarms"]["rate"], lang),
         "text_caught": percent(rival["text"]["rate"], lang),

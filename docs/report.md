@@ -9,7 +9,7 @@ good runs would they have disturbed?
 **Data.** 8,450 published runs of τ²-bench, 13 model configurations. The checks were written on 400 runs of two models,
 frozen by a commit, and only then run on the other 8,050.
 
-**Answer.** On the held-out runs of 2026 models, comparing the reply with the agent's own log caught 3.9% of the false
+**Answer.** On the held-out runs of 2026 models, looking for the claimed change in the agent's own log caught 3.9% of the false
 «done» and disturbed 3.0–6.6% of the good ones: in 98% of the false ones the agent had changed something, just not the
 right thing. Airline policy written as code caught 21.5% for 2.5%, but its rules were chosen on the same 50 tasks.
 
@@ -43,7 +43,9 @@ What limits that sentence:
 <!-- /table -->
 
 - **Reply against the log**: no better than chance. It catches 3.9% and disturbs 6.6% in airline, 3.9% and 3.0% in
-  retail.
+  retail. The group was fixed on the design set and holds the four checks that look for the claimed change. A fifth check,
+  `claimed_amount_unseen`, compares sums of money with the log and is outside it: it catches 34.1% for 26.8% in airline and
+  23.6% for 20.8% in retail, so the picture is the same at a higher rate of flags.
 - **Order, consent, untouched requests**: looked good on the design set (22.2% against 2.7%) and did not hold up. In
   retail it flags good and bad runs alike.
 - **Airline policy as code**: 44 of 205 caught, 21.5% [12.8%, 32.2%], for 13 of 512 disturbed, 2.5% [0.0%, 7.6%]. Three

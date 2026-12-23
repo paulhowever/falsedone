@@ -19,25 +19,25 @@ THEMES = {
 FONT = "system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif"
 WORDS = {
     "en": {
-        "title": ("The agent’s own log rarely", "exposes a false “done”"),
+        "title": ("Looking for the claimed change", "in the log misses false “done”"),
         "axis": "share of runs flagged, with 95% intervals",
         "caught": "false “done” caught",
         "false_alarms": "good run flagged",
         "airline": "Airline: {bad} false “done”, {good} good runs",
         "retail": "Retail: {bad} false “done”, {good} good runs",
-        "receipts": ("Reply against", "the log"),
-        "generic": ("Order, consent,", "forgotten requests"),
+        "receipts": ("Claimed change", "not in the log"),
+        "generic": ("Skipped step or", "forgotten request"),
         "airline_rules": ("Airline policy", "written as code"),
     },
     "ru": {
-        "title": ("Журнал самого агента редко", "выдаёт ложное «готово»"),
+        "title": ("Поиск изменения в журнале", "пропускает ложное «готово»"),
         "axis": "доля прогонов, 95%-й интервал",
         "caught": "поймано ложных «готово»",
         "false_alarms": "зря отмечено хороших",
         "airline": "Авиа: {bad} ложных «готово», {good} хороших",
         "retail": "Магазин: {bad} ложных «готово», {good} хороших",
-        "receipts": ("Ответ против", "журнала"),
-        "generic": ("Порядок, согласие,", "забытые просьбы"),
+        "receipts": ("Изменения нет", "в журнале"),
+        "generic": ("Пропущен шаг или", "забыта просьба"),
         "airline_rules": ("Правила компании,", "записанные кодом"),
     },
 }

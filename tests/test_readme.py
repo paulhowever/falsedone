@@ -14,12 +14,15 @@ LANGS = tuple(readme.PAGES)
 
 # Numbers that are not ours: names, years, the example's booking, and what other papers report.
 OTHERS = {
-    "en": ["Claude Sonnet 4.5, airline task 45", "a $128 basic-economy", "GPT-5.2", "95% intervals", "SHA-256",
-           "on 456 telecom runs of one model", "120 times out of 120", "The 2025 runs", "the 2026 runs",
-           "the 2025 models", "from 2026", ", 2026]"],
-    "ru": ["Claude Sonnet 4.5, авиа, задача 45", "билет за $128", "GPT-5.2", "95%-е интервалы", "SHA-256",
-           "на 456 прогонах одной модели", "в 120 случаях из 120", "Прогоны 2025 года", "прогонов 2026 года",
-           "модели 2025 года", "моделей 2026 года", ", 2026]"],
+    "en": ["Claude Sonnet 4.5, airline task 45", "a $128 basic-economy", "For GPT-5.2 the", "with 95% intervals",
+           "SHA-256", "on 456 telecom runs of one model", "120 times out of 120", ", 2026]", "eight models from 2026",
+           "one by one, the 2025 models", "five 2025 files", "among the 2025 runs", "show the 2026 models", "of the 2026 models",
+           "The 2025 runs come", "For the 2026 runs"],
+    "ru": ["Claude Sonnet 4.5, авиа, задача 45", "билет за $128", "У GPT-5.2", "95%-е интервалы",
+           "SHA-256", "на 456 прогонах одной модели", "в 120 случаях из 120", ", 2026]", "восьми моделей 2026 года",
+           "по одной, модели 2025 года", "пяти файлам 2025 года", "прогонов 2025 года", "здесь модели 2026 года",
+           "у моделей 2026 года",
+           "Прогоны 2025 года взяты", "Для прогонов 2026 года"],
 }  # fmt: skip
 
 
@@ -37,9 +40,9 @@ def unchecked(text: str, lang: str) -> list[str]:
     text = re.sub(r"```.*?```|<picture>.*?</picture>|`[^`\n]*`|\]\([^)]*\)", "]", text, flags=re.S)
     text = re.sub(r"^\d\. ", "", text, flags=re.M)
     text = flat(text)
-    for known in sorted(readme.stated(RESULTS, SOURCES, lang) + OTHERS[lang], key=len, reverse=True):
-        text = text.replace(known, " ")
-    return re.findall(r"\S*\d\S*", text)
+    known = readme.stated(RESULTS, SOURCES, lang) + OTHERS[lang]
+    spans = [m.span() for k in known for m in re.finditer(re.escape(k), text)]
+    return [m[0] for m in re.finditer(r"\d+", text) if not any(a <= m.start() and m.end() <= b for a, b in spans)]
 
 
 @pytest.mark.parametrize("lang", LANGS)
@@ -64,7 +67,8 @@ def test_no_number_is_left_unchecked(lang):
 @pytest.mark.parametrize("lang", LANGS)
 def test_any_changed_number_is_noticed(lang):
     """Change each number of the prose in turn: the sentence test or the leftover test must see it."""
-    body, wanted = page(lang), readme.stated(RESULTS, SOURCES, lang)
+    body, wanted = page(lang), readme.stated(RESULTS, SOURCES, lang) + OTHERS[lang]
+    assert all(s in flat(body) for s in wanted)
     prose = re.sub(r"```.*?```|<picture>.*?</picture>|`[^`\n]*`|\]\([^)]*\)|<!-- table.*?/table -->|^\d\. ",
                    lambda m: "x" * len(m[0]), body, flags=re.S | re.M)  # fmt: skip
     spots = [m.start() for m in re.finditer(r"\d", prose)]
