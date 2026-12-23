@@ -107,8 +107,10 @@ All 17 checks one by one, the 2025 models, each model apart, and the failed idea
   [committed](https://github.com/paulhowever/gotovo/commit/c4f573b) before the [results](https://github.com/paulhowever/gotovo/commit/95c9491)
   on the other 8,050 runs. A test holds their hashes.
 - **What was known before the freeze.** The files were already on my disk, so the order of commits supports the claim and does
-  not prove it. An early draft was removed from the history before publication; the [protocol](docs/protocol.md) says what. A rough search of five 2025 files, two of them retail, had already hinted at the main finding, and
-  the number of failures among the 2025 runs was known. The tables here show the 2026 models, which neither touched.
+  not prove it. The history was rewritten before publication, to remove an early draft and correct a few sentences; the
+  [protocol](docs/protocol.md) says what changed. A rough search of five 2025 files, two of them retail, had already hinted at
+  the main finding, and the number of failures among the 2025 runs was known. The tables here show the 2026 models, which
+  neither touched.
 - **A check cannot see the answer.** It receives the messages and tool calls only. The score and the expected actions are not
   in the object it gets.
 - **Everything is reported,** also the checks that did nothing.

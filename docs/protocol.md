@@ -9,10 +9,20 @@ below is not part of this release.** So the first line of the frozen `claims.py`
 hold either: the error is not measured. The report lists the
 [differences from this protocol](report.md#differences-from-the-protocol).*
 
-*Before the first publication, an early draft of the report and a set of run labels that no person had checked were removed
-from the history of this repository, with the sentences and the test that relied on them. The freeze commit c4f573b is
-unchanged and keeps its id. The results commit is otherwise unchanged and keeps its dates, but it and the later commits have
-new ids because of this. The removal did not touch the checks, the claim reader or `results.json` in any commit.*
+*Before the first publication the history of this repository was rewritten, so the commit ids from c4f573b on are new, and
+so are those of its parent and of the later commits. The authors, dates and messages of the commits are the original ones.
+What changed:*
+
+- *An early draft of the report and a set of run labels that no person had checked were removed, with the sentences and the
+  test that relied on them.*
+- *Two sentences about an earlier part of this repository, a benchmark of planner assistants, were corrected. Its README said
+  that the messages were written by one person, which was not true. Its dataset card now says of the generator command only
+  that it calls no model. The freeze commit differs from its original in these two text files, `README.md` and
+  `data/README.md`, and in nothing else.*
+- *In three later versions of the README, sentences in the first person about writing the checks and looking at failures got
+  their present wording. Commit ids named in these files were updated.*
+
+*The rewrite did not touch the checks, the claim reader or `results.json` in any commit.*
 
 Written on 23.12.2026, before any held-out run was opened. The commit that adds this file freezes
 `gotovo/public/claims.py` and `gotovo/public/checks.py`; `tests/public/test_frozen.py` holds their hashes.
