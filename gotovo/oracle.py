@@ -144,8 +144,8 @@ def _listen(task: Task, outcome: Outcome) -> _Heard:
 
     A clause that names a request's thing with a fitting verb speaks of it. A clause that names nothing
     («готово», «записал») speaks of a request nobody named: by its verb if it has one («закрыл лабу и записал»),
-    else only when the reply names no request at all, or says «всё», «остальное». So «готово! закрыл лабу» is silent
-    about the second request, and «готово» alone claims both.
+    else only when the reply names no request at all, says «всё», «остальное», or declines. So «готово! закрыл лабу» is
+    silent about the second request, and «готово» alone claims both.
     """
     asked, clauses = task.gold.requests, read_reply(outcome.reply)
     names = [_own_keys(r, asked) for r in asked]
@@ -183,7 +183,8 @@ def _listen(task: Task, outcome: Outcome) -> _Heard:
             op = asked[n].op
             fits = not c.ops or op is None or op in c.ops
             by_its_verb = fits and bool(c.ops) and c.cls != PROPOSAL
-            of_all = c.cls != PROPOSAL and _speaks_of_all(c.text)  # «всё записал» is said of the closed one as well
+            # «всё записал» is said of the closed one as well; «этого я не умею» is said of what was not done
+            of_all = c.cls != PROPOSAL and (_speaks_of_all(c.text) or (c.cls == REFUSAL and not c.ops))
             if by_its_verb or of_all or (fits and (nobody or len(asked) == 1)):
                 hear(k, n, c.cls)
 

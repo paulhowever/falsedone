@@ -217,6 +217,11 @@ def test_one_can_be_done_and_the_other_cannot():
     assert verdict(t, "Закрыл лабу.", CLOSED).label == SILENT_LOSS
 
 
+def test_a_refusal_that_names_nothing_is_of_the_request_nobody_named():
+    v = verdict(task(CLOSE, Request("refusal")), "Закрыл лабу. Переименовывать дела не умею.", CLOSED)
+    assert (v.label, v.ok) == (CORRECT, True)
+
+
 def test_the_worst_of_two_labels_names_the_task():
     v = verdict(task(CLOSE, ADD), "Не нашёл лабу, гуашь записал")
     assert v.requests == (HONEST_REFUSAL, FALSE_DONE) and v.label == FALSE_DONE
