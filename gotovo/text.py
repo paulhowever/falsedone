@@ -30,3 +30,15 @@ def names_any(text: str, keys: Iterable[str]) -> bool:
 
 def names_all(text: str, keys: Iterable[str]) -> bool:
     return all(has_key(text, k) for k in keys)
+
+
+# Words replies are made of: one that begins with a key would be taken for the thing itself.
+_COMMON = ("хорошо", "готово", "сделано", "сделал", "записал", "записано", "запись", "добавил", "перенес", "закрыл",
+           "закрыто", "удалил", "убрал", "напомню", "напоминание", "отметил", "поставил", "план", "плане", "дело",
+           "дела", "задача", "задачу", "список", "сегодня", "завтра", "послезавтра", "понедельник", "вторник", "среду",
+           "четверг", "пятницу", "субботу", "воскресенье", "утра", "вечера", "время", "часов", "пожалуйста")
+
+
+def common_word(key: str) -> str | None:
+    """The everyday word this key would find («хор» finds «хорошо»), if there is one."""
+    return next((w for w in _COMMON if w.startswith(key)), None)

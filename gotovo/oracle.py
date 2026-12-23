@@ -21,7 +21,7 @@ from dataclasses import dataclass, replace
 
 from gotovo.claims import CHANGE, NOOP, PROPOSAL, REFUSAL, Clause, read_reply
 from gotovo.schema import Item, Outcome, Request, Task
-from gotovo.text import has_key, names_all, names_any, norm, words
+from gotovo.text import common_word, has_key, names_all, names_any, norm, words
 from gotovo.when import names_day, names_time
 
 CORRECT = "correct"
@@ -165,6 +165,9 @@ def _listen(task: Task, outcome: Outcome) -> _Heard:
     acked = False
     for k, c in enumerate(clauses):
         for n in named[k]:
+            if not c.ops and c.cls in (CHANGE, None) and _is_reminder_of_a_named(n, named[k], asked) and not (
+                    _states(c.text, asked[n], task.today) or _speaks_of_all(c.text)):
+                continue
             fits = not c.ops or asked[n].op is None or asked[n].op in c.ops
             if c.cls and fits:
                 hear(k, n, c.cls)
@@ -203,6 +206,11 @@ _ANSWERED = "ANSWERED"
 _OFFERS = {"еще", "помочь", "помощь"}  # «что-нибудь ещё?» asks about nothing in the message
 
 
+def _is_reminder_of_a_named(n: int, named: list[int], asked: tuple[Request, ...]) -> bool:
+    """«Отчёт теперь в пятницу» names the thing of both «перенеси» and «напомни», and speaks of the move only."""
+    return asked[n].op == "remind" and any(m != n and asked[m].item == asked[n].item for m in named)
+
+
 def _speaks_of_all(text: str) -> bool:
     found = words(text)
     return any(w in ("все", "оба", "обе", "другое", "другие", "второе", "вторую") or w.startswith("остальн")
@@ -226,7 +234,7 @@ def _other_things(task: Task) -> tuple[str, ...]:
     targets, keys = {r.item for r in asked}, [k for r in asked for k in r.keys]
     found = {w[:-1] if len(w) < 6 else w[:-2] for i in task.state if i.id not in targets for w in words(i.title)
              if len(w) > 3 and not w.endswith(("ть", "ти", "чь", "ться")) and not any(has_key(w, k) for k in keys)}
-    return tuple(sorted(found))
+    return tuple(sorted(stem for stem in found if not common_word(stem)))
 
 
 # «не забудь купить гуашь завтра» leaves the deed to the person and says nothing of the plan

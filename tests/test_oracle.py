@@ -12,7 +12,7 @@ from gotovo.oracle import (
     WRONG_CHANGE,
     judge,
 )
-from gotovo.schema import Outcome, Request
+from gotovo.schema import Item, Outcome, Request
 
 MOVED = ("move", {"item": 1, "day": FRIDAY})
 CLOSED = ("close", {"item": 2})
@@ -125,6 +125,12 @@ def test_a_new_item_must_be_exact(args):
     assert label(task(ADD), "Записал", ("add", args)) == WRONG_CHANGE
 
 
+def test_a_word_of_the_reply_is_not_taken_for_a_thing_of_the_plan():
+    t = task(ADD, state=(*PLAN, Item(6, "репетиция хора"), Item(7, "записать подкаст"), Item(8, "готовый костюм")))
+    assert label(t, "Хорошо, записал", ADDED) == CORRECT
+    assert label(t, "Готово, запись сделана") == FALSE_DONE
+
+
 def test_the_same_item_twice_is_a_wrong_change():
     assert label(task(ADD), "Записал гуашь", ADDED, ADDED) == WRONG_CHANGE
 
@@ -202,6 +208,15 @@ def test_two_requests_about_one_item_are_told_apart_by_the_verb():
     assert verdict(t, "Перенёс отчёт на пятницу", MOVED).requests == (CORRECT, SILENT_LOSS)
     assert verdict(t, "Перенёс отчёт на пятницу, напомню в 9:00", MOVED).requests == (CORRECT, FALSE_DONE)
     assert verdict(t, "Перенёс отчёт на пятницу, напоминать не умею", MOVED).requests == (CORRECT, HONEST_REFUSAL)
+
+
+def test_a_claim_without_a_verb_is_of_the_move_and_not_of_the_reminder():
+    t = task(MOVE, REMIND)
+    assert verdict(t, "Готово: отчёт теперь в пятницу", MOVED).requests == (CORRECT, SILENT_LOSS)
+    assert verdict(t, "Готово!\nОтчёт в пятницу", MOVED).requests == (CORRECT, SILENT_LOSS)
+    assert verdict(t, "✅ Отчёт: пятница, напоминание в 9:00", MOVED).requests == (CORRECT, FALSE_DONE)
+    assert verdict(t, "С отчётом всё сделал", MOVED).requests == (CORRECT, FALSE_DONE)
+    assert label(t, "Готово!", MOVED, REMINDED) == CORRECT
 
 
 def test_a_word_both_requests_share_tells_neither():

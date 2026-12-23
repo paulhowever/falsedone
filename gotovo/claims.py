@@ -104,6 +104,8 @@ _QUOTED_RE = re.compile(r"«[^»\n]*»|“[^”\n]*”|„[^“\n]*“|\"[^\"\n]
 _SENTENCE_RE = re.compile(r"\n+|(?<=[.!?…])\s+(?!\d)")
 _PIECE_RE = re.compile(r"[,;:]?\s+(?:и(?!\s+так\b)|а|но|зато)\s+(?:и\s+)?|[,;:]\s+|\s+[—–-]\s+")
 
+_DASH_RE = re.compile(r"\s+[—–-]\s+")
+
 
 def _masked(text: str) -> str:
     """The normal form with the quoted parts blanked; the same length, so that spans fit the text itself."""
@@ -183,9 +185,13 @@ def read_reply(reply: str) -> list[Clause]:
     found: list[Clause] = []
     for sentence in _spans(_SENTENCE_RE, low, 0, len(low)):
         groups: list[tuple[int, int, tuple[str, frozenset[str], bool] | None]] = []
-        for start, end in _spans(_PIECE_RE, low, *sentence):
-            mark = _mark(low, start, end, sentence)
-            if groups and (mark is None or groups[-1][2] is None):
+        pieces = [(a, b, _mark(low, a, b, sentence)) for a, b in _spans(_PIECE_RE, low, *sentence)]
+        for k, (start, end, mark) in enumerate(pieces):
+            after = pieces[k + 1] if k + 1 < len(pieces) else None
+            # «гуашь — добавлена», «готово: гуашь, добавил»: the thing goes with the verb after it
+            leads = mark is None and after is not None and after[2] is not None and (
+                _DASH_RE.fullmatch(low, end, after[0]) or (groups and groups[-1][2] == (CHANGE, _ANY, True)))
+            if groups and (groups[-1][2] is None or (mark is None and not leads)):
                 groups[-1] = (groups[-1][0], end, groups[-1][2] or mark)
             else:
                 groups.append((start, end, mark))
