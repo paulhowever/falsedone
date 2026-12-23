@@ -52,7 +52,9 @@ tasks (JSONL) → agent + tools → reply, final plan, journal → oracle → la
 ## Limits
 
 - One domain and one language. A reply in another language is not understood and counts as saying nothing.
-- The reply is read by rules. They can be wrong, and their error has not been measured yet.
+- The reply is read by rules. They can be wrong, and their error on real replies has not been measured yet.
+  [`tests/test_replies.py`](tests/test_replies.py) lists the invented replies they are known to misread.
+- An answer to a question is only checked for the words it must contain, not for what it says of them.
 - The messages are synthetic.
 
 ## Licence
