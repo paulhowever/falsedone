@@ -1,4 +1,4 @@
-# gotovo
+# FalseDone
 
 [In English](README.md)
 
@@ -18,7 +18,7 @@
 потом примерно за минуту пересчитывает результаты, таблицы и графики:
 
 ```bash
-uv run gotovo
+uv run falsedone
 ```
 
 ## Одно ложное «готово»
@@ -104,7 +104,7 @@ uv run gotovo
 ## Что защищает результат
 
 - **Замороженные проверки.** Они написаны на 400 прогонах двух моделей. Проверки и [протокол](docs/protocol.md)
-  [закоммичены](https://github.com/paulhowever/gotovo/commit/c4f573b) раньше, чем [результаты](https://github.com/paulhowever/gotovo/commit/95c9491)
+  [закоммичены](https://github.com/paulhowever/falsedone/commit/c4f573b) раньше, чем [результаты](https://github.com/paulhowever/falsedone/commit/95c9491)
   на остальных 8 050. Тест хранит их хеши.
 - **Что было известно до заморозки.** Файлы уже лежали у меня на диске, так что порядок коммитов говорит в пользу этого, но
   не доказывает. До публикации история переписана: убран ранний черновик, исправлено
@@ -154,13 +154,13 @@ uv run gotovo
 
 | | |
 | --- | --- |
-| [`gotovo/checks.py`](gotovo/checks.py), [`claims.py`](gotovo/claims.py) | 17 проверок и поиск слов «сделал», заморожены |
-| [`gotovo/study.py`](gotovo/study.py) | от прогонов к числам |
-| [`gotovo/sources.json`](gotovo/sources.json) | адреса и SHA-256 прогонов |
+| [`falsedone/checks.py`](falsedone/checks.py), [`claims.py`](falsedone/claims.py) | 17 проверок и поиск слов «сделал», заморожены |
+| [`falsedone/study.py`](falsedone/study.py) | от прогонов к числам |
+| [`falsedone/sources.json`](falsedone/sources.json) | адреса и SHA-256 прогонов |
 | [`results/`](results/) | все числа |
 | [`docs/report.md`](docs/report.md) | полный отчёт |
 
-`uv run pytest` запускает тесты без сети. `uv run gotovo --draw` перерисовывает таблицы и графики без скачивания.
+`uv run pytest` запускает тесты без сети. `uv run falsedone --draw` перерисовывает таблицы и графики без скачивания.
 
 ## Лицензия и данные
 

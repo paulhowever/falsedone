@@ -1,4 +1,4 @@
-# gotovo
+# FalseDone
 
 [По-русски](README.ru.md)
 
@@ -18,10 +18,8 @@ customer-service benchmark for agents. No model is called. One command downloads
 recomputes the results, tables and charts in about a minute:
 
 ```bash
-uv run gotovo
+uv run falsedone
 ```
-
-*Gotovo* (готово) is Russian for “done”.
 
 ## One false “done”
 
@@ -104,7 +102,7 @@ All 17 checks one by one, the 2025 models, each model apart, and the failed idea
 ## What protects the result
 
 - **Frozen checks.** The checks were written on 400 runs of two models. The checks and the [protocol](docs/protocol.md) were
-  [committed](https://github.com/paulhowever/gotovo/commit/c4f573b) before the [results](https://github.com/paulhowever/gotovo/commit/95c9491)
+  [committed](https://github.com/paulhowever/falsedone/commit/c4f573b) before the [results](https://github.com/paulhowever/falsedone/commit/95c9491)
   on the other 8,050 runs. A test holds their hashes.
 - **What was known before the freeze.** The files were already on my disk, so the order of commits supports the claim and does
   not prove it. The history was rewritten before publication, to remove an early draft and correct a few sentences; the
@@ -154,13 +152,13 @@ search was not exhaustive. The nearest works:
 
 | | |
 | --- | --- |
-| [`gotovo/checks.py`](gotovo/checks.py), [`claims.py`](gotovo/claims.py) | the 17 checks and the claim reader, frozen |
-| [`gotovo/study.py`](gotovo/study.py) | from runs to numbers |
-| [`gotovo/sources.json`](gotovo/sources.json) | addresses and SHA-256 of the runs |
+| [`falsedone/checks.py`](falsedone/checks.py), [`claims.py`](falsedone/claims.py) | the 17 checks and the claim reader, frozen |
+| [`falsedone/study.py`](falsedone/study.py) | from runs to numbers |
+| [`falsedone/sources.json`](falsedone/sources.json) | addresses and SHA-256 of the runs |
 | [`results/`](results/) | every number |
 | [`docs/report.md`](docs/report.md) | the full report |
 
-`uv run pytest` runs the tests offline. `uv run gotovo --draw` redraws tables and charts without the download.
+`uv run pytest` runs the tests offline. `uv run falsedone --draw` redraws tables and charts without the download.
 
 ## Licence and data
 

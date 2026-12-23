@@ -1,10 +1,11 @@
 # Protocol of the public-runs study
 
 *Note, added on 23.12.2026 after the study. The text below is the frozen one. The files have moved since, and the two frozen
-ones are unchanged byte for byte: `gotovo/public/` is now `gotovo/`, `tests/public/` is `tests/`. The history:
-[c4f573b](https://github.com/paulhowever/gotovo/commit/c4f573b), 18:40, checks and protocol;
-[46ec37b](https://github.com/paulhowever/gotovo/commit/46ec37b), 18:42, one long line wrapped, same numbers;
-[95c9491](https://github.com/paulhowever/gotovo/commit/95c9491), 18:53, the held-out results. **The step «Reading by hand»
+ones are unchanged byte for byte: `gotovo/public/` is now `falsedone/`, `tests/public/` is `tests/`. The study was first
+named *gotovo*, Russian for “done”; only the name changed. The history:
+[c4f573b](https://github.com/paulhowever/falsedone/commit/c4f573b), 18:40, checks and protocol;
+[46ec37b](https://github.com/paulhowever/falsedone/commit/46ec37b), 18:42, one long line wrapped, same numbers;
+[95c9491](https://github.com/paulhowever/falsedone/commit/95c9491), 18:53, the held-out results. **The step «Reading by hand»
 below is not part of this release.** So the first line of the frozen `claims.py`, «their error is measured by hand», does not
 hold either: the error is not measured. The report lists the
 [differences from this protocol](report.md#differences-from-the-protocol).*

@@ -2,9 +2,9 @@ import json
 
 import pytest
 
-from gotovo.checks import CHECKS
-from gotovo.claims import claims
-from gotovo.load import Log, read_log
+from falsedone.checks import CHECKS
+from falsedone.claims import claims
+from falsedone.load import Log, read_log
 
 
 def log(domain, *steps) -> Log:

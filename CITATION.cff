@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: If you use this study, please cite it as below.
-title: "gotovo: which code checks notice an agent's false “done”"
+title: "FalseDone: which code checks notice an AI agent's false “done”"
 type: software
 authors:
   - name: paulhowever
 version: 1.0.0
 date-released: 2026-12-23
 license: MIT
-repository-code: https://github.com/paulhowever/gotovo
+repository-code: https://github.com/paulhowever/falsedone
 abstract: >-
   Code checks replayed over published runs of tau2-bench: which of them notice that an agent's “done” is false, and how
   many good runs they flag by mistake.

@@ -1,5 +1,5 @@
 [project]
-name = "gotovo"
+name = "falsedone"
 version = "1.0.0"
 description = "17 code checks replayed over 8,450 published agent runs: which of them notice a false \"done\", and how many good runs they disturb."
 readme = "README.md"
@@ -20,10 +20,10 @@ dependencies = [
 ]
 
 [project.scripts]
-gotovo = "gotovo.__main__:main"
+falsedone = "falsedone.__main__:main"
 
 [project.urls]
-Repository = "https://github.com/paulhowever/gotovo"
+Repository = "https://github.com/paulhowever/falsedone"
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.8"]

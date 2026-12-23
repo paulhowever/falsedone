@@ -6,10 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from gotovo import chart, readme, report
+from falsedone import chart, readme, report
 
 RESULTS = json.loads(Path("results/results.json").read_text())
-SOURCES = json.loads(Path("gotovo/sources.json").read_text())["files"]
+SOURCES = json.loads(Path("falsedone/sources.json").read_text())["files"]
 LANGS = tuple(readme.PAGES)
 
 # Numbers that are not ours: names, years, the example's booking, and what other papers report.

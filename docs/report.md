@@ -1,6 +1,6 @@
 # Which code checks notice a false «done»: the full report
 
-*23.12.2026. Every number below is recomputed by one command: `uv run gotovo`. The short version is the
+*23.12.2026. Every number below is recomputed by one command: `uv run falsedone`. The short version is the
 [README](../README.md).*
 
 **Question.** When an agent says «done» and the task is not done, which plain code checks would have noticed, and how many

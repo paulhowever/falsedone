@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from gotovo import report
+from falsedone import report
 
 RESULTS = json.loads(Path("results/results.json").read_text())
 PAGE = Path("docs/report.md").read_text()

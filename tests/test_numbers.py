@@ -2,9 +2,9 @@ import numpy as np
 import pytest
 from sklearn.feature_extraction import text as sk
 
-from gotovo import baseline, stats
-from gotovo.gold import only_reason, why
-from gotovo.load import Call, Log, Result, Run
+from falsedone import baseline, stats
+from falsedone.gold import only_reason, why
+from falsedone.load import Call, Log, Result, Run
 
 
 def test_an_interval_is_wider_when_the_runs_share_tasks():

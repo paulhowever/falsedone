@@ -1,4 +1,4 @@
-"""`uv run gotovo`: fetch the published runs, compute every number, write the tables and the charts."""
+"""`uv run falsedone`: fetch the published runs, compute every number, write the tables and the charts."""
 
 import argparse
 import json
@@ -16,7 +16,7 @@ def _short(x):
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="gotovo", description="Recompute the study: about 1.1 GB of downloads.")
+    parser = argparse.ArgumentParser(prog="falsedone", description="Recompute the study: about 1.1 GB of downloads.")
     parser.add_argument("--draw", action="store_true", help="only redraw tables and charts from results/results.json")
     if parser.parse_args().draw:
         result = json.loads((report.OUT / "results.json").read_text())
