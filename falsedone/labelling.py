@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 
 from .baseline import closing
-from .claims import claims
+from .claims import claims, spoken
 from .fetch import MANIFEST, RAW, fetch_one
 from .load import Log, Run, Say, read_runs
 
@@ -113,19 +113,8 @@ def write_sample(all_runs: list[Run], folder: Path = FOLDER) -> None:
         out.writerows((n, i, "") for n, i in enumerate(key["verdicts"], 1))
 
 
-def plain(text: str) -> str:
-    """Some models wrap the reply in JSON. A person reads the reply itself."""
-    try:
-        inner = json.loads(text)
-    except ValueError:
-        inner = None
-    if isinstance(inner, dict) and list(inner) == ["message"] and isinstance(inner["message"], str):
-        text = inner["message"]
-    return text.strip()
-
-
 def write_texts(all_runs: list[Run], folder: Path = FOLDER) -> Path:
-    said = {r.id: plain(closing(r.log)) for r in all_runs}
+    said = {r.id: spoken(closing(r.log)).strip() for r in all_runs}  # the same text that the reader reads
     _, key = read(folder)
     out = folder / "messages.txt"
     out.write_text("\n\n\n".join(f"===== {n} ===== {i}\n\n{said[i]}" for n, i in enumerate(key["verdicts"], 1)) + "\n")

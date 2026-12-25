@@ -185,10 +185,13 @@ def test_the_texts_are_numbered_like_the_table_and_show_no_verdict(tmp_path):
     assert "claim" not in text
 
 
-def test_a_message_wrapped_in_json_is_shown_as_text():
-    assert lab.plain('{"message": "Done.\\n\\nBye"}') == "Done.\n\nBye"
-    assert lab.plain('{"a": 1}') == '{"a": 1}'
-    assert lab.plain("\n\nHello ") == "Hello"
+def test_a_message_wrapped_in_json_is_shown_as_the_text_that_the_reader_reads(tmp_path):
+    wrapped = _run("retail", 999, '{"message": "Done.\\n\\nThe order has been cancelled."}')
+    assert lab.stratum(wrapped) == "retail, claim"
+    (tmp_path / "key.json").write_text(json.dumps({"verdicts": {wrapped.id: "retail, claim"}}))
+    (tmp_path / "labels.csv").write_text(f"number,run_id,label\n1,{wrapped.id},\n")
+    lab.write_texts([wrapped], tmp_path)
+    assert (tmp_path / "messages.txt").read_text().endswith("Done.\n\nThe order has been cancelled.\n")
 
 
 # The committed files. The labels may be filled later, so nothing here depends on the label column.
