@@ -6,14 +6,14 @@
 <text x="42" y="109" font-size="20" fill="#191919">false “done” caught</text>
 <path d="M315 93.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
 <text x="332" y="109" font-size="20" fill="#191919">good run flagged</text>
-<text x="16" y="150" font-size="20" fill="#191919" font-weight="600">Airline: 205 false “done”, 512 good runs</text>
+<text x="16" y="150" font-size="20" fill="#191919" font-weight="600">Airline: 222 false “done”, 557 good runs</text>
 <text x="16" y="191" font-size="20" fill="#191919">Claimed change</text>
 <text x="16" y="215" font-size="20" fill="#191919">not in the log</text>
 <text x="16" y="255" font-size="20" fill="#191919">Skipped step or</text>
 <text x="16" y="279" font-size="20" fill="#191919">forgotten request</text>
 <text x="16" y="319" font-size="20" fill="#191919">Airline policy</text>
 <text x="16" y="343" font-size="20" fill="#191919">written as code</text>
-<text x="16" y="398" font-size="20" fill="#191919" font-weight="600">Retail: 437 false “done”, 2,495 good runs</text>
+<text x="16" y="398" font-size="20" fill="#191919" font-weight="600">Retail: 495 false “done”, 2,736 good runs</text>
 <text x="16" y="439" font-size="20" fill="#191919">Claimed change</text>
 <text x="16" y="463" font-size="20" fill="#191919">not in the log</text>
 <text x="16" y="503" font-size="20" fill="#191919">Skipped step or</text>
@@ -37,34 +37,34 @@
 <path d="M484.0 412V542" stroke="#e7e7e7"/>
 <text x="484.0" y="572" font-size="19" fill="#666666" text-anchor="middle">50%</text>
 <text x="344.0" y="600" font-size="19" fill="#666666" text-anchor="middle">share of runs flagged, with 95% intervals</text>
-<path d="M212.0 184H243.3" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
-<circle cx="225.9" cy="184" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text x="252.3" y="191" font-size="19" fill="#191919">3.9%</text>
-<path d="M220.4 209H274.2" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M241.2 200.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<text x="283.2" y="216" font-size="19" fill="#191919">6.6%</text>
-<path d="M284.4 248H458.1" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
-<circle cx="367.9" cy="248" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text x="467.1" y="255" font-size="19" fill="#191919">29.3%</text>
-<path d="M221.3 273H344.3" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M276.2 264.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<text x="353.3" y="280" font-size="19" fill="#191919">12.9%</text>
-<path d="M275.8 312H384.5" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
-<circle cx="324.2" cy="312" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text x="393.5" y="319" font-size="19" fill="#191919">21.5%</text>
-<path d="M204.0 337H246.8" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M218.2 328.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<text x="255.8" y="344" font-size="19" fill="#191919">2.5%</text>
-<path d="M212.9 432H241.7" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
-<circle cx="225.8" cy="432" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text x="250.7" y="439" font-size="19" fill="#191919">3.9%</text>
-<path d="M215.5 457H228.0" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M220.8 448.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<text x="237.8" y="464" font-size="19" fill="#191919">3.0%</text>
-<path d="M283.5 496H350.9" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
-<circle cx="315.5" cy="496" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
-<text x="359.9" y="503" font-size="19" fill="#191919">19.9%</text>
-<path d="M276.9 521H332.9" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
-<path d="M304.1 512.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
-<text x="341.9" y="528" font-size="19" fill="#191919">17.9%</text>
+<path d="M209.1 184H232.0" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="219.1" cy="184" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="241.0" y="191" font-size="19" fill="#191919">2.7%</text>
+<path d="M219.4 209H269.0" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M238.2 200.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="278.0" y="216" font-size="19" fill="#191919">6.1%</text>
+<path d="M285.9 248H464.2" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="373.0" cy="248" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="473.2" y="255" font-size="19" fill="#191919">30.2%</text>
+<path d="M221.3 273H344.7" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M275.4 264.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="353.7" y="280" font-size="19" fill="#191919">12.7%</text>
+<path d="M272.2 312H381.7" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="320.0" cy="312" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="390.7" y="319" font-size="19" fill="#191919">20.7%</text>
+<path d="M204.0 337H243.1" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M217.1 328.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="252.1" y="344" font-size="19" fill="#191919">2.3%</text>
+<path d="M209.9 432H234.3" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="221.0" cy="432" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="243.3" y="439" font-size="19" fill="#191919">3.0%</text>
+<path d="M213.3 457H224.3" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M218.3 448.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="235.3" y="464" font-size="19" fill="#191919">2.6%</text>
+<path d="M280.5 496H345.3" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="311.5" cy="496" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="354.3" y="503" font-size="19" fill="#191919">19.2%</text>
+<path d="M278.2 521H334.5" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M305.3 512.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="343.5" y="528" font-size="19" fill="#191919">18.1%</text>
 </svg>

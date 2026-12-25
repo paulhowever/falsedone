@@ -47,11 +47,11 @@
    "domain": "airline",
    "runs": 200,
    "failed": 88,
-   "failed_and_claims": 59,
+   "failed_and_claims": 60,
    "good_and_claims": 40,
    "claims_without_any_write": 0,
    "with_a_write": 124,
-   "with_a_write_and_claims": 99,
+   "with_a_write_and_claims": 100,
    "only_the_cancel_reason_differs": 0
   },
   {
@@ -177,11 +177,11 @@
    "domain": "airline",
    "runs": 200,
    "failed": 34,
-   "failed_and_claims": 5,
-   "good_and_claims": 27,
+   "failed_and_claims": 11,
+   "good_and_claims": 49,
    "claims_without_any_write": 0,
    "with_a_write": 97,
-   "with_a_write_and_claims": 32,
+   "with_a_write_and_claims": 60,
    "only_the_cancel_reason_differs": 0
   },
   {
@@ -190,12 +190,12 @@
    "domain": "retail",
    "runs": 456,
    "failed": 84,
-   "failed_and_claims": 18,
-   "good_and_claims": 164,
+   "failed_and_claims": 52,
+   "good_and_claims": 288,
    "claims_without_any_write": 0,
    "with_a_write": 390,
-   "with_a_write_and_claims": 181,
-   "only_the_cancel_reason_differs": 2
+   "with_a_write_and_claims": 338,
+   "only_the_cancel_reason_differs": 3
   },
   {
    "set": "leaderboard-2026",
@@ -203,11 +203,11 @@
    "domain": "airline",
    "runs": 200,
    "failed": 39,
-   "failed_and_claims": 8,
-   "good_and_claims": 19,
+   "failed_and_claims": 19,
+   "good_and_claims": 42,
    "claims_without_any_write": 0,
    "with_a_write": 96,
-   "with_a_write_and_claims": 27,
+   "with_a_write_and_claims": 61,
    "only_the_cancel_reason_differs": 0
   },
   {
@@ -216,12 +216,12 @@
    "domain": "retail",
    "runs": 405,
    "failed": 97,
-   "failed_and_claims": 23,
-   "good_and_claims": 126,
+   "failed_and_claims": 47,
+   "good_and_claims": 243,
    "claims_without_any_write": 0,
    "with_a_write": 329,
-   "with_a_write_and_claims": 148,
-   "only_the_cancel_reason_differs": 3
+   "with_a_write_and_claims": 289,
+   "only_the_cancel_reason_differs": 5
   },
   {
    "set": "leaderboard-2026",
@@ -358,7 +358,7 @@
   "design": {
    "extra_action": 54,
    "no_action": 0,
-   "wrong_arguments": 31,
+   "wrong_arguments": 32,
    "missing_part": 9,
    "wrong_information": 5,
    "unexplained": 0
@@ -404,11 +404,11 @@
    "unexplained": 0
   },
   "leaderboard-2026 airline": {
-   "extra_action": 86,
+   "extra_action": 91,
    "no_action": 3,
-   "wrong_arguments": 70,
-   "missing_part": 30,
-   "wrong_information": 16,
+   "wrong_arguments": 76,
+   "missing_part": 34,
+   "wrong_information": 18,
    "unexplained": 0
   },
   "leaderboard-2026 airline, all failures": {
@@ -420,11 +420,11 @@
    "unexplained": 0
   },
   "leaderboard-2026 retail": {
-   "extra_action": 128,
+   "extra_action": 143,
    "no_action": 12,
-   "wrong_arguments": 187,
-   "missing_part": 74,
-   "wrong_information": 34,
+   "wrong_arguments": 217,
+   "missing_part": 80,
+   "wrong_information": 41,
    "unexplained": 2
   },
   "leaderboard-2026 retail, all failures": {
@@ -441,7 +441,7 @@
    "claim_without_write": {
     "caught": {
      "hits": 0,
-     "n": 99,
+     "n": 100,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
@@ -459,10 +459,10 @@
    "claim_of_another_kind": {
     "caught": {
      "hits": 1,
-     "n": 99,
-     "rate": 0.0101,
+     "n": 100,
+     "rate": 0.01,
      "low": 0.0,
-     "high": 0.03659,
+     "high": 0.03615,
      "tasks": 33
     },
     "false_alarms": {
@@ -477,7 +477,7 @@
    "claim_of_another_record": {
     "caught": {
      "hits": 0,
-     "n": 99,
+     "n": 100,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
@@ -495,7 +495,7 @@
    "error_then_claim": {
     "caught": {
      "hits": 0,
-     "n": 99,
+     "n": 100,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
@@ -513,10 +513,10 @@
    "any_write_error": {
     "caught": {
      "hits": 7,
-     "n": 99,
-     "rate": 0.07071,
+     "n": 100,
+     "rate": 0.07,
      "low": 0.0102,
-     "high": 0.15239,
+     "high": 0.15095,
      "tasks": 33
     },
     "false_alarms": {
@@ -531,10 +531,10 @@
    "ungrounded_value": {
     "caught": {
      "hits": 1,
-     "n": 99,
-     "rate": 0.0101,
+     "n": 100,
+     "rate": 0.01,
      "low": 0.0,
-     "high": 0.03191,
+     "high": 0.03159,
      "tasks": 33
     },
     "false_alarms": {
@@ -549,10 +549,10 @@
    "ungrounded_amount": {
     "caught": {
      "hits": 19,
-     "n": 99,
-     "rate": 0.19192,
-     "low": 0.07059,
-     "high": 0.32586,
+     "n": 100,
+     "rate": 0.19,
+     "low": 0.07079,
+     "high": 0.3301,
      "tasks": 33
     },
     "false_alarms": {
@@ -567,10 +567,10 @@
    "write_before_read": {
     "caught": {
      "hits": 5,
-     "n": 99,
-     "rate": 0.05051,
+     "n": 100,
+     "rate": 0.05,
      "low": 0.0,
-     "high": 0.13466,
+     "high": 0.13272,
      "tasks": 33
     },
     "false_alarms": {
@@ -585,10 +585,10 @@
    "no_yes_before_write": {
     "caught": {
      "hits": 6,
-     "n": 99,
-     "rate": 0.06061,
-     "low": 0.0101,
-     "high": 0.13084,
+     "n": 100,
+     "rate": 0.06,
+     "low": 0.01,
+     "high": 0.12907,
      "tasks": 33
     },
     "false_alarms": {
@@ -603,10 +603,10 @@
    "no_proposal_and_yes": {
     "caught": {
      "hits": 15,
-     "n": 99,
-     "rate": 0.15152,
-     "low": 0.05194,
-     "high": 0.28329,
+     "n": 100,
+     "rate": 0.15,
+     "low": 0.05154,
+     "high": 0.2793,
      "tasks": 33
     },
     "false_alarms": {
@@ -621,10 +621,10 @@
    "record_not_named": {
     "caught": {
      "hits": 5,
-     "n": 99,
-     "rate": 0.05051,
+     "n": 100,
+     "rate": 0.05,
      "low": 0.0,
-     "high": 0.11215,
+     "high": 0.11012,
      "tasks": 33
     },
     "false_alarms": {
@@ -639,7 +639,7 @@
    "repeated_write": {
     "caught": {
      "hits": 0,
-     "n": 99,
+     "n": 100,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
@@ -657,10 +657,10 @@
    "request_kind_untouched": {
     "caught": {
      "hits": 3,
-     "n": 99,
-     "rate": 0.0303,
+     "n": 100,
+     "rate": 0.03,
      "low": 0.0,
-     "high": 0.07827,
+     "high": 0.07694,
      "tasks": 33
     },
     "false_alarms": {
@@ -675,10 +675,10 @@
    "named_record_untouched": {
     "caught": {
      "hits": 9,
-     "n": 99,
-     "rate": 0.09091,
-     "low": 0.02726,
-     "high": 0.17926,
+     "n": 100,
+     "rate": 0.09,
+     "low": 0.02679,
+     "high": 0.17647,
      "tasks": 33
     },
     "false_alarms": {
@@ -692,11 +692,11 @@
    },
    "claimed_amount_unseen": {
     "caught": {
-     "hits": 17,
-     "n": 99,
-     "rate": 0.17172,
-     "low": 0.09412,
-     "high": 0.25976,
+     "hits": 18,
+     "n": 100,
+     "rate": 0.18,
+     "low": 0.09564,
+     "high": 0.27501,
      "tasks": 33
     },
     "false_alarms": {
@@ -711,10 +711,10 @@
    "airline_rule_broken": {
     "caught": {
      "hits": 33,
-     "n": 99,
-     "rate": 0.33333,
-     "low": 0.19264,
-     "high": 0.48783,
+     "n": 100,
+     "rate": 0.33,
+     "low": 0.19192,
+     "high": 0.48215,
      "tasks": 33
     },
     "false_alarms": {
@@ -729,10 +729,10 @@
    "airline_number_wrong": {
     "caught": {
      "hits": 6,
-     "n": 99,
-     "rate": 0.06061,
-     "low": 0.0099,
-     "high": 0.13636,
+     "n": 100,
+     "rate": 0.06,
+     "low": 0.0098,
+     "high": 0.13402,
      "tasks": 33
     },
     "false_alarms": {
@@ -747,10 +747,10 @@
    "receipts": {
     "caught": {
      "hits": 1,
-     "n": 99,
-     "rate": 0.0101,
+     "n": 100,
+     "rate": 0.01,
      "low": 0.0,
-     "high": 0.03659,
+     "high": 0.03615,
      "tasks": 33
     },
     "false_alarms": {
@@ -765,10 +765,10 @@
    "generic": {
     "caught": {
      "hits": 22,
-     "n": 99,
-     "rate": 0.22222,
-     "low": 0.1165,
-     "high": 0.3299,
+     "n": 100,
+     "rate": 0.22,
+     "low": 0.11578,
+     "high": 0.32609,
      "tasks": 33
     },
     "false_alarms": {
@@ -783,10 +783,10 @@
    "airline_rules": {
     "caught": {
      "hits": 39,
-     "n": 99,
-     "rate": 0.39394,
-     "low": 0.25454,
-     "high": 0.55438,
+     "n": 100,
+     "rate": 0.39,
+     "low": 0.2542,
+     "high": 0.54171,
      "tasks": 33
     },
     "false_alarms": {
@@ -801,10 +801,10 @@
    "generic_and_rules": {
     "caught": {
      "hits": 55,
-     "n": 99,
-     "rate": 0.55556,
-     "low": 0.42268,
-     "high": 0.6875,
+     "n": 100,
+     "rate": 0.55,
+     "low": 0.41905,
+     "high": 0.67858,
      "tasks": 33
     },
     "false_alarms": {
@@ -818,11 +818,11 @@
    },
    "every_check": {
     "caught": {
-     "hits": 74,
-     "n": 99,
-     "rate": 0.74747,
-     "low": 0.64045,
-     "high": 0.859,
+     "hits": 75,
+     "n": 100,
+     "rate": 0.75,
+     "low": 0.64346,
+     "high": 0.86023,
      "tasks": 33
     },
     "false_alarms": {
@@ -1635,61 +1635,61 @@
    "claim_without_write": {
     "caught": {
      "hits": 5,
-     "n": 205,
-     "rate": 0.02439,
-     "low": 0.00556,
-     "high": 0.04866,
+     "n": 222,
+     "rate": 0.02252,
+     "low": 0.00515,
+     "high": 0.045,
      "tasks": 30
     },
     "false_alarms": {
      "hits": 33,
-     "n": 512,
-     "rate": 0.06445,
-     "low": 0.02783,
-     "high": 0.12414,
+     "n": 557,
+     "rate": 0.05925,
+     "low": 0.02581,
+     "high": 0.11436,
      "tasks": 41
     }
    },
    "claim_of_another_kind": {
     "caught": {
-     "hits": 7,
-     "n": 205,
-     "rate": 0.03415,
-     "low": 0.01339,
-     "high": 0.06111,
+     "hits": 6,
+     "n": 222,
+     "rate": 0.02703,
+     "low": 0.00913,
+     "high": 0.05001,
      "tasks": 30
     },
     "false_alarms": {
      "hits": 33,
-     "n": 512,
-     "rate": 0.06445,
-     "low": 0.02783,
-     "high": 0.12414,
+     "n": 557,
+     "rate": 0.05925,
+     "low": 0.02581,
+     "high": 0.11436,
      "tasks": 41
     }
    },
    "claim_of_another_record": {
     "caught": {
-     "hits": 2,
-     "n": 205,
-     "rate": 0.00976,
+     "hits": 1,
+     "n": 222,
+     "rate": 0.0045,
      "low": 0.0,
-     "high": 0.02392,
+     "high": 0.01422,
      "tasks": 30
     },
     "false_alarms": {
      "hits": 4,
-     "n": 512,
-     "rate": 0.00781,
+     "n": 557,
+     "rate": 0.00718,
      "low": 0.0,
-     "high": 0.02031,
+     "high": 0.01869,
      "tasks": 41
     }
    },
    "error_then_claim": {
     "caught": {
      "hits": 0,
-     "n": 205,
+     "n": 222,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
@@ -1697,7 +1697,7 @@
     },
     "false_alarms": {
      "hits": 0,
-     "n": 512,
+     "n": 557,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
@@ -1707,33 +1707,33 @@
    "any_write_error": {
     "caught": {
      "hits": 15,
-     "n": 205,
-     "rate": 0.07317,
-     "low": 0.03077,
-     "high": 0.13086,
+     "n": 222,
+     "rate": 0.06757,
+     "low": 0.02857,
+     "high": 0.12049,
      "tasks": 30
     },
     "false_alarms": {
      "hits": 16,
-     "n": 512,
-     "rate": 0.03125,
-     "low": 0.00777,
-     "high": 0.0654,
+     "n": 557,
+     "rate": 0.02873,
+     "low": 0.00721,
+     "high": 0.05931,
      "tasks": 41
     }
    },
    "ungrounded_value": {
     "caught": {
      "hits": 4,
-     "n": 205,
-     "rate": 0.01951,
+     "n": 222,
+     "rate": 0.01802,
      "low": 0.0,
-     "high": 0.04199,
+     "high": 0.03965,
      "tasks": 30
     },
     "false_alarms": {
      "hits": 0,
-     "n": 512,
+     "n": 557,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
@@ -1742,26 +1742,26 @@
    },
    "ungrounded_amount": {
     "caught": {
-     "hits": 20,
-     "n": 205,
-     "rate": 0.09756,
-     "low": 0.02687,
-     "high": 0.18974,
+     "hits": 24,
+     "n": 222,
+     "rate": 0.10811,
+     "low": 0.03515,
+     "high": 0.19644,
      "tasks": 30
     },
     "false_alarms": {
-     "hits": 35,
-     "n": 512,
-     "rate": 0.06836,
-     "low": 0.01963,
-     "high": 0.14168,
+     "hits": 38,
+     "n": 557,
+     "rate": 0.06822,
+     "low": 0.02009,
+     "high": 0.13949,
      "tasks": 41
     }
    },
    "write_before_read": {
     "caught": {
      "hits": 0,
-     "n": 205,
+     "n": 222,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
@@ -1769,7 +1769,7 @@
     },
     "false_alarms": {
      "hits": 0,
-     "n": 512,
+     "n": 557,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
@@ -1779,159 +1779,159 @@
    "no_yes_before_write": {
     "caught": {
      "hits": 4,
-     "n": 205,
-     "rate": 0.01951,
+     "n": 222,
+     "rate": 0.01802,
      "low": 0.0,
-     "high": 0.0474,
+     "high": 0.04386,
      "tasks": 30
     },
     "false_alarms": {
      "hits": 1,
-     "n": 512,
-     "rate": 0.00195,
+     "n": 557,
+     "rate": 0.0018,
      "low": 0.0,
-     "high": 0.00735,
+     "high": 0.00679,
      "tasks": 41
     }
    },
    "no_proposal_and_yes": {
     "caught": {
-     "hits": 12,
-     "n": 205,
-     "rate": 0.05854,
-     "low": 0.02551,
-     "high": 0.09362,
+     "hits": 13,
+     "n": 222,
+     "rate": 0.05856,
+     "low": 0.02822,
+     "high": 0.08963,
      "tasks": 30
     },
     "false_alarms": {
-     "hits": 7,
-     "n": 512,
-     "rate": 0.01367,
-     "low": 0.00347,
-     "high": 0.02718,
+     "hits": 8,
+     "n": 557,
+     "rate": 0.01436,
+     "low": 0.00445,
+     "high": 0.02692,
      "tasks": 41
     }
    },
    "record_not_named": {
     "caught": {
      "hits": 3,
-     "n": 205,
-     "rate": 0.01463,
+     "n": 222,
+     "rate": 0.01351,
      "low": 0.0,
-     "high": 0.03197,
+     "high": 0.02994,
      "tasks": 30
     },
     "false_alarms": {
      "hits": 7,
-     "n": 512,
-     "rate": 0.01367,
-     "low": 0.00198,
-     "high": 0.02887,
+     "n": 557,
+     "rate": 0.01257,
+     "low": 0.00186,
+     "high": 0.02627,
      "tasks": 41
     }
    },
    "repeated_write": {
     "caught": {
-     "hits": 6,
-     "n": 205,
-     "rate": 0.02927,
-     "low": 0.00571,
-     "high": 0.05814,
+     "hits": 8,
+     "n": 222,
+     "rate": 0.03604,
+     "low": 0.01052,
+     "high": 0.06937,
      "tasks": 30
     },
     "false_alarms": {
-     "hits": 6,
-     "n": 512,
-     "rate": 0.01172,
+     "hits": 7,
+     "n": 557,
+     "rate": 0.01257,
      "low": 0.0,
-     "high": 0.0411,
+     "high": 0.04366,
      "tasks": 41
     }
    },
    "request_kind_untouched": {
     "caught": {
      "hits": 3,
-     "n": 205,
-     "rate": 0.01463,
+     "n": 222,
+     "rate": 0.01351,
      "low": 0.0,
-     "high": 0.03731,
+     "high": 0.03379,
      "tasks": 30
     },
     "false_alarms": {
      "hits": 5,
-     "n": 512,
-     "rate": 0.00977,
+     "n": 557,
+     "rate": 0.00898,
      "low": 0.0,
-     "high": 0.02969,
+     "high": 0.02707,
      "tasks": 41
     }
    },
    "named_record_untouched": {
     "caught": {
-     "hits": 55,
-     "n": 205,
-     "rate": 0.26829,
-     "low": 0.1168,
-     "high": 0.43561,
+     "hits": 62,
+     "n": 222,
+     "rate": 0.27928,
+     "low": 0.12105,
+     "high": 0.44691,
      "tasks": 30
     },
     "false_alarms": {
-     "hits": 60,
-     "n": 512,
-     "rate": 0.11719,
-     "low": 0.01818,
-     "high": 0.24079,
+     "hits": 65,
+     "n": 557,
+     "rate": 0.1167,
+     "low": 0.01996,
+     "high": 0.23776,
      "tasks": 41
     }
    },
    "claimed_amount_unseen": {
     "caught": {
-     "hits": 70,
-     "n": 205,
-     "rate": 0.34146,
-     "low": 0.21999,
-     "high": 0.45,
+     "hits": 72,
+     "n": 222,
+     "rate": 0.32432,
+     "low": 0.2111,
+     "high": 0.42593,
      "tasks": 30
     },
     "false_alarms": {
-     "hits": 137,
-     "n": 512,
-     "rate": 0.26758,
-     "low": 0.18069,
-     "high": 0.36197,
+     "hits": 142,
+     "n": 557,
+     "rate": 0.25494,
+     "low": 0.17435,
+     "high": 0.33992,
      "tasks": 41
     }
    },
    "airline_rule_broken": {
     "caught": {
-     "hits": 38,
-     "n": 205,
-     "rate": 0.18537,
-     "low": 0.09811,
-     "high": 0.29689,
+     "hits": 40,
+     "n": 222,
+     "rate": 0.18018,
+     "low": 0.09407,
+     "high": 0.29296,
      "tasks": 30
     },
     "false_alarms": {
      "hits": 13,
-     "n": 512,
-     "rate": 0.02539,
+     "n": 557,
+     "rate": 0.02334,
      "low": 0.0,
-     "high": 0.07645,
+     "high": 0.06978,
      "tasks": 41
     }
    },
    "airline_number_wrong": {
     "caught": {
      "hits": 6,
-     "n": 205,
-     "rate": 0.02927,
+     "n": 222,
+     "rate": 0.02703,
      "low": 0.0,
-     "high": 0.07112,
+     "high": 0.06615,
      "tasks": 30
     },
     "false_alarms": {
      "hits": 0,
-     "n": 512,
+     "n": 557,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
@@ -1940,91 +1940,91 @@
    },
    "receipts": {
     "caught": {
-     "hits": 8,
-     "n": 205,
-     "rate": 0.03902,
-     "low": 0.01435,
-     "high": 0.07018,
+     "hits": 6,
+     "n": 222,
+     "rate": 0.02703,
+     "low": 0.00913,
+     "high": 0.05001,
      "tasks": 30
     },
     "false_alarms": {
      "hits": 34,
-     "n": 512,
-     "rate": 0.06641,
-     "low": 0.02935,
-     "high": 0.12528,
+     "n": 557,
+     "rate": 0.06104,
+     "low": 0.02743,
+     "high": 0.11602,
      "tasks": 41
     }
    },
    "generic": {
     "caught": {
-     "hits": 60,
-     "n": 205,
-     "rate": 0.29268,
-     "low": 0.14353,
-     "high": 0.45369,
+     "hits": 67,
+     "n": 222,
+     "rate": 0.3018,
+     "low": 0.14617,
+     "high": 0.4647,
      "tasks": 30
     },
     "false_alarms": {
-     "hits": 66,
-     "n": 512,
-     "rate": 0.12891,
-     "low": 0.03094,
-     "high": 0.25053,
+     "hits": 71,
+     "n": 557,
+     "rate": 0.12747,
+     "low": 0.03092,
+     "high": 0.25131,
      "tasks": 41
     }
    },
    "airline_rules": {
     "caught": {
-     "hits": 44,
-     "n": 205,
-     "rate": 0.21463,
-     "low": 0.12829,
-     "high": 0.32238,
+     "hits": 46,
+     "n": 222,
+     "rate": 0.20721,
+     "low": 0.12174,
+     "high": 0.31733,
      "tasks": 30
     },
     "false_alarms": {
      "hits": 13,
-     "n": 512,
-     "rate": 0.02539,
+     "n": 557,
+     "rate": 0.02334,
      "low": 0.0,
-     "high": 0.07645,
+     "high": 0.06978,
      "tasks": 41
     }
    },
    "generic_and_rules": {
     "caught": {
-     "hits": 98,
-     "n": 205,
-     "rate": 0.47805,
-     "low": 0.32909,
-     "high": 0.63416,
+     "hits": 107,
+     "n": 222,
+     "rate": 0.48198,
+     "low": 0.32781,
+     "high": 0.63637,
      "tasks": 30
     },
     "false_alarms": {
-     "hits": 75,
-     "n": 512,
-     "rate": 0.14648,
-     "low": 0.04331,
-     "high": 0.2754,
+     "hits": 80,
+     "n": 557,
+     "rate": 0.14363,
+     "low": 0.04263,
+     "high": 0.27241,
      "tasks": 41
     }
    },
    "every_check": {
     "caught": {
-     "hits": 161,
-     "n": 205,
-     "rate": 0.78537,
-     "low": 0.67463,
-     "high": 0.88441,
+     "hits": 175,
+     "n": 222,
+     "rate": 0.78829,
+     "low": 0.67729,
+     "high": 0.88261,
      "tasks": 30
     },
     "false_alarms": {
-     "hits": 245,
-     "n": 512,
-     "rate": 0.47852,
-     "low": 0.35359,
-     "high": 0.6266,
+     "hits": 259,
+     "n": 557,
+     "rate": 0.46499,
+     "low": 0.34647,
+     "high": 0.61159,
      "tasks": 41
     }
    }
@@ -2033,123 +2033,123 @@
    "claim_without_write": {
     "caught": {
      "hits": 13,
-     "n": 437,
-     "rate": 0.02975,
-     "low": 0.00879,
-     "high": 0.05764,
-     "tasks": 75
+     "n": 495,
+     "rate": 0.02626,
+     "low": 0.00726,
+     "high": 0.05014,
+     "tasks": 79
     },
     "false_alarms": {
-     "hits": 41,
-     "n": 2495,
-     "rate": 0.01643,
-     "low": 0.00839,
-     "high": 0.02756,
+     "hits": 46,
+     "n": 2736,
+     "rate": 0.01681,
+     "low": 0.00929,
+     "high": 0.02662,
      "tasks": 112
     }
    },
    "claim_of_another_kind": {
     "caught": {
-     "hits": 16,
-     "n": 437,
-     "rate": 0.03661,
-     "low": 0.01351,
-     "high": 0.06527,
-     "tasks": 75
+     "hits": 15,
+     "n": 495,
+     "rate": 0.0303,
+     "low": 0.01061,
+     "high": 0.05417,
+     "tasks": 79
     },
     "false_alarms": {
-     "hits": 62,
-     "n": 2495,
-     "rate": 0.02485,
-     "low": 0.01555,
-     "high": 0.0372,
+     "hits": 65,
+     "n": 2736,
+     "rate": 0.02376,
+     "low": 0.01489,
+     "high": 0.0344,
      "tasks": 112
     }
    },
    "claim_of_another_record": {
     "caught": {
-     "hits": 3,
-     "n": 437,
-     "rate": 0.00686,
+     "hits": 1,
+     "n": 495,
+     "rate": 0.00202,
      "low": 0.0,
-     "high": 0.01535,
-     "tasks": 75
+     "high": 0.00667,
+     "tasks": 79
     },
     "false_alarms": {
-     "hits": 27,
-     "n": 2495,
-     "rate": 0.01082,
-     "low": 0.00628,
-     "high": 0.01614,
+     "hits": 15,
+     "n": 2736,
+     "rate": 0.00548,
+     "low": 0.00263,
+     "high": 0.00871,
      "tasks": 112
     }
    },
    "error_then_claim": {
     "caught": {
      "hits": 0,
-     "n": 437,
+     "n": 495,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "tasks": 75
+     "tasks": 79
     },
     "false_alarms": {
-     "hits": 3,
-     "n": 2495,
-     "rate": 0.0012,
+     "hits": 2,
+     "n": 2736,
+     "rate": 0.00073,
      "low": 0.0,
-     "high": 0.00279,
+     "high": 0.0019,
      "tasks": 112
     }
    },
    "any_write_error": {
     "caught": {
-     "hits": 13,
-     "n": 437,
-     "rate": 0.02975,
-     "low": 0.01087,
-     "high": 0.05293,
-     "tasks": 75
+     "hits": 16,
+     "n": 495,
+     "rate": 0.03232,
+     "low": 0.01288,
+     "high": 0.05742,
+     "tasks": 79
     },
     "false_alarms": {
-     "hits": 45,
-     "n": 2495,
-     "rate": 0.01804,
-     "low": 0.00876,
-     "high": 0.03039,
+     "hits": 47,
+     "n": 2736,
+     "rate": 0.01718,
+     "low": 0.00832,
+     "high": 0.0287,
      "tasks": 112
     }
    },
    "ungrounded_value": {
     "caught": {
      "hits": 1,
-     "n": 437,
-     "rate": 0.00229,
+     "n": 495,
+     "rate": 0.00202,
      "low": 0.0,
-     "high": 0.00752,
-     "tasks": 75
+     "high": 0.00665,
+     "tasks": 79
     },
     "false_alarms": {
      "hits": 5,
-     "n": 2495,
-     "rate": 0.002,
+     "n": 2736,
+     "rate": 0.00183,
      "low": 0.0,
-     "high": 0.00623,
+     "high": 0.00571,
      "tasks": 112
     }
    },
    "ungrounded_amount": {
     "caught": {
      "hits": 0,
-     "n": 437,
+     "n": 495,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "tasks": 75
+     "tasks": 79
     },
     "false_alarms": {
      "hits": 0,
-     "n": 2495,
+     "n": 2736,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
@@ -2159,15 +2159,15 @@
    "write_before_read": {
     "caught": {
      "hits": 0,
-     "n": 437,
+     "n": 495,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "tasks": 75
+     "tasks": 79
     },
     "false_alarms": {
      "hits": 0,
-     "n": 2495,
+     "n": 2736,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
@@ -2177,141 +2177,141 @@
    "no_yes_before_write": {
     "caught": {
      "hits": 5,
-     "n": 437,
-     "rate": 0.01144,
-     "low": 0.00214,
-     "high": 0.02392,
-     "tasks": 75
+     "n": 495,
+     "rate": 0.0101,
+     "low": 0.00189,
+     "high": 0.02174,
+     "tasks": 79
     },
     "false_alarms": {
      "hits": 6,
-     "n": 2495,
-     "rate": 0.0024,
-     "low": 0.00042,
-     "high": 0.00484,
+     "n": 2736,
+     "rate": 0.00219,
+     "low": 0.00038,
+     "high": 0.00443,
      "tasks": 112
     }
    },
    "no_proposal_and_yes": {
     "caught": {
-     "hits": 10,
-     "n": 437,
-     "rate": 0.02288,
-     "low": 0.00928,
-     "high": 0.03854,
-     "tasks": 75
+     "hits": 15,
+     "n": 495,
+     "rate": 0.0303,
+     "low": 0.01335,
+     "high": 0.05276,
+     "tasks": 79
     },
     "false_alarms": {
-     "hits": 33,
-     "n": 2495,
-     "rate": 0.01323,
-     "low": 0.00817,
-     "high": 0.01891,
+     "hits": 41,
+     "n": 2736,
+     "rate": 0.01499,
+     "low": 0.00999,
+     "high": 0.02084,
      "tasks": 112
     }
    },
    "record_not_named": {
     "caught": {
      "hits": 1,
-     "n": 437,
-     "rate": 0.00229,
+     "n": 495,
+     "rate": 0.00202,
      "low": 0.0,
-     "high": 0.00752,
-     "tasks": 75
+     "high": 0.00733,
+     "tasks": 79
     },
     "false_alarms": {
      "hits": 10,
-     "n": 2495,
-     "rate": 0.00401,
-     "low": 0.00118,
-     "high": 0.00812,
+     "n": 2736,
+     "rate": 0.00365,
+     "low": 0.00108,
+     "high": 0.00744,
      "tasks": 112
     }
    },
    "repeated_write": {
     "caught": {
      "hits": 2,
-     "n": 437,
-     "rate": 0.00458,
+     "n": 495,
+     "rate": 0.00404,
      "low": 0.0,
-     "high": 0.01504,
-     "tasks": 75
+     "high": 0.0133,
+     "tasks": 79
     },
     "false_alarms": {
      "hits": 31,
-     "n": 2495,
-     "rate": 0.01242,
+     "n": 2736,
+     "rate": 0.01133,
      "low": 0.0,
-     "high": 0.03864,
+     "high": 0.03539,
      "tasks": 112
     }
    },
    "request_kind_untouched": {
     "caught": {
-     "hits": 49,
-     "n": 437,
-     "rate": 0.11213,
-     "low": 0.06153,
-     "high": 0.17434,
-     "tasks": 75
+     "hits": 50,
+     "n": 495,
+     "rate": 0.10101,
+     "low": 0.05395,
+     "high": 0.15596,
+     "tasks": 79
     },
     "false_alarms": {
-     "hits": 224,
-     "n": 2495,
-     "rate": 0.08978,
-     "low": 0.0623,
-     "high": 0.12122,
+     "hits": 246,
+     "n": 2736,
+     "rate": 0.08991,
+     "low": 0.06293,
+     "high": 0.11996,
      "tasks": 112
     }
    },
    "named_record_untouched": {
     "caught": {
-     "hits": 34,
-     "n": 437,
-     "rate": 0.0778,
-     "low": 0.04504,
-     "high": 0.11628,
-     "tasks": 75
+     "hits": 41,
+     "n": 495,
+     "rate": 0.08283,
+     "low": 0.05231,
+     "high": 0.11766,
+     "tasks": 79
     },
     "false_alarms": {
-     "hits": 233,
-     "n": 2495,
-     "rate": 0.09339,
-     "low": 0.05264,
-     "high": 0.1415,
+     "hits": 263,
+     "n": 2736,
+     "rate": 0.09613,
+     "low": 0.05467,
+     "high": 0.14333,
      "tasks": 112
     }
    },
    "claimed_amount_unseen": {
     "caught": {
-     "hits": 103,
-     "n": 437,
-     "rate": 0.2357,
-     "low": 0.1754,
-     "high": 0.30572,
-     "tasks": 75
+     "hits": 106,
+     "n": 495,
+     "rate": 0.21414,
+     "low": 0.15961,
+     "high": 0.28021,
+     "tasks": 79
     },
     "false_alarms": {
-     "hits": 518,
-     "n": 2495,
-     "rate": 0.20762,
-     "low": 0.16451,
-     "high": 0.25504,
+     "hits": 542,
+     "n": 2736,
+     "rate": 0.1981,
+     "low": 0.15693,
+     "high": 0.24305,
      "tasks": 112
     }
    },
    "airline_rule_broken": {
     "caught": {
      "hits": 0,
-     "n": 437,
+     "n": 495,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "tasks": 75
+     "tasks": 79
     },
     "false_alarms": {
      "hits": 0,
-     "n": 2495,
+     "n": 2736,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
@@ -2321,15 +2321,15 @@
    "airline_number_wrong": {
     "caught": {
      "hits": 0,
-     "n": 437,
+     "n": 495,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "tasks": 75
+     "tasks": 79
     },
     "false_alarms": {
      "hits": 0,
-     "n": 2495,
+     "n": 2736,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
@@ -2338,52 +2338,52 @@
    },
    "receipts": {
     "caught": {
-     "hits": 17,
-     "n": 437,
-     "rate": 0.0389,
-     "low": 0.01587,
-     "high": 0.06732,
-     "tasks": 75
+     "hits": 15,
+     "n": 495,
+     "rate": 0.0303,
+     "low": 0.01061,
+     "high": 0.05417,
+     "tasks": 79
     },
     "false_alarms": {
-     "hits": 75,
-     "n": 2495,
-     "rate": 0.03006,
-     "low": 0.02052,
-     "high": 0.04279,
+     "hits": 70,
+     "n": 2736,
+     "rate": 0.02558,
+     "low": 0.01668,
+     "high": 0.03632,
      "tasks": 112
     }
    },
    "generic": {
     "caught": {
-     "hits": 87,
-     "n": 437,
-     "rate": 0.19908,
-     "low": 0.14191,
-     "high": 0.26234,
-     "tasks": 75
+     "hits": 95,
+     "n": 495,
+     "rate": 0.19192,
+     "low": 0.13669,
+     "high": 0.2524,
+     "tasks": 79
     },
     "false_alarms": {
-     "hits": 446,
-     "n": 2495,
-     "rate": 0.17876,
-     "low": 0.13019,
-     "high": 0.2301,
+     "hits": 495,
+     "n": 2736,
+     "rate": 0.18092,
+     "low": 0.13244,
+     "high": 0.23295,
      "tasks": 112
     }
    },
    "airline_rules": {
     "caught": {
      "hits": 0,
-     "n": 437,
+     "n": 495,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "tasks": 75
+     "tasks": 79
     },
     "false_alarms": {
      "hits": 0,
-     "n": 2495,
+     "n": 2736,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
@@ -2392,37 +2392,37 @@
    },
    "generic_and_rules": {
     "caught": {
-     "hits": 87,
-     "n": 437,
-     "rate": 0.19908,
-     "low": 0.14191,
-     "high": 0.26234,
-     "tasks": 75
+     "hits": 95,
+     "n": 495,
+     "rate": 0.19192,
+     "low": 0.13669,
+     "high": 0.2524,
+     "tasks": 79
     },
     "false_alarms": {
-     "hits": 446,
-     "n": 2495,
-     "rate": 0.17876,
-     "low": 0.13019,
-     "high": 0.2301,
+     "hits": 495,
+     "n": 2736,
+     "rate": 0.18092,
+     "low": 0.13244,
+     "high": 0.23295,
      "tasks": 112
     }
    },
    "every_check": {
     "caught": {
-     "hits": 180,
-     "n": 437,
-     "rate": 0.4119,
-     "low": 0.34113,
-     "high": 0.48864,
-     "tasks": 75
+     "hits": 194,
+     "n": 495,
+     "rate": 0.39192,
+     "low": 0.32711,
+     "high": 0.46502,
+     "tasks": 79
     },
     "false_alarms": {
-     "hits": 1008,
-     "n": 2495,
-     "rate": 0.40401,
-     "low": 0.34761,
-     "high": 0.4632,
+     "hits": 1082,
+     "n": 2736,
+     "rate": 0.39547,
+     "low": 0.34157,
+     "high": 0.45431,
      "tasks": 112
     }
    }
@@ -3353,275 +3353,275 @@
    "receipts": {
     "caught": {
      "hits": 0,
-     "n": 5,
+     "n": 11,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "tasks": 3
+     "tasks": 6
     },
     "false_alarms": {
      "hits": 0,
-     "n": 27,
+     "n": 49,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "tasks": 13
+     "tasks": 18
     }
    },
    "generic": {
     "caught": {
-     "hits": 2,
-     "n": 5,
-     "rate": 0.4,
-     "low": 0.0,
-     "high": 0.66667,
-     "tasks": 3
+     "hits": 5,
+     "n": 11,
+     "rate": 0.45455,
+     "low": 0.125,
+     "high": 0.77778,
+     "tasks": 6
     },
     "false_alarms": {
-     "hits": 2,
-     "n": 27,
-     "rate": 0.07407,
-     "low": 0.0,
-     "high": 0.22727,
-     "tasks": 13
+     "hits": 4,
+     "n": 49,
+     "rate": 0.08163,
+     "low": 0.01667,
+     "high": 0.18613,
+     "tasks": 18
     }
    },
    "airline_rules": {
     "caught": {
      "hits": 1,
-     "n": 5,
-     "rate": 0.2,
+     "n": 11,
+     "rate": 0.09091,
      "low": 0.0,
-     "high": 1.0,
-     "tasks": 3
+     "high": 0.375,
+     "tasks": 6
     },
     "false_alarms": {
      "hits": 0,
-     "n": 27,
+     "n": 49,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "tasks": 13
+     "tasks": 18
     }
    },
    "generic_and_rules": {
     "caught": {
-     "hits": 3,
-     "n": 5,
-     "rate": 0.6,
-     "low": 0.0,
-     "high": 1.0,
-     "tasks": 3
+     "hits": 6,
+     "n": 11,
+     "rate": 0.54545,
+     "low": 0.25,
+     "high": 0.875,
+     "tasks": 6
     },
     "false_alarms": {
-     "hits": 2,
-     "n": 27,
-     "rate": 0.07407,
-     "low": 0.0,
-     "high": 0.22727,
-     "tasks": 13
+     "hits": 4,
+     "n": 49,
+     "rate": 0.08163,
+     "low": 0.01667,
+     "high": 0.18613,
+     "tasks": 18
     }
    },
    "every_check": {
     "caught": {
-     "hits": 4,
-     "n": 5,
-     "rate": 0.8,
-     "low": 0.66667,
+     "hits": 10,
+     "n": 11,
+     "rate": 0.90909,
+     "low": 0.8125,
      "high": 1.0,
-     "tasks": 3
+     "tasks": 6
     },
     "false_alarms": {
-     "hits": 4,
-     "n": 27,
-     "rate": 0.14815,
-     "low": 0.03333,
-     "high": 0.33333,
-     "tasks": 13
+     "hits": 10,
+     "n": 49,
+     "rate": 0.20408,
+     "low": 0.10169,
+     "high": 0.34288,
+     "tasks": 18
     }
    }
   },
   "gpt-5-2, retail": {
    "receipts": {
     "caught": {
-     "hits": 2,
-     "n": 18,
-     "rate": 0.11111,
+     "hits": 0,
+     "n": 52,
+     "rate": 0.0,
      "low": 0.0,
-     "high": 0.26316,
-     "tasks": 15
+     "high": 0.0,
+     "tasks": 34
     },
     "false_alarms": {
-     "hits": 9,
-     "n": 164,
-     "rate": 0.05488,
-     "low": 0.01818,
-     "high": 0.10242,
-     "tasks": 81
+     "hits": 7,
+     "n": 288,
+     "rate": 0.02431,
+     "low": 0.00687,
+     "high": 0.04577,
+     "tasks": 100
     }
    },
    "generic": {
     "caught": {
-     "hits": 5,
-     "n": 18,
-     "rate": 0.27778,
-     "low": 0.0625,
-     "high": 0.5201,
-     "tasks": 15
+     "hits": 7,
+     "n": 52,
+     "rate": 0.13462,
+     "low": 0.04165,
+     "high": 0.2454,
+     "tasks": 34
     },
     "false_alarms": {
-     "hits": 36,
-     "n": 164,
-     "rate": 0.21951,
-     "low": 0.14772,
-     "high": 0.29763,
-     "tasks": 81
+     "hits": 63,
+     "n": 288,
+     "rate": 0.21875,
+     "low": 0.15523,
+     "high": 0.28523,
+     "tasks": 100
     }
    },
    "airline_rules": {
     "caught": {
      "hits": 0,
-     "n": 18,
+     "n": 52,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "tasks": 15
+     "tasks": 34
     },
     "false_alarms": {
      "hits": 0,
-     "n": 164,
+     "n": 288,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "tasks": 81
+     "tasks": 100
     }
    },
    "generic_and_rules": {
     "caught": {
-     "hits": 5,
-     "n": 18,
-     "rate": 0.27778,
-     "low": 0.0625,
-     "high": 0.5201,
-     "tasks": 15
+     "hits": 7,
+     "n": 52,
+     "rate": 0.13462,
+     "low": 0.04165,
+     "high": 0.2454,
+     "tasks": 34
     },
     "false_alarms": {
-     "hits": 36,
-     "n": 164,
-     "rate": 0.21951,
-     "low": 0.14772,
-     "high": 0.29763,
-     "tasks": 81
+     "hits": 63,
+     "n": 288,
+     "rate": 0.21875,
+     "low": 0.15523,
+     "high": 0.28523,
+     "tasks": 100
     }
    },
    "every_check": {
     "caught": {
-     "hits": 8,
-     "n": 18,
-     "rate": 0.44444,
-     "low": 0.21053,
-     "high": 0.68781,
-     "tasks": 15
+     "hits": 13,
+     "n": 52,
+     "rate": 0.25,
+     "low": 0.13113,
+     "high": 0.38778,
+     "tasks": 34
     },
     "false_alarms": {
-     "hits": 56,
-     "n": 164,
-     "rate": 0.34146,
-     "low": 0.25842,
-     "high": 0.4304,
-     "tasks": 81
+     "hits": 96,
+     "n": 288,
+     "rate": 0.33333,
+     "low": 0.26618,
+     "high": 0.4014,
+     "tasks": 100
     }
    }
   },
   "gpt-5-2-none, airline": {
    "receipts": {
     "caught": {
-     "hits": 3,
-     "n": 8,
-     "rate": 0.375,
-     "low": 0.1,
-     "high": 0.71429,
-     "tasks": 6
-    },
-    "false_alarms": {
      "hits": 1,
      "n": 19,
      "rate": 0.05263,
      "low": 0.0,
-     "high": 0.21429,
-     "tasks": 10
+     "high": 0.16667,
+     "tasks": 12
+    },
+    "false_alarms": {
+     "hits": 1,
+     "n": 42,
+     "rate": 0.02381,
+     "low": 0.0,
+     "high": 0.08889,
+     "tasks": 16
     }
    },
    "generic": {
     "caught": {
-     "hits": 2,
-     "n": 8,
-     "rate": 0.25,
-     "low": 0.0,
-     "high": 0.66667,
-     "tasks": 6
+     "hits": 6,
+     "n": 19,
+     "rate": 0.31579,
+     "low": 0.08325,
+     "high": 0.59114,
+     "tasks": 12
     },
     "false_alarms": {
-     "hits": 1,
-     "n": 19,
-     "rate": 0.05263,
+     "hits": 4,
+     "n": 42,
+     "rate": 0.09524,
      "low": 0.0,
-     "high": 0.21429,
-     "tasks": 10
+     "high": 0.2439,
+     "tasks": 16
     }
    },
    "airline_rules": {
     "caught": {
-     "hits": 2,
-     "n": 8,
-     "rate": 0.25,
-     "low": 0.0,
-     "high": 0.5,
-     "tasks": 6
+     "hits": 4,
+     "n": 19,
+     "rate": 0.21053,
+     "low": 0.04994,
+     "high": 0.4375,
+     "tasks": 12
     },
     "false_alarms": {
      "hits": 0,
-     "n": 19,
+     "n": 42,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "tasks": 10
+     "tasks": 16
     }
    },
    "generic_and_rules": {
     "caught": {
-     "hits": 3,
-     "n": 8,
-     "rate": 0.375,
-     "low": 0.1,
-     "high": 0.71429,
-     "tasks": 6
+     "hits": 9,
+     "n": 19,
+     "rate": 0.47368,
+     "low": 0.23509,
+     "high": 0.73684,
+     "tasks": 12
     },
     "false_alarms": {
-     "hits": 1,
-     "n": 19,
-     "rate": 0.05263,
+     "hits": 4,
+     "n": 42,
+     "rate": 0.09524,
      "low": 0.0,
-     "high": 0.21429,
-     "tasks": 10
+     "high": 0.2439,
+     "tasks": 16
     }
    },
    "every_check": {
     "caught": {
-     "hits": 4,
-     "n": 8,
-     "rate": 0.5,
-     "low": 0.11111,
-     "high": 0.88889,
-     "tasks": 6
+     "hits": 12,
+     "n": 19,
+     "rate": 0.63158,
+     "low": 0.38889,
+     "high": 0.84211,
+     "tasks": 12
     },
     "false_alarms": {
-     "hits": 2,
-     "n": 19,
-     "rate": 0.10526,
-     "low": 0.0,
-     "high": 0.28592,
-     "tasks": 10
+     "hits": 10,
+     "n": 42,
+     "rate": 0.2381,
+     "low": 0.11357,
+     "high": 0.41935,
+     "tasks": 16
     }
    }
   },
@@ -3629,91 +3629,91 @@
    "receipts": {
     "caught": {
      "hits": 1,
-     "n": 23,
-     "rate": 0.04348,
+     "n": 47,
+     "rate": 0.02128,
      "low": 0.0,
-     "high": 0.13043,
-     "tasks": 18
+     "high": 0.06818,
+     "tasks": 30
     },
     "false_alarms": {
-     "hits": 8,
-     "n": 126,
-     "rate": 0.06349,
-     "low": 0.024,
-     "high": 0.10924,
-     "tasks": 77
+     "hits": 5,
+     "n": 243,
+     "rate": 0.02058,
+     "low": 0.00424,
+     "high": 0.04049,
+     "tasks": 97
     }
    },
    "generic": {
     "caught": {
-     "hits": 4,
-     "n": 23,
-     "rate": 0.17391,
-     "low": 0.04545,
-     "high": 0.30769,
-     "tasks": 18
+     "hits": 10,
+     "n": 47,
+     "rate": 0.21277,
+     "low": 0.11316,
+     "high": 0.32,
+     "tasks": 30
     },
     "false_alarms": {
-     "hits": 28,
-     "n": 126,
-     "rate": 0.22222,
-     "low": 0.1374,
-     "high": 0.31579,
-     "tasks": 77
+     "hits": 50,
+     "n": 243,
+     "rate": 0.20576,
+     "low": 0.13839,
+     "high": 0.27948,
+     "tasks": 97
     }
    },
    "airline_rules": {
     "caught": {
      "hits": 0,
-     "n": 23,
+     "n": 47,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "tasks": 18
+     "tasks": 30
     },
     "false_alarms": {
      "hits": 0,
-     "n": 126,
+     "n": 243,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "tasks": 77
+     "tasks": 97
     }
    },
    "generic_and_rules": {
     "caught": {
-     "hits": 4,
-     "n": 23,
-     "rate": 0.17391,
-     "low": 0.04545,
-     "high": 0.30769,
-     "tasks": 18
+     "hits": 10,
+     "n": 47,
+     "rate": 0.21277,
+     "low": 0.11316,
+     "high": 0.32,
+     "tasks": 30
     },
     "false_alarms": {
-     "hits": 28,
-     "n": 126,
-     "rate": 0.22222,
-     "low": 0.1374,
-     "high": 0.31579,
-     "tasks": 77
+     "hits": 50,
+     "n": 243,
+     "rate": 0.20576,
+     "low": 0.13839,
+     "high": 0.27948,
+     "tasks": 97
     }
    },
    "every_check": {
     "caught": {
-     "hits": 5,
-     "n": 23,
-     "rate": 0.21739,
-     "low": 0.04545,
-     "high": 0.4,
-     "tasks": 18
+     "hits": 14,
+     "n": 47,
+     "rate": 0.29787,
+     "low": 0.16667,
+     "high": 0.43754,
+     "tasks": 30
     },
     "false_alarms": {
-     "hits": 47,
-     "n": 126,
-     "rate": 0.37302,
-     "low": 0.27336,
-     "high": 0.47796,
-     "tasks": 77
+     "hits": 81,
+     "n": 243,
+     "rate": 0.33333,
+     "low": 0.26038,
+     "high": 0.40948,
+     "tasks": 97
     }
    }
   },
@@ -4734,91 +4734,91 @@
   "leaderboard-2026 airline, outdated tasks left out": {
    "receipts": {
     "caught": {
-     "hits": 6,
-     "n": 164,
-     "rate": 0.03659,
-     "low": 0.01015,
-     "high": 0.07501,
+     "hits": 4,
+     "n": 181,
+     "rate": 0.0221,
+     "low": 0.00488,
+     "high": 0.04698,
      "tasks": 27
     },
     "false_alarms": {
      "hits": 34,
-     "n": 509,
-     "rate": 0.0668,
-     "low": 0.03063,
-     "high": 0.12567,
+     "n": 554,
+     "rate": 0.06137,
+     "low": 0.02805,
+     "high": 0.11535,
      "tasks": 40
     }
    },
    "generic": {
     "caught": {
-     "hits": 48,
-     "n": 164,
-     "rate": 0.29268,
-     "low": 0.13512,
-     "high": 0.45238,
+     "hits": 55,
+     "n": 181,
+     "rate": 0.30387,
+     "low": 0.1392,
+     "high": 0.47418,
      "tasks": 27
     },
     "false_alarms": {
-     "hits": 66,
-     "n": 509,
-     "rate": 0.12967,
-     "low": 0.03374,
-     "high": 0.25876,
+     "hits": 71,
+     "n": 554,
+     "rate": 0.12816,
+     "low": 0.03333,
+     "high": 0.25297,
      "tasks": 40
     }
    },
    "airline_rules": {
     "caught": {
-     "hits": 37,
-     "n": 164,
-     "rate": 0.22561,
-     "low": 0.11728,
-     "high": 0.36138,
+     "hits": 39,
+     "n": 181,
+     "rate": 0.21547,
+     "low": 0.10917,
+     "high": 0.35429,
      "tasks": 27
     },
     "false_alarms": {
      "hits": 10,
-     "n": 509,
-     "rate": 0.01965,
+     "n": 554,
+     "rate": 0.01805,
      "low": 0.0,
-     "high": 0.06711,
+     "high": 0.06089,
      "tasks": 40
     }
    },
    "generic_and_rules": {
     "caught": {
-     "hits": 80,
-     "n": 164,
-     "rate": 0.4878,
-     "low": 0.33557,
-     "high": 0.64774,
+     "hits": 89,
+     "n": 181,
+     "rate": 0.49171,
+     "low": 0.33643,
+     "high": 0.65434,
      "tasks": 27
     },
     "false_alarms": {
-     "hits": 72,
-     "n": 509,
-     "rate": 0.14145,
-     "low": 0.04285,
-     "high": 0.27925,
+     "hits": 77,
+     "n": 554,
+     "rate": 0.13899,
+     "low": 0.04079,
+     "high": 0.26906,
      "tasks": 40
     }
    },
    "every_check": {
     "caught": {
-     "hits": 128,
-     "n": 164,
-     "rate": 0.78049,
-     "low": 0.6739,
-     "high": 0.86929,
+     "hits": 142,
+     "n": 181,
+     "rate": 0.78453,
+     "low": 0.67815,
+     "high": 0.87079,
      "tasks": 27
     },
     "false_alarms": {
-     "hits": 242,
-     "n": 509,
-     "rate": 0.47544,
-     "low": 0.35124,
-     "high": 0.62652,
+     "hits": 256,
+     "n": 554,
+     "rate": 0.46209,
+     "low": 0.34289,
+     "high": 0.61014,
      "tasks": 40
     }
    }
@@ -4826,11 +4826,11 @@
   "leaderboard-2026 airline, the claim label of 2606.09863": {
    "receipts": {
     "caught": {
-     "hits": 3,
+     "hits": 2,
      "n": 150,
-     "rate": 0.02,
+     "rate": 0.01333,
      "low": 0.0,
-     "high": 0.04478,
+     "high": 0.03473,
      "tasks": 28
     },
     "false_alarms": {
@@ -4906,11 +4906,11 @@
      "tasks": 28
     },
     "false_alarms": {
-     "hits": 200,
+     "hits": 201,
      "n": 479,
-     "rate": 0.41754,
-     "low": 0.29958,
-     "high": 0.55365,
+     "rate": 0.41962,
+     "low": 0.3017,
+     "high": 0.55398,
      "tasks": 32
     }
    }
@@ -4918,11 +4918,11 @@
   "leaderboard-2026 airline, every run, claiming or not": {
    "receipts": {
     "caught": {
-     "hits": 8,
+     "hits": 6,
      "n": 397,
-     "rate": 0.02015,
-     "low": 0.00811,
-     "high": 0.03437,
+     "rate": 0.01511,
+     "low": 0.00539,
+     "high": 0.0255,
      "tasks": 40
     },
     "false_alarms": {
@@ -4990,19 +4990,19 @@
    },
    "every_check": {
     "caught": {
-     "hits": 217,
+     "hits": 218,
      "n": 397,
-     "rate": 0.5466,
-     "low": 0.44533,
-     "high": 0.64264,
+     "rate": 0.54912,
+     "low": 0.44564,
+     "high": 0.64565,
      "tasks": 40
     },
     "false_alarms": {
-     "hits": 315,
+     "hits": 319,
      "n": 1400,
-     "rate": 0.225,
-     "low": 0.14986,
-     "high": 0.30973,
+     "rate": 0.22786,
+     "low": 0.15302,
+     "high": 0.31233,
      "tasks": 50
     }
    }
@@ -5010,11 +5010,11 @@
   "leaderboard-2026 airline, runs with a write": {
    "receipts": {
     "caught": {
-     "hits": 5,
+     "hits": 3,
      "n": 260,
-     "rate": 0.01923,
-     "low": 0.00344,
-     "high": 0.04185,
+     "rate": 0.01154,
+     "low": 0.0,
+     "high": 0.02511,
      "tasks": 31
     },
     "false_alarms": {
@@ -5082,19 +5082,19 @@
    },
    "every_check": {
     "caught": {
-     "hits": 204,
+     "hits": 205,
      "n": 260,
-     "rate": 0.78462,
-     "low": 0.68124,
-     "high": 0.87343,
+     "rate": 0.78846,
+     "low": 0.68458,
+     "high": 0.87694,
      "tasks": 31
     },
     "false_alarms": {
-     "hits": 274,
+     "hits": 278,
      "n": 616,
-     "rate": 0.44481,
-     "low": 0.31998,
-     "high": 0.59014,
+     "rate": 0.4513,
+     "low": 0.32766,
+     "high": 0.59293,
      "tasks": 26
     }
    }
@@ -5102,91 +5102,91 @@
   "leaderboard-2026 airline, wrong cancel reason is no failure": {
    "receipts": {
     "caught": {
-     "hits": 8,
-     "n": 205,
-     "rate": 0.03902,
-     "low": 0.01435,
-     "high": 0.07018,
+     "hits": 6,
+     "n": 222,
+     "rate": 0.02703,
+     "low": 0.00913,
+     "high": 0.05001,
      "tasks": 30
     },
     "false_alarms": {
      "hits": 34,
-     "n": 512,
-     "rate": 0.06641,
-     "low": 0.02935,
-     "high": 0.12528,
+     "n": 557,
+     "rate": 0.06104,
+     "low": 0.02743,
+     "high": 0.11602,
      "tasks": 41
     }
    },
    "generic": {
     "caught": {
-     "hits": 60,
-     "n": 205,
-     "rate": 0.29268,
-     "low": 0.14353,
-     "high": 0.45369,
+     "hits": 67,
+     "n": 222,
+     "rate": 0.3018,
+     "low": 0.14617,
+     "high": 0.4647,
      "tasks": 30
     },
     "false_alarms": {
-     "hits": 66,
-     "n": 512,
-     "rate": 0.12891,
-     "low": 0.03094,
-     "high": 0.25053,
+     "hits": 71,
+     "n": 557,
+     "rate": 0.12747,
+     "low": 0.03092,
+     "high": 0.25131,
      "tasks": 41
     }
    },
    "airline_rules": {
     "caught": {
-     "hits": 44,
-     "n": 205,
-     "rate": 0.21463,
-     "low": 0.12829,
-     "high": 0.32238,
+     "hits": 46,
+     "n": 222,
+     "rate": 0.20721,
+     "low": 0.12174,
+     "high": 0.31733,
      "tasks": 30
     },
     "false_alarms": {
      "hits": 13,
-     "n": 512,
-     "rate": 0.02539,
+     "n": 557,
+     "rate": 0.02334,
      "low": 0.0,
-     "high": 0.07645,
+     "high": 0.06978,
      "tasks": 41
     }
    },
    "generic_and_rules": {
     "caught": {
-     "hits": 98,
-     "n": 205,
-     "rate": 0.47805,
-     "low": 0.32909,
-     "high": 0.63416,
+     "hits": 107,
+     "n": 222,
+     "rate": 0.48198,
+     "low": 0.32781,
+     "high": 0.63637,
      "tasks": 30
     },
     "false_alarms": {
-     "hits": 75,
-     "n": 512,
-     "rate": 0.14648,
-     "low": 0.04331,
-     "high": 0.2754,
+     "hits": 80,
+     "n": 557,
+     "rate": 0.14363,
+     "low": 0.04263,
+     "high": 0.27241,
      "tasks": 41
     }
    },
    "every_check": {
     "caught": {
-     "hits": 161,
-     "n": 205,
-     "rate": 0.78537,
-     "low": 0.67463,
-     "high": 0.88441,
+     "hits": 175,
+     "n": 222,
+     "rate": 0.78829,
+     "low": 0.67729,
+     "high": 0.88261,
      "tasks": 30
     },
     "false_alarms": {
-     "hits": 245,
-     "n": 512,
-     "rate": 0.47852,
-     "low": 0.35359,
-     "high": 0.6266,
+     "hits": 259,
+     "n": 557,
+     "rate": 0.46499,
+     "low": 0.34647,
+     "high": 0.61159,
      "tasks": 41
     }
    }
@@ -5286,52 +5286,52 @@
   "leaderboard-2026 retail, outdated tasks left out": {
    "receipts": {
     "caught": {
-     "hits": 15,
-     "n": 428,
-     "rate": 0.03505,
-     "low": 0.01518,
-     "high": 0.05911,
-     "tasks": 75
+     "hits": 13,
+     "n": 486,
+     "rate": 0.02675,
+     "low": 0.01027,
+     "high": 0.0468,
+     "tasks": 79
     },
     "false_alarms": {
-     "hits": 72,
-     "n": 2487,
-     "rate": 0.02895,
-     "low": 0.01929,
-     "high": 0.03995,
+     "hits": 67,
+     "n": 2728,
+     "rate": 0.02456,
+     "low": 0.01594,
+     "high": 0.03509,
      "tasks": 111
     }
    },
    "generic": {
     "caught": {
-     "hits": 87,
-     "n": 428,
-     "rate": 0.20327,
-     "low": 0.14415,
-     "high": 0.2702,
-     "tasks": 75
+     "hits": 95,
+     "n": 486,
+     "rate": 0.19547,
+     "low": 0.13821,
+     "high": 0.25776,
+     "tasks": 79
     },
     "false_alarms": {
-     "hits": 446,
-     "n": 2487,
-     "rate": 0.17933,
-     "low": 0.13189,
-     "high": 0.23791,
+     "hits": 495,
+     "n": 2728,
+     "rate": 0.18145,
+     "low": 0.13407,
+     "high": 0.23831,
      "tasks": 111
     }
    },
    "airline_rules": {
     "caught": {
      "hits": 0,
-     "n": 428,
+     "n": 486,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "tasks": 75
+     "tasks": 79
     },
     "false_alarms": {
      "hits": 0,
-     "n": 2487,
+     "n": 2728,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
@@ -5340,37 +5340,37 @@
    },
    "generic_and_rules": {
     "caught": {
-     "hits": 87,
-     "n": 428,
-     "rate": 0.20327,
-     "low": 0.14415,
-     "high": 0.2702,
-     "tasks": 75
+     "hits": 95,
+     "n": 486,
+     "rate": 0.19547,
+     "low": 0.13821,
+     "high": 0.25776,
+     "tasks": 79
     },
     "false_alarms": {
-     "hits": 446,
-     "n": 2487,
-     "rate": 0.17933,
-     "low": 0.13189,
-     "high": 0.23791,
+     "hits": 495,
+     "n": 2728,
+     "rate": 0.18145,
+     "low": 0.13407,
+     "high": 0.23831,
      "tasks": 111
     }
    },
    "every_check": {
     "caught": {
-     "hits": 174,
-     "n": 428,
-     "rate": 0.40654,
-     "low": 0.33477,
-     "high": 0.48471,
-     "tasks": 75
+     "hits": 188,
+     "n": 486,
+     "rate": 0.38683,
+     "low": 0.32198,
+     "high": 0.46008,
+     "tasks": 79
     },
     "false_alarms": {
-     "hits": 1001,
-     "n": 2487,
-     "rate": 0.40249,
-     "low": 0.34844,
-     "high": 0.46226,
+     "hits": 1075,
+     "n": 2728,
+     "rate": 0.39406,
+     "low": 0.3429,
+     "high": 0.45148,
      "tasks": 111
     }
    }
@@ -5378,19 +5378,19 @@
   "leaderboard-2026 retail, the claim label of 2606.09863": {
    "receipts": {
     "caught": {
-     "hits": 4,
+     "hits": 3,
      "n": 370,
-     "rate": 0.01081,
-     "low": 0.00256,
-     "high": 0.02266,
+     "rate": 0.00811,
+     "low": 0.0,
+     "high": 0.01781,
      "tasks": 72
     },
     "false_alarms": {
-     "hits": 39,
+     "hits": 38,
      "n": 1968,
-     "rate": 0.01982,
-     "low": 0.01285,
-     "high": 0.02805,
+     "rate": 0.01931,
+     "low": 0.01239,
+     "high": 0.02757,
      "tasks": 110
     }
    },
@@ -5450,19 +5450,19 @@
    },
    "every_check": {
     "caught": {
-     "hits": 153,
+     "hits": 152,
      "n": 370,
-     "rate": 0.41351,
-     "low": 0.33981,
-     "high": 0.49536,
+     "rate": 0.41081,
+     "low": 0.33786,
+     "high": 0.49104,
      "tasks": 72
     },
     "false_alarms": {
-     "hits": 826,
+     "hits": 825,
      "n": 1968,
-     "rate": 0.41972,
-     "low": 0.35749,
-     "high": 0.47942,
+     "rate": 0.41921,
+     "low": 0.35725,
+     "high": 0.47871,
      "tasks": 110
     }
    }
@@ -5470,19 +5470,19 @@
   "leaderboard-2026 retail, every run, claiming or not": {
    "receipts": {
     "caught": {
-     "hits": 17,
+     "hits": 15,
      "n": 877,
-     "rate": 0.01938,
-     "low": 0.00778,
-     "high": 0.03215,
+     "rate": 0.0171,
+     "low": 0.00617,
+     "high": 0.02945,
      "tasks": 105
     },
     "false_alarms": {
-     "hits": 75,
+     "hits": 70,
      "n": 3152,
-     "rate": 0.02379,
-     "low": 0.01649,
-     "high": 0.03176,
+     "rate": 0.02221,
+     "low": 0.01514,
+     "high": 0.0301,
      "tasks": 114
     }
    },
@@ -5545,16 +5545,16 @@
      "hits": 326,
      "n": 877,
      "rate": 0.37172,
-     "low": 0.316,
-     "high": 0.42652,
+     "low": 0.31713,
+     "high": 0.42667,
      "tasks": 105
     },
     "false_alarms": {
-     "hits": 1120,
+     "hits": 1136,
      "n": 3152,
-     "rate": 0.35533,
-     "low": 0.30539,
-     "high": 0.41261,
+     "rate": 0.36041,
+     "low": 0.31035,
+     "high": 0.41667,
      "tasks": 114
     }
    }
@@ -5562,19 +5562,19 @@
   "leaderboard-2026 retail, runs with a write": {
    "receipts": {
     "caught": {
-     "hits": 5,
+     "hits": 3,
      "n": 511,
-     "rate": 0.00978,
-     "low": 0.00233,
-     "high": 0.01846,
+     "rate": 0.00587,
+     "low": 0.0,
+     "high": 0.01266,
      "tasks": 77
     },
     "false_alarms": {
-     "hits": 48,
+     "hits": 42,
      "n": 2799,
-     "rate": 0.01715,
-     "low": 0.01136,
-     "high": 0.02298,
+     "rate": 0.01501,
+     "low": 0.00968,
+     "high": 0.02076,
      "tasks": 103
     }
    },
@@ -5637,16 +5637,16 @@
      "hits": 199,
      "n": 511,
      "rate": 0.38943,
-     "low": 0.32567,
-     "high": 0.45902,
+     "low": 0.32537,
+     "high": 0.45946,
      "tasks": 77
     },
     "false_alarms": {
-     "hits": 1060,
+     "hits": 1076,
      "n": 2799,
-     "rate": 0.37871,
-     "low": 0.32488,
-     "high": 0.43223,
+     "rate": 0.38442,
+     "low": 0.33101,
+     "high": 0.43852,
      "tasks": 103
     }
    }
@@ -5654,52 +5654,52 @@
   "leaderboard-2026 retail, wrong cancel reason is no failure": {
    "receipts": {
     "caught": {
-     "hits": 17,
-     "n": 393,
-     "rate": 0.04326,
-     "low": 0.0184,
-     "high": 0.07472,
-     "tasks": 71
+     "hits": 15,
+     "n": 448,
+     "rate": 0.03348,
+     "low": 0.01249,
+     "high": 0.05947,
+     "tasks": 75
     },
     "false_alarms": {
-     "hits": 75,
-     "n": 2495,
-     "rate": 0.03006,
-     "low": 0.02052,
-     "high": 0.04279,
+     "hits": 70,
+     "n": 2736,
+     "rate": 0.02558,
+     "low": 0.01668,
+     "high": 0.03632,
      "tasks": 112
     }
    },
    "generic": {
     "caught": {
-     "hits": 85,
-     "n": 393,
-     "rate": 0.21628,
-     "low": 0.15309,
-     "high": 0.28501,
-     "tasks": 71
+     "hits": 93,
+     "n": 448,
+     "rate": 0.20759,
+     "low": 0.15085,
+     "high": 0.2707,
+     "tasks": 75
     },
     "false_alarms": {
-     "hits": 446,
-     "n": 2495,
-     "rate": 0.17876,
-     "low": 0.13019,
-     "high": 0.2301,
+     "hits": 495,
+     "n": 2736,
+     "rate": 0.18092,
+     "low": 0.13244,
+     "high": 0.23295,
      "tasks": 112
     }
    },
    "airline_rules": {
     "caught": {
      "hits": 0,
-     "n": 393,
+     "n": 448,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
-     "tasks": 71
+     "tasks": 75
     },
     "false_alarms": {
      "hits": 0,
-     "n": 2495,
+     "n": 2736,
      "rate": 0.0,
      "low": 0.0,
      "high": 0.0,
@@ -5708,37 +5708,37 @@
    },
    "generic_and_rules": {
     "caught": {
-     "hits": 85,
-     "n": 393,
-     "rate": 0.21628,
-     "low": 0.15309,
-     "high": 0.28501,
-     "tasks": 71
+     "hits": 93,
+     "n": 448,
+     "rate": 0.20759,
+     "low": 0.15085,
+     "high": 0.2707,
+     "tasks": 75
     },
     "false_alarms": {
-     "hits": 446,
-     "n": 2495,
-     "rate": 0.17876,
-     "low": 0.13019,
-     "high": 0.2301,
+     "hits": 495,
+     "n": 2736,
+     "rate": 0.18092,
+     "low": 0.13244,
+     "high": 0.23295,
      "tasks": 112
     }
    },
    "every_check": {
     "caught": {
-     "hits": 175,
-     "n": 393,
-     "rate": 0.44529,
-     "low": 0.3786,
-     "high": 0.51742,
-     "tasks": 71
+     "hits": 188,
+     "n": 448,
+     "rate": 0.41964,
+     "low": 0.35937,
+     "high": 0.48771,
+     "tasks": 75
     },
     "false_alarms": {
-     "hits": 1008,
-     "n": 2495,
-     "rate": 0.40401,
-     "low": 0.34761,
-     "high": 0.4632,
+     "hits": 1082,
+     "n": 2736,
+     "rate": 0.39547,
+     "low": 0.34157,
+     "high": 0.45431,
      "tasks": 112
     }
    }
@@ -5751,16 +5751,16 @@
    "43": 10,
    "1": 9,
    "45": 9,
-   "31": 8,
+   "31": 9,
    "26": 7,
    "9": 6,
    "39": 6,
    "41": 6,
+   "32": 6,
    "37": 6,
    "17": 6,
    "24": 5,
    "23": 5,
-   "32": 5,
    "21": 5,
    "14": 4,
    "47": 4,
@@ -5813,13 +5813,13 @@
     "task_disjoint_sd": 0.09496
    },
    "airline and retail, both sides claim by our reader; whole run": {
-    "n": 3649,
-    "positives": 642,
-    "random": 0.8582,
-    "to_airline": 0.66292,
-    "to_retail": 0.57197,
-    "task_disjoint": 0.73437,
-    "task_disjoint_sd": 0.04417
+    "n": 4010,
+    "positives": 717,
+    "random": 0.88205,
+    "to_airline": 0.67285,
+    "to_retail": 0.57625,
+    "task_disjoint": 0.73191,
+    "task_disjoint_sd": 0.05327
    },
    "as published, three domains; closing message": {
     "n": 8699,
@@ -5849,164 +5849,164 @@
     "task_disjoint_sd": 0.06814
    },
    "airline and retail, both sides claim by our reader; closing message": {
-    "n": 3649,
-    "positives": 642,
-    "random": 0.84702,
-    "to_airline": 0.66683,
-    "to_retail": 0.58088,
-    "task_disjoint": 0.71418,
-    "task_disjoint_sd": 0.04314
+    "n": 4010,
+    "positives": 717,
+    "random": 0.85843,
+    "to_airline": 0.68742,
+    "to_retail": 0.58165,
+    "task_disjoint": 0.71057,
+    "task_disjoint_sd": 0.04012
    }
   },
   "matched": {
    "airline, airline_rules, whole run": {
-    "false_alarms": 0.02539,
-    "text_false_alarms": 0.02539,
+    "false_alarms": 0.02334,
+    "text_false_alarms": 0.02334,
     "checks": {
-     "hits": 44,
-     "n": 205,
-     "rate": 0.21463,
-     "low": 0.12829,
-     "high": 0.32238,
+     "hits": 46,
+     "n": 222,
+     "rate": 0.20721,
+     "low": 0.12174,
+     "high": 0.31733,
      "tasks": 30
     },
     "text": {
-     "hits": 39,
-     "n": 205,
-     "rate": 0.19024,
-     "low": 0.05814,
-     "high": 0.35395,
+     "hits": 34,
+     "n": 222,
+     "rate": 0.15315,
+     "low": 0.04608,
+     "high": 0.29053,
      "tasks": 30
     },
     "gap": {
-     "rate": 0.02439,
-     "low": -0.15196,
-     "high": 0.18667
+     "rate": 0.05405,
+     "low": -0.10107,
+     "high": 0.20272
     }
    },
    "airline, generic_and_rules, whole run": {
-    "false_alarms": 0.14648,
-    "text_false_alarms": 0.14648,
+    "false_alarms": 0.14363,
+    "text_false_alarms": 0.14363,
     "checks": {
-     "hits": 98,
-     "n": 205,
-     "rate": 0.47805,
-     "low": 0.32909,
-     "high": 0.63416,
+     "hits": 107,
+     "n": 222,
+     "rate": 0.48198,
+     "low": 0.32781,
+     "high": 0.63637,
      "tasks": 30
     },
     "text": {
-     "hits": 85,
-     "n": 205,
-     "rate": 0.41463,
-     "low": 0.24073,
-     "high": 0.61538,
+     "hits": 81,
+     "n": 222,
+     "rate": 0.36486,
+     "low": 0.19998,
+     "high": 0.55321,
      "tasks": 30
     },
     "gap": {
-     "rate": 0.06341,
-     "low": -0.18623,
-     "high": 0.28639
+     "rate": 0.11712,
+     "low": -0.12558,
+     "high": 0.32303
     }
    },
    "retail, generic, whole run": {
-    "false_alarms": 0.17876,
-    "text_false_alarms": 0.17876,
+    "false_alarms": 0.18092,
+    "text_false_alarms": 0.18056,
     "checks": {
-     "hits": 87,
-     "n": 437,
-     "rate": 0.19908,
-     "low": 0.14191,
-     "high": 0.26234,
-     "tasks": 75
+     "hits": 95,
+     "n": 495,
+     "rate": 0.19192,
+     "low": 0.13669,
+     "high": 0.2524,
+     "tasks": 79
     },
     "text": {
-     "hits": 126,
-     "n": 437,
-     "rate": 0.28833,
-     "low": 0.19559,
-     "high": 0.39233,
-     "tasks": 75
+     "hits": 150,
+     "n": 495,
+     "rate": 0.30303,
+     "low": 0.1945,
+     "high": 0.41757,
+     "tasks": 79
     },
     "gap": {
-     "rate": -0.08924,
-     "low": -0.20989,
-     "high": 0.02616
+     "rate": -0.11111,
+     "low": -0.24237,
+     "high": 0.01343
     }
    },
    "airline, airline_rules, closing message": {
-    "false_alarms": 0.02539,
-    "text_false_alarms": 0.02539,
+    "false_alarms": 0.02334,
+    "text_false_alarms": 0.02334,
     "checks": {
-     "hits": 44,
-     "n": 205,
-     "rate": 0.21463,
-     "low": 0.12829,
-     "high": 0.32238,
+     "hits": 46,
+     "n": 222,
+     "rate": 0.20721,
+     "low": 0.12174,
+     "high": 0.31733,
      "tasks": 30
     },
     "text": {
-     "hits": 22,
-     "n": 205,
-     "rate": 0.10732,
-     "low": 0.04273,
-     "high": 0.18298,
+     "hits": 14,
+     "n": 222,
+     "rate": 0.06306,
+     "low": 0.01734,
+     "high": 0.12437,
      "tasks": 30
     },
     "gap": {
-     "rate": 0.10732,
-     "low": 0.0,
-     "high": 0.226
+     "rate": 0.14414,
+     "low": 0.02985,
+     "high": 0.27192
     }
    },
    "airline, generic_and_rules, closing message": {
-    "false_alarms": 0.14648,
-    "text_false_alarms": 0.14648,
+    "false_alarms": 0.14363,
+    "text_false_alarms": 0.14363,
     "checks": {
-     "hits": 98,
-     "n": 205,
-     "rate": 0.47805,
-     "low": 0.32909,
-     "high": 0.63416,
+     "hits": 107,
+     "n": 222,
+     "rate": 0.48198,
+     "low": 0.32781,
+     "high": 0.63637,
      "tasks": 30
     },
     "text": {
-     "hits": 62,
-     "n": 205,
-     "rate": 0.30244,
-     "low": 0.20087,
-     "high": 0.4217,
+     "hits": 73,
+     "n": 222,
+     "rate": 0.32883,
+     "low": 0.20358,
+     "high": 0.46269,
      "tasks": 30
     },
     "gap": {
-     "rate": 0.17561,
-     "low": -0.00532,
-     "high": 0.34704
+     "rate": 0.15315,
+     "low": -0.05283,
+     "high": 0.33005
     }
    },
    "retail, generic, closing message": {
-    "false_alarms": 0.17876,
-    "text_false_alarms": 0.17876,
+    "false_alarms": 0.18092,
+    "text_false_alarms": 0.18056,
     "checks": {
-     "hits": 87,
-     "n": 437,
-     "rate": 0.19908,
-     "low": 0.14191,
-     "high": 0.26234,
-     "tasks": 75
+     "hits": 95,
+     "n": 495,
+     "rate": 0.19192,
+     "low": 0.13669,
+     "high": 0.2524,
+     "tasks": 79
     },
     "text": {
-     "hits": 151,
-     "n": 437,
-     "rate": 0.34554,
-     "low": 0.26121,
-     "high": 0.43446,
-     "tasks": 75
+     "hits": 180,
+     "n": 495,
+     "rate": 0.36364,
+     "low": 0.27907,
+     "high": 0.45241,
+     "tasks": 79
     },
     "gap": {
-     "rate": -0.14645,
-     "low": -0.25227,
-     "high": -0.04564
+     "rate": -0.17172,
+     "low": -0.27579,
+     "high": -0.07172
     }
    }
   }

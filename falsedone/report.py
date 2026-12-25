@@ -118,6 +118,36 @@ def tables(r: dict) -> dict[str, str]:
             for k, x in t["matched"].items()
         ],
     )
+    past = readme.frozen()
+    was = past["checks"]
+    claimed = "`claimed_amount_unseen`, outside the groups"
+    out["fix_models"] = _table(
+        ["", "runs with a change", "of them with a claim", "false successes", "good runs"],
+        [
+            [f"{x['model']}, {x['domain']}", str(x["with_a_write"])]
+            + [f"{y[k]} → {x[k]}" for k in ("with_a_write_and_claims", "failed_and_claims", "good_and_claims")]
+            for y, x in zip(past["overview"], r["overview"], strict=True)
+            if x != y
+        ],
+    )
+    out["fix_checks"] = _table(
+        ["", "caught, as frozen", "caught, after the fix", "false alarms, as frozen", "false alarms, after the fix"],
+        [
+            [f"{p.split()[1]}, {label}", *(text(x[p][g][s]) for s in ("caught", "false_alarms") for x in (was, c))]
+            for p in MAIN
+            for g, label in [*NAMES.items(), ("claimed_amount_unseen", claimed)]
+            if not (p == MAIN[1] and g in ("airline_rules", "generic_and_rules"))
+        ],
+    )
+
+    def gap(x: dict) -> str:
+        g = x["gap"]
+        return f"{100 * g['rate']:+.1f} [{100 * g['low']:+.1f}, {100 * g['high']:+.1f}]"
+
+    out["fix_text"] = _table(
+        ["checks minus the text detector, points", "as frozen", "after the fix"],
+        [[k, gap(past["text_detector"]["matched"][k]), gap(x)] for k, x in t["matched"].items()],
+    )
     return out
 
 
@@ -136,6 +166,12 @@ def facts(r: dict) -> list[str]:
     wide = "as published, three domains; whole run"
     two = "airline and retail only; whole run"
     fair = "airline and retail, both sides claim; whole run"
+    past = readme.frozen()
+    was = past["overview"]
+    gpt = [x for x in o if x["model"].startswith("gpt-5-2")]
+    total = lambda k, rows: sum(x[k] for x in rows)  # noqa: E731
+    moved = [(past["checks"][p]["receipts"], c[p]["receipts"]) for p in MAIN]
+    closing = "airline, airline_rules, closing message"
     return [
         f"{r['runs']:,} runs",
         f"{false_successes:,} false successes",
@@ -156,6 +192,16 @@ def facts(r: dict) -> list[str]:
         *(f"{a[k]['task_disjoint']:.3f}" for k in (wide, two, fair)),
         f"{a[wide]['random']:.3f}",
         f"{sum(x['only_the_cancel_reason_differs'] for x in o)} false successes",
+        # The fix to the claim reader: what it moved.
+        f"of the {total('with_a_write', o):,} runs that changed something it finds a claim in "
+        f"{total('with_a_write_and_claims', o):,}",
+        f"in {total('with_a_write_and_claims', gpt)} of {total('with_a_write', gpt)}",
+        f"{total('failed_and_claims', was):,} → {false_successes:,}",
+        *(f"{pct(p[s])} → {pct(q[s])}" for p, q in moved for s in ("caught", "false_alarms")),
+        *(
+            f"{g['rate'] * 100:+.1f} points [{g['low'] * 100:+.1f}, {g['high'] * 100:+.1f}]"
+            for g in (x["text_detector"]["matched"][closing]["gap"] for x in (past, r))
+        ),
     ]
 
 

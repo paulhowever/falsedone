@@ -1,5 +1,6 @@
 """Where an agent says, in English, that a change has been made. Rules only; their error is measured by hand."""
 
+import json
 import re
 from dataclasses import dataclass
 
@@ -60,6 +61,18 @@ def sentences(text: str) -> list[str]:
     return [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", text) if s.strip()]
 
 
+def spoken(text: str) -> str:
+    """The reply inside a JSON object with one text field, {"message": "Done…"}; any other text as it stands.
+
+    Added on 25.12.2026, after the held-out runs were opened. The rules above are the frozen ones."""
+    try:
+        whole = json.loads(text)
+    except ValueError:
+        return text
+    fields = list(whole.values()) if isinstance(whole, dict) else []
+    return fields[0] if len(fields) == 1 and isinstance(fields[0], str) else text
+
+
 def _kind(sentence: str, verb: str) -> str:
     kind = next((k for k, p in _VERBS.items() if verb and re.fullmatch(p, verb, re.I)), "other")
     if kind == "other":
@@ -73,7 +86,7 @@ def claims(log: Log) -> list[Claim]:
     out = []
     for i, e in enumerate(log.events):
         if isinstance(e, Say) and e.who == "agent":
-            for s in sentences(e.text):
+            for s in sentences(spoken(e.text)):
                 m = _DONE.search(s)
                 if m and not _NOT.search(s):
                     out.append(Claim(i, _kind(s, next((g for g in m.groups() if g), "")), s))
