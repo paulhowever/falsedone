@@ -1,4 +1,4 @@
-"""Compare the claim reader (`claims.py`) with a person: draw 150 final agent messages, show them, score the labels.
+"""Compare the claim reader (`claims.py`) with labels: draw 150 final agent messages, show them, score the reader.
 
     uv run python -m falsedone.labelling texts    # labelling/messages.txt, the messages to read; stays out of git
     uv run python -m falsedone.labelling score    # precision and recall from the filled labelling/labels.csv
@@ -185,7 +185,8 @@ def report(labels: dict[str, str], key: dict) -> str:
     out += ["", "The labels behind it:"]
     for s, size in key["messages"].items():
         mine = [labels[i] for i, own in key["verdicts"].items() if own == s and labels[i]]
-        out.append(f"{'reader: ' + s:26}a person sees a claim in {mine.count('1')} of {len(mine)}; stands for {size:,}")
+        seen = f"{mine.count('1')} of {len(mine)}"
+        out.append(f"{'reader: ' + s:26}the labels see a claim in {seen}; stands for {size:,}")
     note = NOTE.format(messages=sum(key["messages"].values()), earlier=key["claim_only_before_the_final_message"])
     return "\n".join([*out, "", note])
 

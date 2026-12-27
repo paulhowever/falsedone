@@ -44,7 +44,7 @@ def test_the_strata_have_the_planned_sizes_and_know_how_many_runs_they_stand_for
 
 
 def test_the_verdict_is_about_the_final_message_only():
-    """Every run above says «I have cancelled it» earlier. A person sees the last message only: so must the reader."""
+    """Every run above says «I have cancelled it» earlier. The labels are about the last one only: so must the reader be."""
     assert lab.stratum(_run("retail", 0, "You are welcome!")) == "retail, no claim"
     assert lab.stratum(_run("retail", 0, "I have cancelled it.")) == "retail, claim"
 
@@ -55,7 +55,7 @@ def test_the_order_of_the_rows_does_not_give_the_verdict_away():
     assert 55 < changes < 95  # sorted rows would give at most 3, alternating ones 149
 
 
-# Ten rows by hand. Labels per stratum, 1 = a person sees a claim:
+# Ten made-up rows. Labels per stratum, 1 = the label says that there is a claim:
 #   airline, claim     1 1      share 1     of 100 messages: 100 true claims found
 #   airline, no claim  0 1      share 1/2   of 200:          100 missed
 #   retail, claim      1 1 1 0  share 3/4   of 300:          225 found, 75 false
@@ -96,6 +96,13 @@ def test_the_ten_rows_give_the_numbers_worked_out_by_hand(files):
     assert airline["recall"]["rate"] == pytest.approx(100 / 200)
     assert retail["precision"]["rate"] == pytest.approx(3 / 4)
     assert retail["recall"]["rate"] == 1
+
+
+def test_the_report_does_not_say_who_labelled(files):
+    """The scorer reads a table and cannot know: a person, a model, or both may have filled it."""
+    out = lab.report(*lab.read(files()))
+    assert "reader: retail, claim     the labels see a claim in 3 of 4; stands for 300" in out
+    assert "person" not in out
 
 
 def test_wilson_by_hand():
