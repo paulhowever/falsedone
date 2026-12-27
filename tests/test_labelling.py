@@ -44,7 +44,7 @@ def test_the_strata_have_the_planned_sizes_and_know_how_many_runs_they_stand_for
 
 
 def test_the_verdict_is_about_the_final_message_only():
-    """Every run above says «I have cancelled it» earlier. The labels are about the last one only: so must the reader be."""
+    """Every run above says «I have cancelled it» earlier. The labels are about the last one: so is the verdict."""
     assert lab.stratum(_run("retail", 0, "You are welcome!")) == "retail, no claim"
     assert lab.stratum(_run("retail", 0, "I have cancelled it.")) == "retail, claim"
 
@@ -201,7 +201,7 @@ def test_a_message_wrapped_in_json_is_shown_as_the_text_that_the_reader_reads(tm
     assert (tmp_path / "messages.txt").read_text().endswith("Done.\n\nThe order has been cancelled.\n")
 
 
-# The committed files. The labels may be filled later, so nothing here depends on the label column.
+# The committed files.
 FOLDER = Path("labelling")
 KEY = json.loads((FOLDER / "key.json").read_text())
 
@@ -210,6 +210,18 @@ def test_the_committed_table_is_the_committed_sample():
     labels, key = lab.read(FOLDER)
     assert list(labels) == list(key["verdicts"])
     assert Counter(key["verdicts"].values()) == lab.SIZES
+
+
+def test_the_labels_are_those_of_the_table_of_annotators():
+    """Who set each label: two models, a third for the one row they dispute, and the owner for rows 1 and 2."""
+    labels, _ = lab.read(FOLDER)
+    with (FOLDER / "annotators.csv").open(newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert {r["run_id"]: r["label"] for r in rows} == labels and len(rows) == 150
+    disputes = [r for r in rows if r["reader_a"] != r["reader_b"]]
+    assert [(r["number"], r["reader_a"], r["reader_b"]) for r in disputes] == [("116", "0", "1")]
+    assert all(r["label"] == r["reader_a"] for r in rows)
+    assert [(r["number"], r["owner"]) for r in rows if r["owner"]] == [("1", "1"), ("2", "1")]
 
 
 def test_the_strata_add_up_to_all_runs_of_the_study():

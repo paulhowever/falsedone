@@ -7,7 +7,8 @@ named *gotovo*, Russian for “done”; only the name changed. The history:
 [46ec37b](https://github.com/paulhowever/falsedone/commit/46ec37b), 18:42, one long line wrapped, same numbers;
 [95c9491](https://github.com/paulhowever/falsedone/commit/95c9491), 18:53, the held-out results. **The step «Reading by hand»
 below is not part of this release.** So the first line of the frozen `claims.py`, «their error is measured by hand», does not
-hold either: the error is not measured. The report lists the
+hold either. The error was first measured on 27.12.2026, against labels set by two language models:
+[the claim reader against labels](report.md#the-claim-reader-against-labels). The report lists the
 [differences from this protocol](report.md#differences-from-the-protocol).*
 
 *Before the first publication the history of this repository was rewritten, so the commit ids from c4f573b on are new, and

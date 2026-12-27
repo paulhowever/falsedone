@@ -11,6 +11,9 @@ false “done” the agent did change something. It was just not the right chang
 *These numbers include a fix made after the results were known; as frozen it caught 3.9% in both. See
 [the fix after the freeze](#the-fix-after-the-freeze).*
 
+*The program finds “done” in the agent's words by text patterns. On 150 final messages, labelled by two language
+models, its precision is 98.9% [93.2, 99.6] and its recall 85.6% [79.5, 90.4]; [what this does not show](#limitations).*
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/checks-en-dark.svg">
   <img alt="Share of false “done” caught and of good runs flagged, by group of checks, airline and retail. The table below has the same numbers." src="docs/img/checks-en-light.svg" width="600">
@@ -152,22 +155,32 @@ The rules have the same advantage here as above.
 - **A check cannot see the answer.** It receives the messages and tool calls only. The score and the expected actions are not
   in the object it gets.
 - **Everything is reported,** also the checks that did nothing.
-- **Numbers from one place.** A test fails if a number on this page differs from [`results/`](results/).
+- **Numbers from one place.** A test fails if a number on this page differs from [`results/`](results/) or from the
+  score of the [labels](labelling/labels.csv).
 
 ## Limitations
 
 - **One benchmark, two domains, few tasks.** The false “done” in airline come from 30 tasks, so the intervals are wide.
 - **Part of the negative result is built in.** Tools that report errors clearly leave an agent little reason to claim an
   action that did not happen. Elsewhere this can differ.
-- **The claim reader has not been checked against human labels.** It finds “I have cancelled…” by text patterns, and its error
-  is unknown. After the fix it finds a claim in 748 of the 912 runs that changed something for GPT-5.2, and for the other models
-  in 5,123 of 5,390. So it may still miss claims, for GPT-5.2 more than for the rest. A few replies in other JSON shapes are
-  still read with their wrapper. Runs without a claim are not counted at all.
+- **The claim reader was checked only against labels set by language models.** It finds “I have cancelled…” by text patterns.
+  On 150 final messages, 98.9% [93.2, 99.6] of the claims it finds are claims by the labels, and it finds 85.6% [79.5, 90.4]
+  of the claims that the labels see. Claude Opus 5.6 and Claude Sonnet 5.6 labelled the messages by written rules, each
+  without seeing the other's labels or the reader's verdicts. They agreed on 149 of 150; a third model, Claude Fable 5.2,
+  decided the one dispute. I had labelled two of the rows myself, and both models gave the same labels there. The
+  [table](labelling/annotators.csv) has every row.
+- **What those labels do not show.** The models are of the same family as the tools that helped write the reader. Their
+  agreement shows that the rules are applied consistently, not that a person would label the same way. And the numbers are
+  about final messages only: in 1,270 runs the reader finds a claim only before the final one, and how often it is right
+  there is unknown.
+- **The reader misses some claims.** After the fix it finds a claim in 748 of the 912 runs that changed something for
+  GPT-5.2, and for the other models in 5,123 of 5,390. So it may miss more for GPT-5.2 than for the rest. A few replies in
+  other JSON shapes are still read with their wrapper. Runs without a claim are not counted at all.
 - **“False” is the benchmark's verdict,** and its labels were not checked here. All the false alarms of the airline rules are on
   two tasks.
 - **“Done” may be partial.** One sentence about a finished change is enough for a claim, even if the agent also says that
   something is left.
-- **No language model as a judge.** The study calls no models, so this obvious rival is not measured.
+- **No language model as a judge.** None of the checks calls a model, so this obvious rival is not measured.
 
 ## Related work
 
@@ -197,6 +210,7 @@ search was not exhaustive. The nearest works:
 | [`falsedone/study.py`](falsedone/study.py) | from runs to numbers |
 | [`falsedone/sources.json`](falsedone/sources.json) | addresses and SHA-256 of the runs |
 | [`results/`](results/) | every number; `as-frozen.json` holds those before the fix |
+| [`labelling/`](labelling/) | the 150 labels of the claim reader, who set them, and the rules (in Russian) |
 | [`docs/report.md`](docs/report.md) | the full report |
 
 `uv run pytest` runs the tests offline. `uv run falsedone --draw` redraws tables and charts without the download.

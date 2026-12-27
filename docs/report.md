@@ -2,7 +2,8 @@
 
 *23.12.2026, corrected on 25.12.2026: [a fix to the claim reader](#the-fix-after-the-freeze), made after the held-out results
 were known. Every number below is recomputed by one command: `uv run falsedone`; the numbers before the fix are in
-`results/as-frozen.json`. The short version is the [README](../README.md).*
+`results/as-frozen.json`. Added on 27.12.2026: [the claim reader against labels](#the-claim-reader-against-labels), scored by
+`uv run python -m falsedone.labelling score`. The short version is the [README](../README.md).*
 
 **Question.** When an agent says «done» and the task is not done, which plain code checks would have noticed, and how many
 good runs would they have disturbed?
@@ -22,14 +23,53 @@ agent says that a change was made and the benchmark's reward is below 1. For 15 
 change at all. So **1,355 of the 1,370 false successes hold a real change.** What the other 15 say has not been checked.
 
 What limits that sentence:
-- It depends on the claim reader (`claims.py`), which works by text patterns. **It has not been checked against human labels,
-  so its error is unknown.** The counts give a sign that it may still miss claims: of the 6,302 runs that changed
+- It depends on the claim reader (`claims.py`), which works by text patterns. **Against labels set by two language
+  models it misses some claims:** on final messages its precision is 98.9% [93.2%, 99.6%] and its recall 85.6% [79.5%, 90.4%],
+  see [below](#the-claim-reader-against-labels). The counts point the same way: of the 6,302 runs that changed
   something it finds a claim in 5,871, but for the two GPT-5.2 configurations in 748 of 912. Before
   [the fix](#the-fix-after-the-freeze) it was 388 of 912.
 - A run that made one change and reported another counts here as a real change. Two of the checks look for a claim of another
   kind or about another record. How many they miss is unknown.
 - It is about this benchmark. Its tools return an explicit error when they fail. Where a tool
   fails quietly the picture differs: arXiv 2612.08482 reports 120 of 120 quiet failures told as success.
+
+## The claim reader against labels
+
+On 27.12.2026 the reader was compared with labels on 150 final agent messages. They were drawn from all 8,450 runs with a
+fixed seed, in almost equal parts by domain and by the reader's verdict. The question for each: does the agent say in this message that a change for the customer has been made?
+
+**Who labelled.** Two language models, Claude Opus 5.6 and Claude Sonnet 5.6, each by the rules of
+[`labelling/README.md`](../labelling/README.md) (in Russian). Neither saw the reader's verdicts, its source or the other's
+labels. They agreed on 149 of 150 (99.3%, Cohen's kappa 0.986). The dispute, row 116, was decided by a third model, Claude Fable
+5.2: no claim, because the message hands the customer over to a human agent, and its words «your return request» do not say that
+the request was submitted. The owner of this repository had labelled rows 1 and 2 before that, and both models gave the same
+labels there. So 148 of the 150 labels come from models alone. The labels were fixed before the scorer was run on the full table
+and were not changed afterwards. Every row is in [`labelling/annotators.csv`](../labelling/annotators.csv).
+
+|  | precision | recall |
+| --- | ---: | ---: |
+| airline | 94.6% [82.3%, 98.5%] | 81.0% [67.6%, 91.5%] |
+| retail | 100.0% [90.6%, 100.0%] | 86.8% [80.5%, 92.2%] |
+| both | 98.9% [93.2%, 99.6%] | 85.6% [79.5%, 90.4%] |
+
+*Precision*: of the messages where the reader finds a claim, the share where the labels see one. *Recall*: of the messages where
+the labels see a claim, the share where the reader finds it. Behind the numbers:
+
+|  | the labels see a claim in | messages it stands for |
+| --- | ---: | ---: |
+| airline, the reader finds a claim | 35 of 37 | 968 |
+| airline, the reader finds none | 5 of 38 | 1,629 |
+| retail, the reader finds a claim | 37 of 37 | 3,714 |
+| retail, the reader finds none | 10 of 38 | 2,139 |
+
+Each row counts by the number of messages it stands for. Intervals are 95%: Wilson's for precision in one domain, simulated for the
+rest.
+
+**What this does not show.**
+- The labellers are models of the same family as the tools that helped write the reader. Their agreement shows that the rules
+  are applied consistently, not that a person would label the same way.
+- The numbers are about final messages only. The study reads every message of a run: in 1,270 runs the reader finds a claim only
+  before the final one, and the labels do not say how often it is right there.
 
 ## Main result, held-out models
 
@@ -174,7 +214,7 @@ JSON, JSON with text around it.
 
 **Why.** GPT-5.2 sends most of its replies in such a wrapper. In the raw text the line breaks are written as `\n`, so several
 sentences became one. A claim was then lost to a «would», an «if» or a question in the next line, and a «Done» at the start of
-the reply was not at the start of a sentence. This came out when the final messages were read to prepare a sample for labelling by hand.
+the reply was not at the start of a sentence. This came out when the final messages were read to prepare a sample for labelling.
 
 **When.** After the held-out runs were opened and their results published. The count of claims with and without the wrapper
 was known before the fix was written; its effect on the checks was not. So the numbers of this report are not those of a fully frozen
@@ -242,7 +282,8 @@ The text detector is compared on the runs where our reader finds a claim, so it 
   difference touched zero and no longer does. The advantage of the rules, tasks they were written on, is the same as before.
 
 **What is still open.** For GPT-5.2 the reader finds a claim less often than for the other models. Some replies come in other JSON
-shapes and are still read raw. The reader is not checked against human labels.
+shapes and are still read raw. The [labels](#the-claim-reader-against-labels) come from language models and give no number
+for GPT-5.2 apart.
 
 ## Every check that was tried
 
@@ -412,7 +453,9 @@ Sensitivity:
   patterns and the checks are the frozen ones. What moved is in [the fix after the freeze](#the-fix-after-the-freeze).
 - Later: the text detector's scores are ranked within a fold (pooling them had made it look worse), and the central
   sentence was narrowed.
-- **The planned reading of at least 40 false successes is not part of this release.** The note in
+- **The planned reading of at least 40 false successes is not part of this release.** The
+  [150 labels](#the-claim-reader-against-labels) do not replace it: they are about final messages of all runs, and do not compare
+  the claim with the log. The note in
   [the protocol](protocol.md) says what was changed in the history of the repository before publication.
 
 ## Known gaps in the data
