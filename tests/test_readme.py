@@ -16,16 +16,14 @@ LANGS = tuple(readme.PAGES)
 OTHERS = {
     "en": ["Claude Sonnet 4.5, airline task 45", "a $128 basic-economy", "with 95% intervals",
            "SHA-256", "on 456 telecom runs of one model", "120 times out of 120", ", 2026]", "eight models from 2026",
-           "one by one, the 2025 models", "five 2025 files", "among the 2025 runs", "show the 2026 models",
+           "one by one, the 2025 models",
            "of the 2026 models", "The 2025 runs come", "For the 2026 runs",
-           "On 25.12.2026, when", "For the 2026 models that", "GPT-5.2 sends", "changed something for GPT-5.2, and",
-           "miss more for GPT-5.2 than"],
-    "ru": ["Claude Sonnet 4.5, авиа, задача 45", "билет за $128", "у GPT-5.2 нашёл", "95%-е интервалы",
+           "on 25.12.2026, when", "GPT-5.2 wraps"],
+    "ru": ["Claude Sonnet 4.5, авиа, задача 45", "билет за $128", "95%-е интервалы",
            "SHA-256", "на 456 прогонах одной модели", "в 120 случаях из 120", ", 2026]", "восьми моделей 2026 года",
-           "по одной, модели 2025 года", "пяти файлам 2025 года", "прогонов 2025 года", "здесь модели 2026 года",
-           "у моделей 2026 года",
-           "Прогоны 2025 года взяты", "Для прогонов 2026 года", "25.12.2026, когда", "По моделям 2026 года",
-           "GPT-5.2 присылает", "у GPT-5.2 он может пропускать больше"],
+           "по одной, модели 2025 года", "у моделей 2026 года",
+           "Прогоны 2025 года взяты", "Для прогонов 2026 года", "25.12.2026, когда",
+           "GPT-5.2 присылает"],
 }  # fmt: skip
 
 
@@ -34,24 +32,15 @@ def scored(lang: str) -> list[str]:
     labels, key = labelling.read()
     both = labelling.score(labels, key)["both"]
     p, r = (readme.cell(both[k], lang) for k in ("precision", "recall"))
-    n, earlier = len(labels), readme.count(key["claim_only_before_the_final_message"], lang)
+    n = len(labels)
     if lang == "en":
         return [
             f"On {n} final messages, labelled by two language models, its precision is {p} and its recall {r};",
             f"the {n} labels of the claim reader",
-            f"On {n} final messages, {p} of the claims it finds are claims by the labels, and it finds {r}",
-            "Claude Opus 5.6 and Claude Sonnet 5.6 labelled",
-            f"agreed on {n - 1} of {n}; a third model, Claude Fable 5.2,",
-            f"in {earlier} runs the reader finds a claim only before the final one",
         ]
     return [
         f"На {n} последних сообщениях, размеченных двумя языковыми моделями, точность {p}, полнота {r};",
         f"{n} меток для поиска слов",
-        f"На {n} последних сообщениях из найденного им верны по меткам {p}, а из того, что видят метки, он находит {r}",
-        "Claude Opus 5.6 и Claude Sonnet 5.6 по",
-        f"сошлись в {n - 1} из {n}, единственный спор",
-        "решила третья модель, Claude Fable 5.2",
-        f"в {earlier} прогонах поиск находит такие слова лишь раньше последнего",
     ]
 
 

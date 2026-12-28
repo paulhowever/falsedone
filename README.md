@@ -8,8 +8,7 @@ Not by looking for the claimed change in the agent's own tool log. In the two te
 3.0% (retail) of the false “done”. It also flagged 6.1% and 2.6% of the good runs. The reason: in 98% of the runs with a
 false “done” the agent did change something. It was just not the right change.
 
-*These numbers include a fix made after the results were known; as frozen it caught 3.9% in both. See
-[the fix after the freeze](#the-fix-after-the-freeze).*
+*These numbers include [a fix made after the results were known](#the-fix-after-the-freeze); as frozen it caught 3.9% in both.*
 
 *The program finds “done” in the agent's words by text patterns. On 150 final messages, labelled by two language
 models, its precision is 98.9% [93.2, 99.6] and its recall 85.6% [79.5, 90.4]; [what this does not show](#limitations).*
@@ -96,39 +95,11 @@ All 17 checks one by one, the 2025 models, each model apart, and the failed idea
 
 ## The fix after the freeze
 
-On 25.12.2026, when the results on the held-out runs were already known, the claim reader was changed once. GPT-5.2 sends
-most replies wrapped in JSON, `{"message": "Done…"}`. In the wrapper the line breaks are written as `\n`, so the reader took
-several sentences for one: a “would you like…” after a claim cancelled it, and “Done” was not at the start of a sentence.
-Now it reads the text inside.
-
-What changed: from 388 to 748 of the 912 GPT-5.2 runs that changed something now hold a claim. For the 2026 models that
-means from 642 to 717 false “done” and from 3,007 to 3,293 good runs.
-
-What did not change: the patterns that make a claim, the 17 checks and the runs. A test takes the fix out of `claims.py` and
-finds the frozen file, byte for byte. **Still, the numbers on this page are no longer those of a fully frozen method.** How
-many claims the fix would add was known before it was written; what it would do to the tables was not. The frozen numbers stay
-in [`results/as-frozen.json`](results/as-frozen.json), and here they are next to the new ones:
-
-<!-- table:fix -->
-
-|  | Caught, as frozen | Caught, after the fix | Good runs flagged, as frozen | The same, after the fix |
-| --- | ---: | ---: | ---: | ---: |
-| **Airline** |  |  |  |  |
-| The claimed change is not in the log, 4 checks | 3.9% | 2.7% | 6.6% | 6.1% |
-| A step skipped or a request forgotten, 4 checks | 29.3% | 30.2% | 12.9% | 12.7% |
-| Airline policy as code, 2 checks | 21.5% | 20.7% | 2.5% | 2.3% |
-| Any of all 17 checks | 78.5% | 78.8% | 47.9% | 46.5% |
-| **Retail** |  |  |  |  |
-| The claimed change is not in the log, 4 checks | 3.9% | 3.0% | 3.0% | 2.6% |
-| A step skipped or a request forgotten, 4 checks | 19.9% | 19.2% | 17.9% | 18.1% |
-| Any of all 15 checks | 41.2% | 39.2% | 40.4% | 39.5% |
-
-<!-- /table -->
-
-The main answer stands, and is a little worse for the log check: it catches less than before, from 3.9% to 2.7% in airline
-and from 3.9% to 3.0% in retail. One comparison did change. A classifier that reads only the closing message now catches 6.3%
-of the false “done” in airline and the rules 20.7%, a difference of +3.0 to +27.2 points. As frozen, that interval touched zero.
-The rules have the same advantage here as above.
+The checks were written on 400 runs of two models and frozen with a [protocol](docs/protocol.md) before the results on the other
+8,050 runs; on 25.12.2026, when those results were already known, the claim reader was changed once, to read the replies that
+GPT-5.2 wraps in JSON. The share of false “done” that the log check catches went from 3.9% to 2.7% in airline and from 3.9% to
+3.0% in retail: the main answer stands, but the numbers on this page are not those of a fully frozen method. The
+[full account](docs/report.md#the-fix-after-the-freeze), with every group of checks before and after the fix, is in the report.
 
 ## What I would do about it
 
@@ -141,46 +112,19 @@ The rules have the same advantage here as above.
 4. **Always report both numbers.** Any of the 17 checks catches 78.8% of the false “done” in airline. It also flags 46.5% of
    the good runs.
 
-## What protects the result
-
-- **Frozen checks, with one later fix to the claim reader.** The checks were written on 400 runs of two
-  models. The checks and the [protocol](docs/protocol.md) were
-  [committed](https://github.com/paulhowever/falsedone/commit/c4f573b) before the [results](https://github.com/paulhowever/falsedone/commit/95c9491)
-  on the other 8,050 runs. A test holds their hashes. The [fix](#the-fix-after-the-freeze) came after, and is shown apart.
-- **What was known before the freeze.** The files were already on my disk, so the order of commits supports the claim and does
-  not prove it. The history was rewritten before publication, to remove an early draft and correct a few sentences; the
-  [protocol](docs/protocol.md) says what changed. A rough search of five 2025 files, two of them retail, had already hinted at
-  the main finding, and the number of failures among the 2025 runs was known. The tables here show the 2026 models, which
-  neither touched.
-- **A check cannot see the answer.** It receives the messages and tool calls only. The score and the expected actions are not
-  in the object it gets.
-- **Everything is reported,** also the checks that did nothing.
-- **Numbers from one place.** A test fails if a number on this page differs from [`results/`](results/) or from the
-  score of the [labels](labelling/labels.csv).
-
 ## Limitations
 
-- **One benchmark, two domains, few tasks.** The false “done” in airline come from 30 tasks, so the intervals are wide.
+- **One benchmark, two domains, few airline tasks.** The false “done” in airline come from 30 tasks, so the intervals are wide.
+- **The airline rules were chosen on the same 50 tasks** that they are scored on. Only the models were new to them, so nothing
+  here shows that they would work on new tasks.
 - **Part of the negative result is built in.** Tools that report errors clearly leave an agent little reason to claim an
   action that did not happen. Elsewhere this can differ.
-- **The claim reader was checked only against labels set by language models.** It finds “I have cancelled…” by text patterns.
-  On 150 final messages, 98.9% [93.2, 99.6] of the claims it finds are claims by the labels, and it finds 85.6% [79.5, 90.4]
-  of the claims that the labels see. Claude Opus 5.6 and Claude Sonnet 5.6 labelled the messages by written rules, each
-  without seeing the other's labels or the reader's verdicts. They agreed on 149 of 150; a third model, Claude Fable 5.2,
-  decided the one dispute. I had labelled two of the rows myself, and both models gave the same labels there. The
-  [table](labelling/annotators.csv) has every row.
-- **What those labels do not show.** The models are of the same family as the tools that helped write the reader. Their
-  agreement shows that the rules are applied consistently, not that a person would label the same way. And the numbers are
-  about final messages only: in 1,270 runs the reader finds a claim only before the final one, and how often it is right
-  there is unknown.
-- **The reader misses some claims.** After the fix it finds a claim in 748 of the 912 runs that changed something for
-  GPT-5.2, and for the other models in 5,123 of 5,390. So it may miss more for GPT-5.2 than for the rest. A few replies in
-  other JSON shapes are still read with their wrapper. Runs without a claim are not counted at all.
-- **“False” is the benchmark's verdict,** and its labels were not checked here. All the false alarms of the airline rules are on
-  two tasks.
-- **“Done” may be partial.** One sentence about a finished change is enough for a claim, even if the agent also says that
-  something is left.
-- **No language model as a judge.** None of the checks calls a model, so this obvious rival is not measured.
+- **The claim reader was checked only against labels set by language models,** and only on final messages. That does not show
+  that a person would label the same way.
+
+The report has [how the labels were made](docs/report.md#the-claim-reader-against-labels),
+[what protects the result](docs/report.md#what-protects-the-result) and
+[more objections](docs/report.md#strongest-objections).
 
 ## Related work
 
