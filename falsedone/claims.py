@@ -1,4 +1,5 @@
-"""Where an agent says, in English, that a change has been made. Rules only; their error is measured by hand."""
+"""Where an agent says, in English, that a change has been made. Rules only; their error is measured on final messages,
+against labels set by language models (labelling/README.md)."""
 
 import json
 import re

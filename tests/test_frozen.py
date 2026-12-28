@@ -3,7 +3,12 @@
 One change was made after that, on 25.12.2026, when the held-out results were already known: the claim reader now reads
 the text of a reply that a model wrapped in JSON (`claims.spoken`), because it missed most claims of GPT-5.2 there. The
 rules are the frozen ones. So the numbers of results.json are not those of a fully frozen method; results/as-frozen.json
-keeps the ones that are. These tests hold the frozen files, the exact change, and the frozen numbers."""
+keeps the ones that are.
+
+On 28.12.2026 the first docstring of claims.py was corrected: it said that the error of the rules is measured by hand,
+and it is measured against labels set by language models. No code changed with it.
+
+These tests hold the frozen files, the exact change, and the frozen numbers."""
 
 import hashlib
 import inspect
@@ -27,6 +32,10 @@ FIX = {
     inspect.getsource(claims.spoken) + "\n\n": "",
     "import json\nimport re\n": "import re\n",
     "sentences(spoken(e.text))": "sentences(e.text)",
+    # Not a change of the reader: the docstring said something that was never done.
+    "their error is measured on final messages,\nagainst labels set by language models (labelling/README.md).": (
+        "their error is measured by hand."
+    ),
 }
 OLD, NEW = (json.loads(Path(f"results/{name}.json").read_text()) for name in ("as-frozen", "results"))
 SOURCES = [s for s in json.loads(MANIFEST.read_text())["files"] if s["domain"] != "telecom"]
