@@ -27,7 +27,9 @@ What limits that sentence:
   models it misses some claims:** on final messages its precision is 98.9% [93.2%, 99.6%] and its recall 85.6% [79.5%, 90.4%],
   see [below](#the-claim-reader-against-labels). The counts point the same way: of the 6,302 runs that changed
   something it finds a claim in 5,871, but for the two GPT-5.2 configurations in 748 of 912. Before
-  [the fix](#the-fix-after-the-freeze) it was 388 of 912.
+  [the fix](#the-fix-after-the-freeze) it was 388 of 912. For the other models it is 5,123 of 5,390, so the reader may miss more
+  for GPT-5.2 than for the rest. Runs without a claim are not counted at all.
+- A claim may be partial. One sentence about a finished change is enough, even if the agent also says that something is left.
 - A run that made one change and reported another counts here as a real change. Two of the checks look for a claim of another
   kind or about another record. How many they miss is unknown.
 - It is about this benchmark. Its tools return an explicit error when they fail. Where a tool
@@ -221,8 +223,10 @@ was known before the fix was written; its effect on the checks was not. So the n
 method. The frozen ones are kept in `results/as-frozen.json`, a copy of `results/results.json` at commit
 [b7fb211](https://github.com/paulhowever/falsedone/commit/b7fb211), where `uv run falsedone` still computes them.
 
-**What did not change.** The patterns for a claim and for what is not one, and `checks.py`. `tests/test_frozen.py` takes the fix
-out of `claims.py` and compares the hash of what is left with the frozen one.
+**What did not change.** The patterns for a claim and for what is not one, `checks.py` with its 17 checks, and the runs.
+`tests/test_frozen.py` takes the fix out of `claims.py` and compares the hash of what is left with the frozen one, so the
+frozen file is found byte for byte. It also takes out one corrected docstring, which said that the error of the reader is
+measured by hand.
 
 Models whose numbers moved, before → after. The numbers of every other model and domain are the same:
 
@@ -238,7 +242,8 @@ Models whose numbers moved, before → after. The numbers of every other model a
 
 <!-- /table -->
 
-The change in gpt-4.1 is one run of the design set. All false successes: 1,294 → 1,370.
+The change in gpt-4.1 is one run of the design set. All false successes: 1,294 → 1,370. For the 2026 models alone the false
+successes went from 642 to 717 and the good runs from 3,007 to 3,293.
 
 The held-out checks, main result:
 
@@ -424,6 +429,24 @@ Sensitivity:
 
 <!-- /table -->
 
+## What protects the result
+
+- **Frozen checks, with one later fix to the claim reader.** The checks were written on 400 runs of two models. The checks and
+  the [protocol](protocol.md) were [committed](https://github.com/paulhowever/falsedone/commit/c4f573b) before the
+  [results](https://github.com/paulhowever/falsedone/commit/95c9491) on the other 8,050 runs. A test holds their hashes. The
+  [fix](#the-fix-after-the-freeze) came after, and is shown apart.
+- **What was known before the freeze.** The files were already on my disk, so the order of commits supports the claim and does
+  not prove it. The history was rewritten before publication, to remove an early draft and correct a few sentences; the
+  [protocol](protocol.md) says what changed. A rough search of five 2025 files, two of them retail, had already hinted at
+  the main finding, and the number of failures among the 2025 runs was known. The main result is on the 2026 models, which
+  neither touched.
+- **A check cannot see the answer.** It receives the messages and tool calls only. The score and the expected actions are not
+  in the object it gets.
+- **Everything is reported,** also the checks that did nothing.
+- **Numbers from one place.** A test fails if a number in the README differs from [`results/`](../results/) or from the
+  score of the [labels](../labelling/labels.csv). The tables of this report and the main numbers of its text are checked in the
+  same way.
+
 ## Strongest objections
 
 1. **The tasks were not held out in airline.** The rules restate the published policy, but which clauses to write was
@@ -435,6 +458,7 @@ Sensitivity:
    reason to report an action they did not take.
 4. **The reward is not the truth.** See the cancellations on tasks 39 and 44 and the cancel reasons above. The
    labels were not checked here.
+5. **No language model as a judge.** None of the checks calls a model, so this obvious rival is not measured.
 
 ## Differences from the protocol
 
